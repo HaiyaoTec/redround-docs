@@ -1,6 +1,6 @@
 ---
 title: "Account security"
-description: "Sign-in methods, password and session management, Google sign-in, and deleting your RedRound account."
+description: "Sign in by email code, password, or Google. Manage your profile, sessions, and account settings."
 ---
 
 Manage your personal account in **Profile**. These settings apply to you in every workspace you belong to.
@@ -9,10 +9,11 @@ Manage your personal account in **Profile**. These settings apply to you in ever
 
 You can sign in with:
 
-- **Email and password**
-- **Google**
+- **Email code**. Select **Continue with email**, then enter the six-digit code sent to your address. The code expires after 10 minutes. If needed, select **Resend code**.
+- **Email and password**. If you have set a password, select **Use a password instead**. Use **Forgot your password?** to request a reset link.
+- **Google**. Select the Google sign-in option.
 
-Keep at least one sign-in method. You cannot disconnect Google if you have not set a password.
+To disconnect Google in **Profile › Authentication**, first set a password.
 
 ### Connect Google
 
@@ -26,9 +27,17 @@ Set or change your password from **Profile › Authentication**. RedRound sends 
 
 Select **Sign out other sessions** in **Profile › Authentication** to end every session except the current one. Sessions signed out this way end within 5 minutes. Signing out on the current device takes effect immediately.
 
+## Language and time zone
+
+In **Profile › General**, set your preferred language and time zone. The time zone is used when entering and viewing test windows. You can choose a separate report language for a new Pentest.
+
 ## Change your email
 
-In **Profile › General**, enter a new email address. RedRound sends a confirmation link to the new address, and the change takes effect when you open it.
+In **Profile › General**, enter a new email address and select **Update email**. RedRound sends separate confirmation emails to your current and new addresses, then signs you out.
+
+Open each email and confirm the change on the page it links to. You can confirm the addresses in either order. The change takes effect only after both addresses are confirmed. Then sign in again with your new email address.
+
+Confirmation links are valid for 24 hours. If a link has expired or a later request has replaced it, sign in with your current email address and request the change again from **Profile › General**.
 
 ## Delete your account
 
@@ -39,4 +48,4 @@ Before you can delete your account:
 - If you own a workspace with other members, transfer ownership first.
 - If you are the only member of your workspace, deleting your account also deletes the workspace, which requires no active subscription and no pentest in progress.
 
-Deletion removes your account, sessions, and memberships immediately. Authorization, order, and billing records that RedRound must keep are retained. See [Data retention](/account-billing/security/data-retention).
+Confirm deletion on the page opened from your email. RedRound removes your sign-in and workspace memberships and schedules deletion of any workspace you solely own. See [Data retention](/account-billing/security/data-retention).

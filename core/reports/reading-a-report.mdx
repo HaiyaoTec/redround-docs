@@ -3,7 +3,7 @@ title: "Reading a report"
 description: "How a RedRound report is organized, what each finding contains, and how to read coverage, severity, and versions."
 ---
 
-Every report is reviewed by a security researcher before it is published. The web report and the PDF contain the same content. Report text is in English, whatever language the console uses. Evidence and customer-supplied text keep their original language.
+Every report is reviewed by a security researcher before it is published. The web report and PDF use the report language selected when the pentest was submitted. Revisions and retest results use that same language, even if another Owner or Admin requests the Retest. Changing the console language does not translate a report. Evidence and customer-supplied text keep their original language.
 
 ## Report tabs
 
@@ -12,7 +12,7 @@ Every report is reviewed by a security researcher before it is published. The we
 | **Overview** | Delivery summary, findings by severity, priority fixes, and coverage limits. |
 | **Findings** | All findings, sorted by severity. Open one for its full details. |
 | **Scope & coverage** | The accepted scope snapshot and coverage for each Target. |
-| **Retests** | Remaining rounds, the request deadline, and each round's results. |
+| **Retests** | Retest eligibility, the request deadline, and published results. |
 | **Versions** | Corrections and revisions of the report. |
 
 ## Report sections
@@ -21,7 +21,7 @@ The PDF follows this order:
 
 1. **Cover and delivery details**: report number, pentest number, version, publication date, and actual test dates.
 2. **Executive summary**: confirmed results, business impact, severity distribution, priority actions, and coverage limits.
-3. **Scope, method, and limits**: Application, selected Targets and URLs, paths and exclusions, the planned window and actual test time, and coverage per Target.
+3. **Scope, method, and limits**: selected Targets and URLs, paths and exclusions, the planned window and actual test time, and coverage per Target.
 4. **Findings**: one entry per finding.
 5. **Remediation priorities**: fix actions, each linked to one or more findings, in priority order.
 6. **Finding relationships** (when applicable): how confirmed findings combine.
@@ -30,13 +30,14 @@ The PDF follows this order:
 
 ## Severity
 
+RedRound uses four finding severity levels: Critical, High, Medium, and Low. Technical observations and contextual notes have no separate finding severity and do not increase the finding count.
+
 | Severity | Meaning |
 | --- | --- |
 | **Critical** | Direct, severe impact that needs immediate action. |
 | **High** | Significant impact that should be fixed promptly. |
 | **Medium** | Meaningful impact under specific conditions. |
 | **Low** | Limited impact. |
-| **Info** | No direct impact; useful context or hardening advice. |
 
 Severity is always shown as text, not only as a color. A CVSS score, when given, is a reference. The final severity and any adjustment reason are confirmed by RedRound's reviewer.
 
@@ -65,8 +66,14 @@ A report without confirmed findings states:
 
 Any coverage limits are listed next to this statement. The statement applies only to this pentest's scope and test conditions, and is not a certification of the application.
 
+## Manage findings and report feedback
+
+Use the **Findings** tab to search by ID, title, or affected location and filter by severity. An Owner or Admin can update the treatment status. The treatment status records your remediation separately from the result verified by a Retest.
+
+Use **Report feedback** in the report menu to flag a factual error, request a severity review, or send other feedback. If RedRound confirms a correction, it publishes a new report version.
+
 ## Versions
 
 A published version is never overwritten. If RedRound corrects a report, it publishes a new version with the reason and the affected findings. Fixes you make are recorded through [Retests](/core/reports/retests), not by editing the report.
 
-If the PDF is not ready yet, the page shows **PDF is being generated**. You can keep reading the web report in the meantime.
+If the report shows **Generating PDF**, the web report remains available. If it shows **PDF unavailable**, contact support with the report ID and version.

@@ -1,53 +1,25 @@
 ---
 title: "Core concepts"
-description: "The objects you work with in RedRound and how they relate: Workspaces, Assets, Targets, Applications, Test plans, Pentests, Reports, and Retests."
+description: "Understand how Workspaces, Assets, Targets, Applications, Pentests, Reports, and Retests relate."
 ---
 
-RedRound separates **what you own** (Assets and Targets) from **what you want tested** (Applications). A pentest always covers one Application and only the Targets you select for it.
-
-## Objects
+The **Targets you select** define the scope of a Pentest. Assets group related addresses, and Applications are optional groups for Targets that serve the same product or system. A Pentest can include Targets across Assets and Applications.
 
 | Object | What it is |
 | --- | --- |
-| **Workspace** | Where your data, members, billing, and pentest credits live. |
-| **Asset** | A group of Targets that share a host. `example.com` and `www.example.com` share one Asset; each other subdomain is its own Asset. An Asset is not a physical server. |
-| **Target** | A specific domain or URL you registered, such as `example.com` or `https://api.example.com/v1/`. Every Target belongs to one Asset. |
-| **Application** | A product or system that serves one business purpose, such as your store or your customer portal. You link the Targets it uses. |
-| **Test plan** | The reusable scope and parameters for one Application: which linked Targets, which paths, and which exclusions. |
-| **Test scope** | What one pentest is allowed to cover: the selected Targets, their domains and URLs, paths, exclusions, business notes, and your authorization. |
-| **Pentest** | One accepted and delivered test of one Application. It keeps a snapshot of the scope at acceptance. |
-| **Report** | The deliverable of one Pentest, as a web page and a PDF. Revisions create new versions. |
-| **Retest** | A check of whether findings in an existing report were fixed. A standard full report includes two Retest rounds. |
+| **Workspace** | Holds your members, Targets, Pentests, reports, and billing. |
+| **Asset** | Groups Targets by hostname. The root domain and its corresponding `www` hostname share one Asset. Other subdomains form separate Assets. |
+| **Target** | A registered domain or URL, such as `example.com` or `https://api.example.com/v1/`. Each Target belongs to one Asset. |
+| **Application** | An optional group of Targets that serve a product or system. One Target can belong to several Applications. |
+| **Test scope** | The selected Targets, their actual addresses, a description for each Target, exclusions, and authorization. |
+| **Pentest** | One assessment request with its own scope and parameters. On acceptance, RedRound keeps a snapshot of the approved scope. |
+| **Report** | The published results of a Pentest, with a web report and PDF where your access allows. Revisions create new versions. |
+| **Retest** | Verification of deployed fixes for selected findings and affected locations from an existing report. |
 
-## How they relate
+## Scope and authorization
 
-```mermaid
-flowchart TD
-    W[Workspace] --> A[Assets]
-    A --> T[Targets]
-    W --> APP[Applications]
-    APP -. linked by purpose .-> T
-    APP --> PLAN[Test plans]
-    PLAN -. selects Targets and limits .-> T
-    PLAN --> P[Pentest]
-    T -. scope snapshot .-> P
-    P --> R[Report]
-    R --> RT[Retest]
-```
+- Verify ownership of the actual domains before submitting a Pentest. A root-domain proof can cover its subdomains. See [Ownership verification](/verification).
+- RedRound assesses only the Targets you select and authorize, within your test window and exclusions.
+- Later edits to an Asset, Target, or Application leave the accepted scope and published report unchanged.
 
-- One Asset can have many Targets. A Target belongs to one Asset.
-- An Application can use Targets from several Assets, and one Target can serve several Applications. Sharing a Target does not merge two Applications into one pentest.
-- A Test plan belongs to one Application and can only select Targets linked to it.
-- A Pentest keeps the scope it was accepted with. Later changes to Assets, Targets, or Applications do not change accepted pentests or published reports.
-
-## What grouping does not do
-
-Grouping Targets under an Asset helps you organize them. It does not:
-
-- Verify ownership of the other domains in the Asset.
-- Add other Targets in the Asset to an Application or a pentest.
-- Authorize testing of paths, ports, or subdomains you did not select.
-
-<Note>
-  RedRound tests only the Targets you select, for the Application you choose, inside the conditions you set. Domain ownership is checked again before every pentest is accepted.
-</Note>
+See [Create a Pentest](/core/pentests/test-scope) for the submission steps.

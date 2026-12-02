@@ -71,8 +71,8 @@
               {
                 "group": "Pentests",
                 "pages": [
-                  "core/pentests/pentest-statuses",
                   "core/pentests/test-scope",
+                  "core/pentests/pentest-statuses",
                   "core/pentests/test-parameters",
                   "core/pentests/testing-accounts",
                   "core/pentests/cancel-pause-stop"
