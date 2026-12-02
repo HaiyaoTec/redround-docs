@@ -23,11 +23,10 @@ export const PreferredLanguage = () => {
   if (!language) return null;
 
   const [name, languageTag, label] = languageLinks[language];
-  // Mintlify adds the deployment prefix to links authored as MDX, but not to this DOM link.
-  const basePath = /^\/docs(?:\/|$)/.test(window.location.pathname) ? "/docs" : "";
+  // Mintlify prefixes site-relative links with the deployment base path.
   return (
     <p className="rr-preferred-language" lang={languageTag}>
-      <a href={`${basePath}/${language}`} hrefLang={languageTag} aria-label={label}>
+      <a href={`/${language}`} hrefLang={languageTag} aria-label={label}>
         {name} · {label}
       </a>
     </p>
