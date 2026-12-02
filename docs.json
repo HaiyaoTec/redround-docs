@@ -51,106 +51,391 @@
     }
   },
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Documentation",
+        "language": "en",
+        "tabs": [
+          {
+            "tab": "Documentation",
+            "groups": [
+              {
+                "group": "Intro",
+                "pages": [
+                  "index",
+                  "core-concepts"
+                ]
+              },
+              {
+                "group": "Core",
+                "pages": [
+                  "core/workspaces",
+                  "core/assets-and-targets",
+                  "core/applications",
+                  {
+                    "group": "Pentests",
+                    "pages": [
+                      "core/pentests/test-scope",
+                      "core/pentests/pentest-statuses",
+                      "core/pentests/test-parameters",
+                      "core/pentests/testing-accounts",
+                      "core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Reports",
+                    "pages": [
+                      "core/reports/reading-a-report",
+                      "core/reports/report-access",
+                      "core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Ownership verification",
+                "pages": [
+                  "verification/index",
+                  {
+                    "group": "Verification methods",
+                    "pages": [
+                      "verification/dns-txt",
+                      "verification/verification-file",
+                      "verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "DNS providers",
+                    "pages": [
+                      "verification/cloudflare",
+                      "verification/route-53",
+                      "verification/godaddy",
+                      "verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Hosting and web servers",
+                    "pages": [
+                      "verification/vercel",
+                      "verification/netlify",
+                      "verification/nginx",
+                      "verification/wordpress"
+                    ]
+                  },
+                  "verification/troubleshooting",
+                  "verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Account & billing",
+                "pages": [
+                  {
+                    "group": "Plans & pricing",
+                    "pages": [
+                      "account-billing/plans/plan-overview",
+                      "account-billing/plans/free-pentest",
+                      "account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Billing & subscription",
+                    "pages": [
+                      "account-billing/billing/payments",
+                      "account-billing/billing/change-plan",
+                      "account-billing/billing/cancel-and-refunds",
+                      "account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Security & data protection",
+                    "pages": [
+                      "account-billing/security/account-security",
+                      "account-billing/security/data-security",
+                      "account-billing/security/data-retention",
+                      "account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "default": true
+      },
+      {
+        "language": "fr",
         "groups": [
           {
-            "group": "Intro",
+            "group": "Introduction",
             "pages": [
-              "index",
-              "core-concepts"
+              "fr/index"
             ]
           },
           {
-            "group": "Core",
+            "group": "Concepts",
             "pages": [
-              "core/workspaces",
-              "core/assets-and-targets",
-              "core/applications",
-              {
-                "group": "Pentests",
-                "pages": [
-                  "core/pentests/test-scope",
-                  "core/pentests/pentest-statuses",
-                  "core/pentests/test-parameters",
-                  "core/pentests/testing-accounts",
-                  "core/pentests/cancel-pause-stop"
-                ]
-              },
-              {
-                "group": "Reports",
-                "pages": [
-                  "core/reports/reading-a-report",
-                  "core/reports/report-access",
-                  "core/reports/retests"
-                ]
-              }
+              "fr/core-concepts",
+              "fr/core/pentests/test-scope"
             ]
           },
           {
-            "group": "Ownership verification",
+            "group": "Vérification de propriété",
             "pages": [
-              "verification/index",
-              {
-                "group": "Verification methods",
-                "pages": [
-                  "verification/dns-txt",
-                  "verification/verification-file",
-                  "verification/html-meta"
-                ]
-              },
-              {
-                "group": "DNS providers",
-                "pages": [
-                  "verification/cloudflare",
-                  "verification/route-53",
-                  "verification/godaddy",
-                  "verification/namecheap"
-                ]
-              },
-              {
-                "group": "Hosting and web servers",
-                "pages": [
-                  "verification/vercel",
-                  "verification/netlify",
-                  "verification/nginx",
-                  "verification/wordpress"
-                ]
-              },
-              "verification/troubleshooting",
-              "verification/unsupported-targets"
+              "fr/verification/index"
             ]
           },
           {
-            "group": "Account & billing",
+            "group": "Compte et facturation",
             "pages": [
-              {
-                "group": "Plans & pricing",
-                "pages": [
-                  "account-billing/plans/plan-overview",
-                  "account-billing/plans/free-pentest",
-                  "account-billing/plans/usage"
-                ]
-              },
-              {
-                "group": "Billing & subscription",
-                "pages": [
-                  "account-billing/billing/payments",
-                  "account-billing/billing/change-plan",
-                  "account-billing/billing/cancel-and-refunds",
-                  "account-billing/billing/invoices"
-                ]
-              },
-              {
-                "group": "Security & data protection",
-                "pages": [
-                  "account-billing/security/account-security",
-                  "account-billing/security/data-security",
-                  "account-billing/security/data-retention",
-                  "account-billing/security/where-to-find-policies"
-                ]
-              }
+              "fr/account-billing/plans/plan-overview",
+              "fr/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "ja",
+        "groups": [
+          {
+            "group": "概要",
+            "pages": [
+              "ja/index"
+            ]
+          },
+          {
+            "group": "基本概念",
+            "pages": [
+              "ja/core-concepts",
+              "ja/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "所有権の確認",
+            "pages": [
+              "ja/verification/index"
+            ]
+          },
+          {
+            "group": "アカウントと請求",
+            "pages": [
+              "ja/account-billing/plans/plan-overview",
+              "ja/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "de",
+        "groups": [
+          {
+            "group": "Einführung",
+            "pages": [
+              "de/index"
+            ]
+          },
+          {
+            "group": "Grundlagen",
+            "pages": [
+              "de/core-concepts",
+              "de/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "Eigentumsprüfung",
+            "pages": [
+              "de/verification/index"
+            ]
+          },
+          {
+            "group": "Konto und Abrechnung",
+            "pages": [
+              "de/account-billing/plans/plan-overview",
+              "de/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "pt",
+        "groups": [
+          {
+            "group": "Introdução",
+            "pages": [
+              "pt/index"
+            ]
+          },
+          {
+            "group": "Conceitos",
+            "pages": [
+              "pt/core-concepts",
+              "pt/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "Verificação de propriedade",
+            "pages": [
+              "pt/verification/index"
+            ]
+          },
+          {
+            "group": "Conta e faturação",
+            "pages": [
+              "pt/account-billing/plans/plan-overview",
+              "pt/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": [
+              "es/index"
+            ]
+          },
+          {
+            "group": "Conceptos básicos",
+            "pages": [
+              "es/core-concepts",
+              "es/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "Verificación de propiedad",
+            "pages": [
+              "es/verification/index"
+            ]
+          },
+          {
+            "group": "Cuenta y facturación",
+            "pages": [
+              "es/account-billing/plans/plan-overview",
+              "es/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "it",
+        "groups": [
+          {
+            "group": "Introduzione",
+            "pages": [
+              "it/index"
+            ]
+          },
+          {
+            "group": "Concetti",
+            "pages": [
+              "it/core-concepts",
+              "it/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "Verifica della proprietà",
+            "pages": [
+              "it/verification/index"
+            ]
+          },
+          {
+            "group": "Account e fatturazione",
+            "pages": [
+              "it/account-billing/plans/plan-overview",
+              "it/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "tr",
+        "groups": [
+          {
+            "group": "Giriş",
+            "pages": [
+              "tr/index"
+            ]
+          },
+          {
+            "group": "Temel kavramlar",
+            "pages": [
+              "tr/core-concepts",
+              "tr/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "Sahiplik doğrulaması",
+            "pages": [
+              "tr/verification/index"
+            ]
+          },
+          {
+            "group": "Hesap ve faturalama",
+            "pages": [
+              "tr/account-billing/plans/plan-overview",
+              "tr/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "zh",
+        "groups": [
+          {
+            "group": "介绍",
+            "pages": [
+              "zh/index"
+            ]
+          },
+          {
+            "group": "核心概念",
+            "pages": [
+              "zh/core-concepts",
+              "zh/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "所有权验证",
+            "pages": [
+              "zh/verification/index"
+            ]
+          },
+          {
+            "group": "账户与账单",
+            "pages": [
+              "zh/account-billing/plans/plan-overview",
+              "zh/account-billing/security/account-security"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "zh-Hant",
+        "groups": [
+          {
+            "group": "介紹",
+            "pages": [
+              "zh-hant/index"
+            ]
+          },
+          {
+            "group": "核心概念",
+            "pages": [
+              "zh-hant/core-concepts",
+              "zh-hant/core/pentests/test-scope"
+            ]
+          },
+          {
+            "group": "所有權驗證",
+            "pages": [
+              "zh-hant/verification/index"
+            ]
+          },
+          {
+            "group": "帳戶與帳單",
+            "pages": [
+              "zh-hant/account-billing/plans/plan-overview",
+              "zh-hant/account-billing/security/account-security"
             ]
           }
         ]

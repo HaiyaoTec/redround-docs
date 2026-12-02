@@ -1,0 +1,32 @@
+---
+title: "Vérification de propriété"
+sidebarTitle: "Vérification de propriété"
+description: "Choisir une méthode de vérification du domaine."
+---
+
+RedRound vérifie la propriété du domaine avant d’accepter un Pentest. Une preuve publiée sur le domaine racine peut couvrir ses sous-domaines.
+
+## Méthodes
+
+- [Enregistrement DNS TXT (anglais)](/verification/dns-txt)
+- [Fichier de vérification (anglais)](/verification/verification-file)
+- [Balise HTML meta (anglais)](/verification/html-meta)
+
+## Statuts
+
+| Statut | Signification |
+| --- | --- |
+| **Vérifié directement** | Une preuve valide est publiée sur ce domaine. |
+| **Couvert par le domaine racine** | Une preuve valide du domaine racine couvre ce domaine. |
+| **Non vérifié** | Aucune preuve valide n’a été trouvée. |
+| **Nouvelle vérification requise** | La preuve précédente n’a pas réussi le dernier contrôle. |
+
+## Limites
+
+- Jusqu’à 10 contrôles par domaine sur 10 minutes.
+- Les contrôles DNS utilisent Cloudflare DNS over HTTPS.
+- Les contrôles fichier et meta suivent au maximum quatre redirections dans le même domaine racine.
+
+La vérification ne sélectionne aucun Target pour un Pentest. Sélectionnez toujours la portée séparément.
+
+[Lire la référence complète en anglais](/verification)

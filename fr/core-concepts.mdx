@@ -1,0 +1,27 @@
+---
+title: "Concepts essentiels"
+sidebarTitle: "Concepts essentiels"
+description: "Comprendre les objets et la portée d’un Pentest."
+---
+
+RedRound distingue les Targets que vous enregistrez de la portée que vous autorisez dans chaque Pentest.
+
+| Objet | Définition |
+| --- | --- |
+| **Workspace** | Contient les membres, Targets, Pentests, rapports et informations de facturation. |
+| **Asset** | Regroupe les Targets qui partagent un nom d’hôte. Le domaine racine et son `www` correspondant partagent un Asset. |
+| **Target** | Un domaine ou une URL enregistré, par exemple `example.com` ou `https://api.example.com/v1/`. |
+| **Application** | Un regroupement facultatif de Targets appartenant au même produit ou système. |
+| **Pentest** | Une demande avec sa propre portée, ses paramètres et son autorisation. |
+| **Report** | Le résultat publié d’un Pentest, avec une version web et un PDF selon les droits d’accès. |
+| **Retest** | La vérification des corrections apportées aux findings d’un Report. |
+
+## Portée
+
+- La propriété des domaines est vérifiée avant l’acceptation de chaque Pentest.
+- Seuls les Targets sélectionnés et autorisés sont concernés.
+- Les modifications ultérieures des Assets, Targets ou Applications ne modifient pas une portée acceptée.
+
+Voir [Créer un Pentest](/fr/core/pentests/test-scope).
+
+[Lire la référence complète en anglais](/core-concepts)
