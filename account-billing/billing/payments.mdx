@@ -7,7 +7,7 @@ RedRound takes payments through Stripe. Card details are entered on Stripe's pag
 
 ## Who can pay
 
-Only the workspace owner can buy a Single report, use a paid credit, or manage the subscription. When a member reaches a payment step, the page shows that the owner must complete it.
+Workspace Owners and Admins can buy a Single report, use subscription or compensation credits to unlock a report, and manage the subscription, payment methods and invoices. Members can view plan information and usage.
 
 ## Payment methods
 
@@ -24,13 +24,13 @@ Stripe Checkout shows the payment methods available for your country and currenc
 
 ## Failed renewal
 
-If a subscription renewal fails, Stripe retries the payment for up to 14 days from the first failure. During this period:
+If a subscription renewal fails, check **Settings › Billing** for the current status and update your payment method. While payment is outstanding:
 
-- The console home page shows **Payment failed** to the owner.
+- The workspace may show a payment notice.
 - New credits for the service month are not granted until payment succeeds.
 - Accepted pentests and existing reports are not affected.
 
-Update the payment method from **Settings › Billing**. If payment still fails after 14 days, the subscription ends. Existing reports and accepted Retests remain available for their retention periods.
+Check the payment update in Billing before starting a new Pentest on a subscription credit.
 
 ## Taxes
 

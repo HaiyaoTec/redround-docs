@@ -1,9 +1,9 @@
 ---
 title: "Workspaces"
-description: "How workspaces hold your Targets, pentests, reports, members, and billing, and what owners and members can do."
+description: "How workspaces hold your Targets, pentests, reports, members, and billing, and what Owners, Admins and Members can do."
 ---
 
-A workspace holds everything for one customer account: Assets and Targets, ownership verification records, Applications, pentests, reports, credits, the subscription, and the members who can see them. Your login belongs to you, not to a workspace.
+A workspace holds Assets and Targets, ownership verification records, Applications, Pentests, reports, billing, and workspace membership. Your login belongs to you, not to a workspace.
 
 ## Owning and joining workspaces
 
@@ -13,28 +13,38 @@ A workspace holds everything for one customer account: Assets and Targets, owner
 
 ## Roles
 
-Each workspace has exactly one **owner**. Everyone else is a **member**.
+Each workspace has exactly one **Owner**, and can have multiple **Admins** and **Members**. Members have read-only access to workspace business data. Report access and retention limits apply to every role.
 
-| Action | Owner | Member |
-| --- | --- | --- |
-| Add and verify Targets, manage Applications | Yes | Yes |
-| Create pentest drafts, submit scope, reply to requests | Yes | Yes |
-| Read reports | By report access | By report access |
-| Request a Retest | Yes | Yes |
-| Pay, unlock a report, or use a paid credit | Yes | No |
-| Pause, resume, cancel, or stop a pentest | Yes | No |
-| Manage billing and the subscription | Yes | No |
-| Invite and remove members, transfer ownership | Yes | No |
-| Rename or delete the workspace | Yes | No |
+| Action | Owner | Admin | Member |
+| --- | --- | --- | --- |
+| View Assets, Applications, Pentests, Retests, reports and findings | By access | By access | By access |
+| Add, edit, archive or restore Targets; manage Applications; verify domains | Yes | Yes | No |
+| Create, edit, submit or discard Pentest drafts | Yes | Yes | No |
+| Pause, resume, cancel or stop a Pentest or Retest | By task state | By task state | No |
+| Request a Retest, update finding treatment, send report feedback | By access | By access | No |
+| View the subscription and usage | Yes | Yes | Yes |
+| Manage billing, payment methods and invoices; make payments | Yes | Yes | No |
+| Unlock reports with subscription or compensation credits, or a payment | Yes | Yes | No |
+| Delete reports | Yes | Yes | No |
+| Invite or remove Members | Yes | Yes | No |
+| Invite or remove Admins, change roles, transfer ownership | Yes | No | No |
+| Rename the workspace | Yes | Yes | No |
+| Delete the workspace | Yes | No | No |
+| Leave the workspace | Transfer ownership first | Yes | Yes |
+
+Profile, sign-in, language, and time zone settings belong to the personal account.
 
 ## Members and invitations
 
-Owners invite members by email from **Settings › Members**.
+Owners and Admins invite people by email from **Settings › Members**. The invitation dialog describes each role before you send it. Member is selected by default; only the Owner can choose Admin.
 
 - An invitation link is valid for 7 days and can be used once.
 - The invited person must sign in or sign up with the invited email address to accept.
 - A workspace can have up to 20 pending invitations at a time.
-- Owners can withdraw a pending invitation, remove a member, or transfer ownership to an existing member. After the transfer, the former owner becomes a member.
+- Owners can withdraw any pending invitation and manage Admin and Member roles. Admins can withdraw Member invitations and remove Members, but cannot manage other Admins.
+- The granted role is saved with the invitation and applied when it is accepted.
+- Owners can transfer ownership to an existing Admin or Member who does not already own a workspace. The former Owner becomes a read-only Member.
+- Role changes take effect on subsequent server requests; an older page cannot retain write permissions after a downgrade.
 
 A member who leaves or is removed loses access immediately. Targets they added and pentests they submitted stay in the workspace. Authorization records keep the email address of the person who authorized each pentest.
 
@@ -42,7 +52,7 @@ A member who leaves or is removed loses access immediately. Targets they added a
 
 Only the owner can delete a workspace, from **Settings › Workspace**. Before you can delete it:
 
-1. Cancel any active subscription.
-2. Wait until no pentest is submitted or in progress.
+1. Cancel renewal and wait for any active subscription to end.
+2. Wait for active Pentests and Retests to finish.
 
-Deletion takes effect immediately and cannot be undone. All members lose access, and report content, evidence, and PDFs are deleted. See [Data retention](/account-billing/security/data-retention) for the records RedRound must keep.
+Deletion takes effect immediately and cannot be undone. All members lose access and RedRound schedules deletion of report content, evidence, and PDFs. See [Data retention](/account-billing/security/data-retention) for the records RedRound must keep.
