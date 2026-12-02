@@ -1,0 +1,41 @@
+---
+title: "HTML 元标记"
+description: "通过将 RedRound 元标记添加到主页的标题来验证域所有权。"
+---
+
+将元标记添加到域主页的`<head>`中。
+
+## 标签
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>`是您工作空间的验证值，不带`redround-verification=`前缀。控制台显示带有复制按钮的完整标签。
+
+## 步骤
+
+<Steps>
+  <Step title="复制标签">
+    在**资产**中，打开域，选择**验证域名** ，然后选择**HTML meta** 。
+  </Step>
+  <Step title="将其添加到主页">
+    将标签粘贴到`https://<domain>/`所服务的页面的`<head>`内。
+  </Step>
+  <Step title="核实">
+    发布更改，然后在RedRound中选择**验证证明** 。
+  </Step>
+</Steps>
+
+## 要求
+
+- 该标记必须位于服务器返回的HTML的`<head>`元素中。后面由 JavaScript 添加的标签不会被看到。
+- 注释、脚本或`<body>`内的标签将被忽略。
+- 在同一根域内最多进行四次重定向后，主页必须以HTTP状态`200`进行应答。
+- 该页面最多可为 256 KB。
+
+## 自己检查标签
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

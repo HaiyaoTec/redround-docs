@@ -1,0 +1,41 @@
+---
+title: "HTML meta etiketi"
+description: "Ana sayfanızın başına bir RedRound meta etiketi ekleyerek alan adı sahipliğini doğrulayın."
+---
+
+Etki alanının ana sayfasının `<head>`'sine bir meta etiket ekleyin.
+
+## Etiket
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>`, çalışma alanınızın `redround-verification=` öneki olmadan doğrulama değeridir. Konsol, bir kopya düğmesiyle etiketin tamamını gösterir.
+
+## Adımlar
+
+<Steps>
+  <Step title="Etiketi kopyalayın">
+    **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi seçin ve **HTML meta**'yi seçin.
+  </Step>
+  <Step title="Ana sayfaya ekleyin">
+    Etiketi `https://<domain>/` konumunda sunulan sayfanın `<head>` içine yapıştırın.
+  </Step>
+  <Step title="Doğrulamak">
+    Değişikliği yayınlayın ve ardından RedRound'de **Kanıtı doğrula**'yi seçin.
+  </Step>
+</Steps>
+
+## Gereksinimler
+
+- Etiket, sunucu tarafından döndürülen HTML'nin `<head>` öğesinde olmalıdır. Daha sonra JavaScript tarafından eklenen etiketler görülmez.
+- Yorumlar, komut dosyaları veya `<body>` içindeki etiketler dikkate alınmaz.
+- Ana sayfa, aynı kök etki alanında en fazla dört yönlendirmeden sonra HTTP durumu `200` ile yanıt vermelidir.
+- Sayfa en fazla 256 KB olabilir.
+
+## Etiketi kendiniz kontrol edin
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

@@ -1,0 +1,37 @@
+---
+title: "Paiements"
+description: "Comment RedRound accepte les paiements via Stripe, quels modes de paiement sont acceptés et qui dans l'espace de travail peut payer."
+---
+
+RedRound accepte les paiements via Stripe. Les détails de la carte sont saisis sur les pages de Stripe et ne sont pas stockés par RedRound.
+
+## Qui peut payer
+
+Les propriétaires et administrateurs d'espace de travail peuvent acheter un rapport unique, utiliser des crédits d'abonnement ou de compensation pour débloquer un rapport et gérer l'abonnement, les méthodes de paiement et les factures. Les membres peuvent consulter les informations et l'utilisation du forfait.
+
+## Modes de paiement
+
+Stripe Checkout affiche les méthodes de paiement disponibles pour votre pays et votre devise. Les prix sont en dollars américains.
+
+## Quand vous êtes facturé
+
+| Achat | Chargé |
+| --- | --- |
+| Rapport unique pour un nouveau pentest | Une fois la vérification de la portée réussie et avant le début des tests. Le pentest affiche **En attente de paiement** jusqu'à ce que le paiement réussisse. |
+| Rapport unique pour déverrouiller un rapport | Lorsque vous confirmez le déverrouillage. |
+| Abonnement mensuel | Au début de chaque mois de service. |
+| Abonnement annuel | Au début de chaque année de service. Les crédits sont toujours accordés mensuellement. |
+
+## Renouvellement échoué
+
+Si le renouvellement d'un abonnement échoue, vérifiez l'état actuel de **Paramètres › Facturation** et mettez à jour votre mode de paiement. Pendant que le paiement est en souffrance :
+
+- L'espace de travail peut afficher un avis de paiement.
+- Les nouveaux crédits pour le mois de service ne sont accordés qu'une fois le paiement réussi.
+- Les pentests acceptés et les rapports existants ne sont pas affectés.
+
+Vérifiez la mise à jour du paiement dans Facturation avant de démarrer un nouveau Pentest sur un crédit d'abonnement.
+
+## Impôts
+
+Les taxes sont calculées au moment du paiement en fonction des détails de facturation que vous fournissez. Pour afficher un nom légal et un numéro d'identification fiscale sur les factures, saisissez-les au moment du paiement.

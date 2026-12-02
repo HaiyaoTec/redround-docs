@@ -1,0 +1,51 @@
+---
+title: "Registro TXT DNS"
+description: "Verifica la proprietà del dominio aggiungendo un record TXT RedRound presso il tuo provider DNS."
+---
+
+Aggiungi un record TXT che contenga il valore di verifica dell'area di lavoro. Questo metodo funziona per qualsiasi dominio e un record sul dominio principale copre tutti i suoi sottodomini.
+
+## Registra i dettagli
+
+| Campo | Valore |
+| --- | --- |
+| **Tipo** | `TXT` |
+| **Nome** | `@` per il dominio principale o l'etichetta del sottodominio, come `app` per `app.example.com` |
+| **Valore** | `redround-verification=<value>` |
+| **TTL** | L'impostazione predefinita del tuo provider o 300 secondi |
+
+La console mostra il nome e il valore esatti con i pulsanti di copia.
+
+## Passi
+
+<Steps>
+  <Step title="Apri la finestra di dialogo della proprietà">
+    In **Asset**, apri il dominio e seleziona **Verifica dominio**. Scegli dove pubblicare la prova, quindi scegli **DNS TXT** .
+  </Step>
+  <Step title="Aggiungi il record">
+    Accedi al tuo provider DNS e aggiungi un record TXT con il nome e il valore mostrati. Conserva tutti i record TXT esistenti, come SPF.
+  </Step>
+  <Step title="Verificare">
+    Ritorna a RedRound e seleziona **Verifica la prova** . La maggior parte dei fornitori pubblica i record in pochi minuti. Alcuni richiedono più tempo.
+  </Step>
+</Steps>
+
+## Controlla tu stesso il registro
+
+```bash
+dig +short TXT example.com
+```
+
+L'output deve includere una riga con il valore esatto:
+
+```text
+"redround-verification=<value>"
+```
+
+## Note
+
+- Possono esistere più record TXT con lo stesso nome. RedRound accetta la dimostrazione se qualcuna di esse corrisponde esattamente.
+- Se il tuo provider aggiunge automaticamente il dominio al nome, inserisci solo `@` o l'etichetta del sottodominio, non il dominio completo.
+- Mantieni il registro a posto. RedRound lo controlla nuovamente prima di ogni pentest.
+
+Guide: [Cloudflare](/it/verification/cloudflare) · [Itinerario 53 dell'Amazzonia](/it/verification/route-53) · [Vai papà](/it/verification/godaddy) · [Nome economico](/it/verification/namecheap)

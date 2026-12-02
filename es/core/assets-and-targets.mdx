@@ -1,0 +1,69 @@
+---
+title: "Activos y objetivos"
+description: "Registre los dominios y las URL que desea probar, comprenda cómo se agrupan los objetivos en activos y adminístrelos a lo largo del tiempo."
+---
+
+Un **Objetivo** es un dominio o URL específico que usted registra. RedRound agrupa objetivos que comparten un host en un **Activo**. Agrega objetivos; Los activos se crean para usted.
+
+## Direcciones admitidas
+
+| DIRECCIÓN | Aceptado | Ejemplo |
+| --- | --- | --- |
+| Dominio o subdominio | Sí, como destino de nombre de host | `example.com` , `app.example.com` |
+| URL HTTP o HTTPS en un dominio | Sí, como URL de destino | `https://example.com/admin` , `https://api.example.com/v1/` |
+| Dirección IPv4 o IPv6, rango de IP o URL con una dirección IP | No | `203.0.113.10` , `https://203.0.113.10/` |
+| URL que contiene un nombre de usuario o contraseña | No | `https://user:pass@example.com/` |
+| Sitio en una plataforma alojada | No | Ver [Objetivos no admitidos](/es/verification/unsupported-targets) |
+
+Un destino URL mantiene su protocolo, puerto, ruta, consulta y fragmento tal como se ingresaron. Registrar una URL no registra otras rutas o servicios en el mismo host.
+
+## Cómo se agrupan los objetivos en activos
+
+- `example.com` y `www.example.com` pertenecen al mismo Activo. Ambas direcciones se conservan y cada una debe estar cubierta por una prueba de propiedad válida. Una prueba de dominio raíz puede cubrir ambos.
+- Todos los demás subdominios son un activo separado. `api.example.com` y `app.example.com` son dos activos.
+- Diferentes protocolos, puertos y rutas en el mismo host son diferentes objetivos en el mismo activo.
+- Los hosts no están agrupados por dirección IP. Dos dominios que se resuelven en la misma IP permanecen en Activos separados.
+
+Los siguientes registros producen 2 Activos y 6 Objetivos:
+
+| Objetivo | Tipo | Activo |
+| --- | --- | --- |
+| `example.com` | Nombre de host | `example.com` |
+| `https://example.com/` | URL | `example.com` |
+| `https://www.example.com/admin` | URL | `example.com` |
+| `https://example.com:8443/` | URL | `example.com` |
+| `https://api.example.com/v1/` | URL | `api.example.com` |
+| `https://api.example.com/v2/` | URL | `api.example.com` |
+
+## Agregar objetivos
+
+<Steps>
+  <Step title="Activos abiertos">
+    En la consola, vaya a **Activos** y seleccione **Añadir objetivo**.
+  </Step>
+  <Step title="Introduzca la dirección">
+    Introduzca un dominio o una URL. Para agregar muchos a la vez, importe un archivo de texto con una dirección por línea.
+  </Step>
+  <Step title="Verificar propiedad">
+    Si el dominio aún no está verificado, continúe con [verificación de propiedad](/es/verification). Se reutiliza un dominio que ya está cubierto por una prueba existente.
+  </Step>
+</Steps>
+
+Si ingresa una dirección que ya está registrada en el espacio de trabajo, RedRound muestra el destino existente en lugar de crear un duplicado.
+
+## Vistas
+
+**Activos** tiene dos vistas:
+
+- **Grupos de activos** muestra cada Activo con sus Objetivos debajo. Úselo para ver lo que posee en cada host.
+- **Todos los objetivos** enumera todos los objetivos. Úselo para encontrar una entrada específica.
+
+Cada fila muestra la dirección, el tipo, el activo, el estado de propiedad, las aplicaciones vinculadas y un menú con detalles, verificar, editar, vincular a una aplicación y archivar.
+
+## Editar y archivar
+
+- **Editar una descripción** no cambia ningún alcance.
+- **Cambiar una dirección** conserva la dirección anterior en los alcances e informes aceptados. Verifique la propiedad de la dirección actualizada y revise los enlaces de la aplicación afectados.
+- **Archivar** un Objetivo o un Activo impide que se utilice en nuevos pentests. No cancela pentests aceptados, no restaura créditos usados ​​ni elimina informes. Puede restaurar elementos archivados.
+
+Los pentests aceptados y los informes publicados siempre mantienen las direcciones y alcance con los que fueron aceptados.

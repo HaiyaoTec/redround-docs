@@ -1,0 +1,33 @@
+---
+title: "Namecheap"
+description: "Fügen Sie den RedRound-Verifizierungs-TXT-Eintrag zu einer Domäne hinzu, die Namecheap BasicDNS oder PremiumDNS verwendet."
+---
+
+Verwenden Sie diese Anleitung, wenn Ihre Domain Namecheap BasicDNS oder PremiumDNS verwendet.
+
+<Steps>
+  <Step title="Kopieren Sie den Datensatz von RedRound">
+    Öffnen Sie in **Assets** die Domäne, wählen Sie **Domain verifizieren** und dann **DNS TXT** aus. Kopieren Sie den Datensatznamen und -wert.
+  </Step>
+  <Step title="Öffnen Sie Erweitertes DNS">
+    Melden Sie sich bei Namecheap an, öffnen Sie **Domain-Liste**, wählen Sie **Verwalten** neben der Domäne aus und öffnen Sie die Registerkarte **Erweitertes DNS**.
+  </Step>
+  <Step title="Fügen Sie den Datensatz hinzu">
+    Wählen Sie unter **Host-Datensätze** **Neuen Datensatz hinzufügen** › **TXT-Eintrag** aus und geben Sie Folgendes ein:
+
+    | Feld | Wert |
+    | --- | --- |
+    | Gastgeber | `@` für die Stammdomäne oder die Unterdomänenbezeichnung |
+    | Wert | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    Wählen Sie zum Speichern das Häkchen aus.
+  </Step>
+  <Step title="Verifizieren">
+    Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus.
+  </Step>
+</Steps>
+
+## Notizen
+
+Wenn **Nameserver** auf der Registerkarte **Domain** auf **Benutzerdefiniertes DNS** eingestellt ist, bedient Namecheap Ihren DNS nicht. Fügen Sie den Eintrag bei dem Anbieter hinzu, zu dem diese Nameserver gehören.

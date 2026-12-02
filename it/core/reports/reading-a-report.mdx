@@ -1,0 +1,79 @@
+---
+title: "Leggere un rapporto"
+description: "Come è organizzato un report RedRound, cosa contiene ogni risultato e come leggere la copertura, la gravità e le versioni."
+---
+
+Ogni rapporto viene esaminato da un ricercatore di sicurezza prima di essere pubblicato. Il report web e PDF utilizzano la lingua del report selezionata al momento dell'invio del pentest. Le revisioni e i risultati del nuovo test utilizzano la stessa lingua, anche se un altro proprietario o amministratore richiede il nuovo test. La modifica della lingua della console non traduce un report. Le prove e il testo fornito dal cliente mantengono la loro lingua originale.
+
+## Schede dei rapporti
+
+| Tab | Contenuto |
+| --- | --- |
+| **Panoramica** | Riepilogo della consegna, risultati per gravità, soluzioni prioritarie e limiti di copertura. |
+| **Risultati** | Tutti i risultati, ordinati per gravità. Apritene uno per tutti i dettagli. |
+| **Ambito e copertura** | L'istantanea dell'ambito accettata e la copertura per ciascun target. |
+| **Retest** | Idoneità al nuovo test, scadenza per la richiesta e risultati pubblicati. |
+| **Versioni** | Correzioni e revisioni del rapporto. |
+
+## Sezioni del rapporto
+
+Lo PDF segue questo ordine:
+
+1. **Dettagli di copertina e consegna**: numero di rapporto, numero di pentest, versione, data di pubblicazione e date effettive del test.
+2. **Sintesi**: risultati confermati, impatto aziendale, distribuzione della gravità, azioni prioritarie e limiti di copertura.
+3. **Ambito, metodo e limiti**: target e URL selezionati, percorsi ed esclusioni, finestra pianificata, tempo di test effettivo e copertura per target.
+4. **Risultati**: una voce per reperto.
+5. **Priorità di correzione** : fissa le azioni, ciascuna collegata ad uno o più risultati, in ordine di priorità.
+6. **Trovare relazioni** (se applicabile): come si combinano i risultati confermati.
+7. **Osservazioni tecniche** (ove applicabile): componenti e versioni osservate che non costituiscono rilievi.
+8. **Cronologia e dichiarazioni delle revisioni** .
+
+## Gravità
+
+RedRound utilizza quattro livelli di gravità del rilevamento: critico, alto, medio e basso. Le osservazioni tecniche e le note contestuali non hanno una gravità di riscontro separata e non aumentano il conteggio dei riscontri.
+
+| Gravità | Senso |
+| --- | --- |
+| **Critica** | Impatto diretto e grave che richiede un’azione immediata. |
+| **Alta** | Impatto significativo che dovrebbe essere risolto tempestivamente. |
+| **Media** | Impatto significativo in condizioni specifiche. |
+| **Bassa** | Impatto limitato. |
+
+La gravità viene sempre visualizzata come testo, non solo come colore. Un punteggio CVSS, quando assegnato, è un riferimento. La gravità finale e qualsiasi motivo di aggiustamento sono confermati dal revisore di RedRound.
+
+## Cosa contiene ogni reperto
+
+- **Identificazione**: un ID risultato che rimane stabile nel rapporto, nel titolo e nel tipo.
+- **Valutazione**: gravità, motivo, versione CVSS opzionale, punteggio e categoria vettore, CWE e OWASP.
+- **Località interessate**: uno o più Target, con dominio o URL, percorso, metodo e parametro.
+- **Problema e impatto**: qual è il problema, il suo impatto confermato e il suo impatto potenziale.
+- **Prova**: screenshot numerati, testo, richieste e risposte. I cookie, le intestazioni di autorizzazione e i token vengono mascherati.
+- **Riproduzione**: i passi ed i risultati attesi ed effettivi.
+- **Bonifica**: cosa cambiare e come confermare la correzione.
+- **Riferimenti** .
+
+Un risultato può interessare diverse posizioni. Conta comunque come un risultato nel totale del rapporto.
+
+## Copertura
+
+La scheda **Ambito e copertura** elenca ciascun obiettivo nell'ambito con il relativo risultato: coperto, parzialmente coperto o non coperto e il motivo di qualsiasi lacuna. Al posto della percentuale viene mostrato un conteggio come "4 bersagli: 3 coperti, 1 parzialmente coperto".
+
+## Quando nessun risultato è stato confermato
+
+Un rapporto senza risultati confermati afferma:
+
+> Nell'ambito concordato e nelle condizioni di test di questo pentest, non è stata confermata alcuna vulnerabilità.
+
+Eventuali limiti di copertura sono elencati accanto a questa dichiarazione. La dichiarazione si applica solo all'ambito e alle condizioni di test di questo pentest e non costituisce una certificazione dell'applicazione.
+
+## Gestire i risultati e segnalare feedback
+
+Utilizza la scheda **Risultati** per effettuare la ricerca per ID, titolo o località interessata e filtrare per gravità. Un proprietario o un amministratore può aggiornare lo stato del trattamento. Lo stato del trattamento registra la tua riparazione separatamente dal risultato verificato da un Ripetere.
+
+Utilizza **Feedback sul report** nel menu di segnalazione per segnalare un errore concreto, richiedere una revisione della gravità o inviare altri feedback. Se RedRound conferma una correzione, pubblica una nuova versione del rapporto.
+
+## Versioni
+
+Una versione pubblicata non viene mai sovrascritta. Se RedRound corregge una segnalazione, pubblica una nuova versione con il motivo e i risultati interessati. Le correzioni apportate vengono registrate tramite [Retest](/it/core/reports/retests), non modificando il rapporto.
+
+Se il report mostra **Generazione PDF**, il report web rimane disponibile. Se mostra **PDF non disponibile**, contatta l'assistenza con l'ID e la versione del report.

@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "使用 RedRound 元標記或驗證文件驗證自架 WordPress 網站。"
+---
+
+本指南適用於自架WordPress 。不接受WordPress.com上託管的網站；請參閱[不支援的目標](/zh-hant/verification/unsupported-targets)。
+
+<Tabs>
+  <Tab title="HTML 元標記">
+    <Steps>
+      <Step title="複製標籤">
+        在**資產**中，開啟網域，選擇**驗證網域名稱** ，選擇**HTML meta** ，然後複製標籤。
+      </Step>
+      <Step title="新增到站點頭部">
+        使用將程式碼插入網站標頭的插件（例如 WPCode），並將標籤貼到標頭部分。或者，將其新增至子主題的`header.php`中的`<head>`內。
+      </Step>
+      <Step title="清除快取">
+        清除快取外掛程式和任何 CDN 緩存，以便主頁返回新的HTML 。
+      </Step>
+      <Step title="核實">
+        在RedRound中選擇**驗證證明**。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="驗證文件">
+    <Steps>
+      <Step title="上傳文件">
+        使用 SFTP 或主機的檔案管理器，在WordPress根目錄（包含`wp-config.php`的資料夾）中建立一個`.well-known`資料夾，並將`redround-verification.txt`上傳到其中。
+      </Step>
+      <Step title="核實">
+        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在RedRound中選擇**驗證證明** 。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 筆記
+
+- SEO外掛程式中的驗證欄位通常只接受特定的搜尋引擎，且不輸出RedRound標籤。請改用標頭程式碼外掛程式或主題。
+- 編輯父主題的`header.php`會被主題更新覆蓋。使用兒童主題。
+- 如果安全插件阻止隱藏資料夾，請允許`/.well-known/redround-verification.txt` 。

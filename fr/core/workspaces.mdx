@@ -1,0 +1,58 @@
+---
+title: "Espaces de travail"
+description: "Comment les espaces de travail contiennent vos cibles, pentests, rapports, membres et facturation, et ce que les propriétaires, administrateurs et membres peuvent faire."
+---
+
+Un espace de travail contient les actifs et les cibles, les enregistrements de vérification de propriété, les applications, les tests d'intrusion, les rapports, la facturation et l'adhésion à l'espace de travail. Votre login vous appartient, pas à un espace de travail.
+
+## Posséder et rejoindre des espaces de travail
+
+- Chaque utilisateur peut posséder un espace de travail. L'inscription le crée et vous en devenez propriétaire.
+- Vous pouvez rejoindre d'autres espaces de travail sur invitation. Si vous en appartenez à plusieurs, basculez entre eux depuis le menu en haut à gauche de la console.
+- Si vous avez d'abord rejoint le groupe sur invitation, vous pourrez toujours créer votre propre espace de travail ultérieurement à partir de **Profil** .
+
+## Rôles
+
+Chaque espace de travail possède exactement un **Propriétaire** et peut comporter plusieurs **Administrateurs** et **Membres** . Les membres ont un accès en lecture seule aux données commerciales de l’espace de travail. Les limites d’accès et de conservation des rapports s’appliquent à chaque rôle.
+
+| Action | Propriétaire | Administrateur | Membre |
+| --- | --- | --- | --- |
+| Afficher les actifs, les applications, les pentests, les retests, les rapports et les résultats | Par accès | Par accès | Par accès |
+| Ajouter, modifier, archiver ou restaurer des cibles ; gérer les applications ; vérifier les domaines | Oui | Oui | Non |
+| Créer, modifier, soumettre ou supprimer des brouillons Pentest | Oui | Oui | Non |
+| Suspendre, reprendre, annuler ou arrêter un Pentest ou un nouveau test | Par état de tâche | Par état de tâche | Non |
+| Demander un nouveau test, mettre à jour les résultats du traitement, envoyer des commentaires sur le rapport | Par accès | Par accès | Non |
+| Afficher l'abonnement et l'utilisation | Oui | Oui | Oui |
+| Gérer la facturation, les modes de paiement et les factures ; effectuer des paiements | Oui | Oui | Non |
+| Débloquez des rapports avec des crédits d'abonnement ou de compensation, ou un paiement | Oui | Oui | Non |
+| Supprimer des rapports | Oui | Oui | Non |
+| Inviter ou supprimer des membres | Oui | Oui | Non |
+| Inviter ou supprimer des administrateurs, modifier les rôles, transférer la propriété | Oui | Non | Non |
+| Renommer l'espace de travail | Oui | Oui | Non |
+| Supprimer l'espace de travail | Oui | Non | Non |
+| Quitter l'espace de travail | Transférer d’abord la propriété | Oui | Oui |
+
+Les paramètres de profil, de connexion, de langue et de fuseau horaire appartiennent au compte personnel.
+
+## Membres et invitations
+
+Les propriétaires et les administrateurs invitent des personnes par e-mail depuis **Paramètres › Membres**. La boîte de dialogue d'invitation décrit chaque rôle avant de l'envoyer. Le membre est sélectionné par défaut ; seul le propriétaire peut choisir Admin.
+
+- Un lien d'invitation est valable 7 jours et ne peut être utilisé qu'une seule fois.
+- La personne invitée doit se connecter ou s'inscrire avec l'adresse e-mail invitée pour accepter.
+- Un espace de travail peut avoir jusqu'à 20 invitations en attente à la fois.
+- Les propriétaires peuvent retirer toute invitation en attente et gérer les rôles d'administrateur et de membre. Les administrateurs peuvent retirer les invitations des membres et supprimer des membres, mais ne peuvent pas gérer d'autres administrateurs.
+- Le rôle accordé est enregistré avec l'invitation et appliqué lorsqu'il est accepté.
+- Les propriétaires peuvent transférer la propriété à un administrateur ou à un membre existant qui ne possède pas encore d'espace de travail. L'ancien propriétaire devient membre en lecture seule.
+- Les changements de rôle prennent effet sur les requêtes serveur ultérieures ; une page plus ancienne ne peut pas conserver les autorisations d'écriture après une rétrogradation.
+
+Un membre qui quitte ou est supprimé perd immédiatement l’accès. Les cibles qu'ils ont ajoutées et les pentests qu'ils ont soumis restent dans l'espace de travail. Les enregistrements d'autorisation conservent l'adresse e-mail de la personne qui a autorisé chaque pentest.
+
+## Supprimer un espace de travail
+
+Seul le propriétaire peut supprimer un espace de travail de **Paramètres › Espace de travail** . Avant de pouvoir le supprimer :
+
+1. Annulez le renouvellement et attendez la fin de tout abonnement actif.
+2. Attendez la fin des Pentests et Retests actifs.
+
+La suppression prend effet immédiatement et ne peut être annulée. Tous les membres perdent l'accès et RedRound planifie la suppression du contenu du rapport, des preuves et des PDF. Voir [Conservation des données](/fr/account-billing/security/data-retention) pour les enregistrements que RedRound doit conserver.

@@ -1,0 +1,41 @@
+---
+title: "Netlifier"
+description: "Vérifiez un domaine servi par Netlify avec un enregistrement DNS TXT dans Netlify DNS ou un fichier de vérification dans votre répertoire de publication."
+---
+
+Vous pouvez vérifier un domaine servi par Netlify de deux manières.
+
+<Tabs>
+  <Tab title="Enregistrement DNS TXT">
+    Utilisez-le si le domaine utilise le DNS Netlify. Sinon, ajoutez l'enregistrement auprès de votre fournisseur DNS ; voir [Enregistrement DNS TXT](/fr/verification/dns-txt) .
+
+    <Steps>
+      <Step title="Ouvrir les paramètres DNS">
+        Dans Netlify , accédez à **Domaines** , sélectionnez le domaine et ouvrez ses paramètres DNS.
+      </Step>
+      <Step title="Ajouter l'enregistrement">
+        Sélectionnez **Ajouter un nouvel enregistrement** . Choisissez le type `TXT` , entrez `@` ou l'étiquette du sous-domaine comme nom et `redround-verification=<value>` comme valeur.
+      </Step>
+      <Step title="Vérifier">
+        Revenez à RedRound et sélectionnez **Vérifier la preuve** .
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Fichier de vérification">
+    <Steps>
+      <Step title="Ajoutez le fichier à votre site">
+        Placez le fichier téléchargé sur `.well-known/redround-verification.txt` dans votre répertoire de publication. Pour les frameworks avec un dossier statique, tel que `public` ou `static` , placez-le là pour que la build le copie.
+      </Step>
+      <Step title="Déployer">
+        Déployez sur le domaine de production que vous vérifiez.
+      </Step>
+      <Step title="Vérifier">
+        Ouvrez `https://<domain>/.well-known/redround-verification.txt` pour confirmer, puis sélectionnez **Vérifier la preuve** dans RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Remarques
+
+Netlify sert un fichier existant avant d'appliquer les règles de redirection, sauf si une règle est forcée avec `!` . Si vous utilisez une règle fourre-tout forcée, ajoutez une exception pour le fichier de vérification.

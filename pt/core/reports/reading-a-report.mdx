@@ -1,0 +1,79 @@
+---
+title: "Lendo um relatório"
+description: "Como é organizado um relatório RedRound, o que cada descoberta contém e como ler a cobertura, a gravidade e as versões."
+---
+
+Cada relatório é revisto por um investigador de segurança antes de ser publicado. O relatório web e o PDF utilizam o idioma do relatório selecionado quando o pentest foi enviado. As revisões e os resultados do novo teste utilizam o mesmo idioma, mesmo que outro proprietário ou administrador solicite o novo teste. A alteração do idioma da consola não traduz um relatório. As provas e o texto fornecido pelo cliente mantêm o idioma original.
+
+## Guias de relatório
+
+| Guia | Conteúdo |
+| --- | --- |
+| **Visão geral** | Resumo da entrega, descobertas por gravidade, correções prioritárias e limites de cobertura. |
+| **Constatações** | Todas as descobertas, classificadas por gravidade. Abra um para obter todos os detalhes. |
+| **Âmbito e cobertura** | O instantâneo do âmbito aceite e a cobertura para cada Alvo. |
+| **Retestes** | Elegibilidade para novo teste, prazo de candidatura e resultados publicados. |
+| **Versões** | Correções e revisões do relatório. |
+
+## Secções do relatório
+
+O PDF segue esta ordem:
+
+1. **Detalhes da capa e entrega**: número do relatório, número do pentest, versão, data de publicação e datas reais dos testes.
+2. **Resumo executivo**: resultados confirmados, impacto no negócio, distribuição da gravidade, ações prioritárias e limites de cobertura.
+3. **Âmbito, método e limites**: destinos e URLs selecionados, caminhos e exclusões, a janela planeada e o tempo real do teste e cobertura por destino.
+4. **Constatações**: uma entrada por descoberta.
+5. **Prioridades de correção**: ações de correção, cada uma ligada a uma ou mais descobertas, por ordem de prioridade.
+6. **Encontrar relacionamentos** (quando aplicável): como os resultados confirmados se combinam.
+7. **Observações técnicas** (quando aplicável): componentes e versões observadas que não são descobertas.
+8. **Histórico de revisões e declarações**.
+
+## Gravidade
+
+O RedRound utiliza quatro níveis de severidade de descoberta: Crítico, Alto, Médio e Baixo. As observações técnicas e as notas contextuais não têm gravidade de descoberta separada e não aumentam a contagem de descobertas.
+
+| Gravidade | Significado |
+| --- | --- |
+| **Crítica** | Impacto direto e severo que requer ação imediata. |
+| **Alta** | Impacto significativo que deve ser corrigido de imediato. |
+| **Média** | Impacto significativo sob condições específicas. |
+| **Baixa** | Impacto limitado. |
+
+A gravidade é sempre mostrada como texto, e não apenas como cor. Uma pontuação CVSS, quando fornecida, é uma referência. A gravidade final e qualquer motivo de ajuste são confirmados pelo revisor de RedRound.
+
+## O que cada descoberta contém
+
+- **Identificação**: um ID de descoberta que permanece estável no relatório, título e tipo.
+- **Avaliação**: gravidade, motivo, versão opcional do CVSS, pontuação e vetor, CWE e categoria OWASP.
+- **Locais afetados**: um ou mais Targets, com domínio ou URL, caminho, método e parâmetro.
+- **Problema e impacto**: qual é o problema, o seu impacto confirmado e o seu potencial impacto.
+- **Prova**: capturas de ecrã numeradas, texto e pedidos e respostas. Os cookies, os cabeçalhos de autorização e os tokens são mascarados.
+- **Reprodução**: os passos e os resultados esperados e reais.
+- **Correção**: o que alterar e como confirmar a correção.
+- **Referências**.
+
+Uma descoberta pode afetar vários locais. Ainda conta como uma descoberta no total do relatório.
+
+## Cobertura
+
+O separador **Âmbito e cobertura** lista cada Alvo no âmbito com o seu resultado: coberto, parcialmente coberto ou não coberto, e o motivo de qualquer lacuna. É apresentada uma contagem como "4 alvos: 3 cobertos, 1 parcialmente coberto" em vez de uma percentagem.
+
+## Quando nenhuma descoberta foi confirmada
+
+Um relatório sem resultados confirmados refere:
+
+> Dentro do âmbito acordado e das condições de teste deste pentest, não foi confirmada qualquer vulnerabilidade.
+
+Quaisquer limites de cobertura estão listados ao lado desta declaração. A declaração aplica-se apenas ao âmbito e às condições de ensaio deste pentest e não é uma certificação da aplicação.
+
+## Gerir descobertas e relatar feedback
+
+Utilize o separador **Constatações** para pesquisar por ID, título ou local afetado e filtrar por gravidade. Um proprietário ou administrador pode atualizar o estado do tratamento. O estado do tratamento regista a sua correção separadamente do resultado verificado por um Reteste.
+
+Utilize **Comentários sobre o relatório** no menu de relatórios para sinalizar um erro factual, solicitar uma revisão de gravidade ou enviar outro feedback. Se o RedRound confirmar uma correção, publicará uma nova versão do relatório.
+
+## Versões
+
+Uma versão publicada nunca é substituída. Se o RedRound corrigir um relatório, publicará uma nova versão com o motivo e as conclusões afetadas. As correções efetuadas são registadas através de [Retestes](/pt/core/reports/retests) e não pela edição do relatório.
+
+Se o relatório mostrar **A gerar PDF** , o relatório Web continua disponível. Se mostrar **PDF indisponível** , contacte o suporte com o ID e a versão do relatório.

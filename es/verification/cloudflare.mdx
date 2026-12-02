@@ -1,0 +1,35 @@
+---
+title: "Llamarada de nube"
+description: "Agregue el registro TXT de verificación de RedRound a un dominio que use Cloudflare DNS."
+---
+
+Utilice esta guía si los servidores de nombres de su dominio apuntan a Cloudflare.
+
+<Steps>
+  <Step title="Copiar el registro de RedRound">
+    En **Activos**, abra el dominio, seleccione **Verificar dominio** y elija **DNS TXT**. Copie el nombre y el valor del registro.
+  </Step>
+  <Step title="Abrir registros DNS">
+    En el panel Cloudflare, seleccione su cuenta y dominio, luego vaya a **DNS** › **Archivos**.
+  </Step>
+  <Step title="Agregar el registro">
+    Seleccione **Agregar registro** e ingrese:
+
+    | Campo | Valor |
+    | --- | --- |
+    | Tipo | `TXT` |
+    | Nombre | `@` para el dominio raíz o la etiqueta del subdominio |
+    | TTL | `Auto` |
+    | Contenido | `redround-verification=<value>` |
+
+    Seleccione **Guardar**.
+  </Step>
+  <Step title="Verificar">
+    Regrese a RedRound y seleccione **Verificar prueba**. Cloudflare suele publicar el registro en un minuto.
+  </Step>
+</Steps>
+
+## Notas
+
+- Los registros TXT no tienen proxy, por lo que no se aplica la configuración de nube naranja.
+- Si también utiliza Cloudflare para alojar el sitio con trabajadores o páginas, el método [archivo de verificación](/es/verification/verification-file) también funciona.

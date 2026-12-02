@@ -1,0 +1,37 @@
+---
+title: "Ödemeler"
+description: "RedRound, Stripe aracılığıyla ödemeyi nasıl alır, hangi ödeme yöntemleri kabul edilir ve çalışma alanında kimler ödeme yapabilir?"
+---
+
+RedRound, ödemeleri Stripe aracılığıyla alır. Kart ayrıntıları Stripe sayfalarına girilir ve RedRound tarafından saklanmaz.
+
+## Kim ödeyebilir?
+
+Workspace Sahipleri ve Yöneticileri Tek bir rapor satın alabilir, bir raporun kilidini açmak için abonelik veya tazminat kredilerini kullanabilir ve aboneliği, ödeme yöntemlerini ve faturaları yönetebilir. Üyeler plan bilgilerini ve kullanımını görüntüleyebilir.
+
+## Ödeme yöntemleri
+
+Stripe Checkout, ülkeniz ve para biriminiz için kullanılabilen ödeme yöntemlerini gösterir. Fiyatlar ABD doları cinsindendir.
+
+## Ücretlendirildiğinizde
+
+| Satın almak | Ücretlendirildi |
+| --- | --- |
+| Yeni bir sızma testi için tek rapor | Kapsam kontrolü geçtikten sonra ve test başlamadan önce. Pentest, ödeme başarılı olana kadar **Ödeme bekleniyor** değerini gösterir. |
+| Bir raporun kilidini açmak için tek rapor | Kilit açmayı onayladığınızda. |
+| Aylık abonelik | Her hizmet ayının başında. |
+| Yıllık abonelik | Her hizmet yılının başında. Krediler halen aylık olarak verilmektedir. |
+
+## Başarısız yenileme
+
+Abonelik yenileme işlemi başarısız olursa mevcut durum için **Ayarlar › Faturalandırma**'yi kontrol edin ve ödeme yönteminizi güncelleyin. Ödeme ödenmemişken:
+
+- Çalışma alanı bir ödeme bildirimi gösterebilir.
+- Ödeme başarılı olana kadar hizmet ayına ilişkin yeni krediler verilmez.
+- Kabul edilen sızma testleri ve mevcut raporlar etkilenmez.
+
+Abonelik kredisinde yeni bir Pentest başlatmadan önce Faturalandırma'daki ödeme güncellemesini kontrol edin.
+
+## Vergiler
+
+Vergiler, sağladığınız fatura ayrıntılarına göre ödeme sırasında hesaplanır. Faturalarda yasal adı ve vergi numarasını göstermek için ödeme sırasında bunları girin.

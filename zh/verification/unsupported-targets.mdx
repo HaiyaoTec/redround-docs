@@ -1,0 +1,43 @@
+---
+title: "不支持的目标"
+description: "RedRound 不接受的地址类型和托管平台以及原因。"
+---
+
+RedRound仅接受您拥有且可以验证的域以及域上的HTTP或HTTPS URL。
+
+## 不接受的地址类型
+
+| 地址 | 例子 |
+| --- | --- |
+| IPv4 或 IPv6 地址 | `203.0.113.10`,`2001:db8::1` |
+| IP范围 | `203.0.113.0/24` |
+| 带有 IP 地址的 URL | `https://203.0.113.10/login` |
+| 包含用户名或密码的 URL | `https://user:pass@example.com/` |
+| 没有有效公共后缀的域 | `intranet.local` |
+
+注册一个合格的域或基于域的 URL 以继续。
+
+## 托管平台
+
+不接受托管在以下平台上的站点，因为该平台运营服务器，并且只有该平台可以授权测试它们：
+
+| 平台 | 已识别地址的示例 |
+| --- | --- |
+| Shopify | `*.myshopify.com` ，Shopify上的自定义域 |
+| Wix | `*.wixsite.com` ，Wix上的自定义域 |
+| Squarespace | Squarespace上的自定义域 |
+| WordPress.com | `*.wordpress.com` ，WordPress.com上的自定义域 |
+| Webflow | `*.webflow.io` ，Webflow上的自定义域 |
+| Framer | `*.framer.app`,`*.framer.website` |
+| GitHub Pages | `*.github.io` |
+| Notion | `*.notion.site` |
+| Carrd | `*.carrd.co` |
+| Weebly | `*.weebly.com`,`*.weeblysite.com` |
+
+当您添加目标以及提交渗透测试时，RedRound通过域名、其CNAME记录和响应标头来识别这些平台。如果识别出目标，则消息会命名平台。
+
+<Note>
+  支持自托管WordPress。只有WordPress.com上托管的网站不是。
+</Note>
+
+如果您认为目标被错误识别，请通过电子邮件发送[support@redround.com](mailto:support@redround.com)并附上地址。

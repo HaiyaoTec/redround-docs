@@ -1,27 +1,25 @@
 ---
-title: "Concepts essentiels"
-sidebarTitle: "Concepts essentiels"
-description: "Comprendre les objets et la portée d’un Pentest."
+title: "Concepts de base"
+description: "Comprenez les relations entre les espaces de travail, les actifs, les cibles, les applications, les pentests, les rapports et les retests."
 ---
 
-RedRound distingue les Targets que vous enregistrez de la portée que vous autorisez dans chaque Pentest.
+Les **Cibles que vous sélectionnez** définissent la portée d’un Pentest. Les adresses liées aux groupes d'actifs et les applications sont des groupes facultatifs pour les cibles qui servent le même produit ou système. Un Pentest peut inclure des cibles sur tous les actifs et applications.
 
-| Objet | Définition |
+| Objet | Qu'est-ce que c'est |
 | --- | --- |
-| **Workspace** | Contient les membres, Targets, Pentests, rapports et informations de facturation. |
-| **Asset** | Regroupe les Targets qui partagent un nom d’hôte. Le domaine racine et son `www` correspondant partagent un Asset. |
-| **Target** | Un domaine ou une URL enregistré, par exemple `example.com` ou `https://api.example.com/v1/`. |
-| **Application** | Un regroupement facultatif de Targets appartenant au même produit ou système. |
-| **Pentest** | Une demande avec sa propre portée, ses paramètres et son autorisation. |
-| **Report** | Le résultat publié d’un Pentest, avec une version web et un PDF selon les droits d’accès. |
-| **Retest** | La vérification des corrections apportées aux findings d’un Report. |
+| **Espace de travail** | Contient vos membres, cibles, pentests, rapports et facturation. |
+| **Actif** | Regroupe les cibles par nom d’hôte. Le domaine racine et son nom d'hôte `www` correspondant partagent un seul actif. D'autres sous-domaines forment des actifs distincts. |
+| **Cible** | Un domaine ou une URL enregistré, tel que `example.com` ou `https://api.example.com/v1/` . Chaque cible appartient à un actif. |
+| **Application** | Un groupe facultatif de cibles qui servent un produit ou un système. Une Cible peut appartenir à plusieurs Applications. |
+| **Périmètre du test** | Les cibles sélectionnées, leurs adresses réelles, une description de chaque cible, les exclusions et l'autorisation. |
+| **Pentest** | Une demande d’évaluation avec sa propre portée et ses propres paramètres. Lors de l'acceptation, RedRound conserve un instantané de la portée approuvée. |
+| **Rapport** | Les résultats publiés d'un Pentest, avec un rapport web et PDF là où votre accès le permet. Les révisions créent de nouvelles versions. |
+| **Contre-test** | Vérification des correctifs déployés pour les résultats sélectionnés et les emplacements concernés à partir d'un rapport existant. |
 
-## Portée
+## Portée et autorisation
 
-- La propriété des domaines est vérifiée avant l’acceptation de chaque Pentest.
-- Seuls les Targets sélectionnés et autorisés sont concernés.
-- Les modifications ultérieures des Assets, Targets ou Applications ne modifient pas une portée acceptée.
+- Vérifiez la propriété des domaines réels avant de soumettre un Pentest. Une preuve de domaine racine peut couvrir ses sous-domaines. Voir [Vérification de propriété](/fr/verification) .
+- RedRound évalue uniquement les cibles que vous sélectionnez et autorisez, dans votre fenêtre de test et vos exclusions.
+- Les modifications ultérieures apportées à un actif, une cible ou une application laissent inchangées la portée acceptée et le rapport publié.
 
-Voir [Créer un Pentest](/fr/core/pentests/test-scope).
-
-[Lire la référence complète en anglais](/core-concepts)
+Voir [Créer un test d'intrusion](/fr/core/pentests/test-scope) pour les étapes de soumission.

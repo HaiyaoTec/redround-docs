@@ -1,0 +1,45 @@
+---
+title: "Vérification du dépannage"
+description: "Pourquoi un contrôle de propriété n'a pas réussi et comment corriger chaque message d'erreur."
+---
+
+Lorsqu'une vérification échoue, la boîte de dialogue de propriété affiche la raison et, le cas échéant, la valeur trouvée.
+
+## Messages d'erreur
+
+| Message | Cause | Réparer |
+| --- | --- | --- |
+| La preuve n'a pas été trouvée ou ne correspond pas. | L'enregistrement, le fichier ou la balise existe mais ne contient pas votre valeur exacte ou n'a pas été trouvé. | Copiez à nouveau la valeur depuis la console. Supprimez les espaces ou les guillemets supplémentaires. |
+| Nous n'avons pas pu rechercher les enregistrements DNS. | Une erreur de recherche DNS temporaire. | Réessayez dans une minute. |
+| Nous n'avons pas pu trouver le domaine dans DNS. | Le domaine ne se résout pas. | Vérifiez que le domaine possède un enregistrement A, AAAA ou CNAME. |
+| Le domaine pointe vers une adresse à laquelle nous ne nous connectons pas. | Le domaine est résolu en une adresse privée, locale ou réservée. | Vérifiez plutôt avec un enregistrement DNS TXT. |
+| La page redirige vers une adresse que nous ne suivons pas. | Une redirection est dirigée vers un autre domaine racine, un port autre que celui par défaut, ou plus de quatre fois. | Servez le fichier ou la balise sans rediriger vers un autre domaine. |
+| Le domaine n'a pas répondu à temps. | Le serveur n'a pas répondu. | Vérifiez que le site est en ligne, puis réessayez. |
+| Nous n'avons pas pu nous connecter au domaine. | La connexion a échoué. | Vérifiez les règles de pare-feu susceptibles de bloquer les vérifications de RedRound. |
+| La page est trop grande pour être lue. | Le fichier fait plus de 4 Ko ou la page d'accueil fait plus de 256 Ko. | Utilisez la méthode DNS TXT ou réduisez la taille de la réponse. |
+| La page a répondu avec le statut *code* . | Le serveur a renvoyé un statut autre que `200` . | Assurez-vous que l'adresse renvoie `200` sans connexion. |
+| Le fichier n'est pas encore là : le chemin répond 404. | Le fichier ne se trouve pas à `/.well-known/redround-verification.txt` . | Vérifiez le nom du dossier, y compris le point initial. |
+| Trop de tentatives de vérification. | Plus de 10 vérifications du domaine en 10 minutes. | Attendez 10 minutes. |
+
+## Les modifications DNS ne sont pas encore visibles
+
+Les fournisseurs DNS peuvent mettre de quelques minutes à quelques heures pour publier les modifications. Vérifiez auprès de :
+
+```bash
+dig +short TXT example.com @1.1.1.1
+```
+
+RedRound utilise le DNS Cloudflare sur HTTPS ( 1.1.1.1 ), cette commande montre donc ce que voit RedRound.
+
+## Revérification nécessaire
+
+**Nouvelle vérification requise** signifie qu'une preuve qui était valide auparavant n'a pas réussi le dernier contrôle avec la même méthode. Causes courantes :
+
+- L'enregistrement, le fichier ou la balise a été supprimé lors d'une modification de site ou de DNS.
+- Le domaine a été transféré vers un autre fournisseur DNS et l'enregistrement n'a pas été copié.
+
+Publiez à nouveau la preuve et sélectionnez **Revérifier la propriété** . Si une preuve réalisée avec une méthode différente est toujours valable, elle reste en vigueur.
+
+## Un chèque a été interrompu
+
+Si la boîte de dialogue indique que la dernière vérification a été interrompue, réessayez. Un contrôle interrompu ne remplace pas les preuves existantes.

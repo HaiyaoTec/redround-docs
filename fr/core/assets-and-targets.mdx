@@ -1,0 +1,69 @@
+---
+title: "Actifs et cibles"
+description: "Enregistrez les domaines et les URL que vous souhaitez tester, comprenez comment les cibles sont regroupées en actifs et gérez-les au fil du temps."
+---
+
+Un **Cible** est un domaine ou une URL spécifique que vous enregistrez. RedRound regroupe les cibles qui partagent un hôte dans un **Actif** . Vous ajoutez des cibles ; Les actifs sont créés pour vous.
+
+## Adresses prises en charge
+
+| Adresse | Accepté | Exemple |
+| --- | --- | --- |
+| Domaine ou sous-domaine | Oui, en tant que cible de nom d'hôte | `example.com`, `app.example.com` |
+| URL HTTP ou HTTPS sur un domaine | Oui, en tant que cible URL | `https://example.com/admin`, `https://api.example.com/v1/` |
+| Adresse IPv4 ou IPv6, plage IP ou URL avec une adresse IP | Non | `203.0.113.10`, `https://203.0.113.10/` |
+| URL contenant un nom d'utilisateur ou un mot de passe | Non | `https://user:pass@example.com/` |
+| Site sur une plateforme hébergée | Non | Voir [Cibles non prises en charge](/fr/verification/unsupported-targets) |
+
+Une cible URL conserve son protocole, son port, son chemin, sa requête et son fragment tels qu'ils ont été saisis. L'enregistrement d'une URL n'enregistre pas d'autres chemins ou services sur le même hôte.
+
+## Comment les cibles sont regroupées en actifs
+
+- `example.com` et `www.example.com` appartiennent au même actif. Les deux adresses sont conservées et chacune doit être couverte par un justificatif de propriété valide. Une preuve de domaine racine peut couvrir les deux.
+- Chaque autre sous-domaine est un actif distinct. `api.example.com` et `app.example.com` sont deux atouts.
+- Différents protocoles, ports et chemins sur le même hôte sont des cibles différentes dans le même actif.
+- Les hôtes ne sont pas regroupés par adresse IP. Deux domaines qui correspondent à la même adresse IP restent dans des actifs distincts.
+
+Les enregistrements suivants produisent 2 actifs et 6 cibles :
+
+| Cible | Taper | Actif |
+| --- | --- | --- |
+| `example.com` | Nom d'hôte | `example.com` |
+| `https://example.com/` | URL | `example.com` |
+| `https://www.example.com/admin` | URL | `example.com` |
+| `https://example.com:8443/` | URL | `example.com` |
+| `https://api.example.com/v1/` | URL | `api.example.com` |
+| `https://api.example.com/v2/` | URL | `api.example.com` |
+
+## Ajouter des cibles
+
+<Steps>
+  <Step title="Actifs ouverts">
+    Dans la console, accédez à **Actifs** et sélectionnez **Ajouter une cible** .
+  </Step>
+  <Step title="Entrez l'adresse">
+    Saisissez un domaine ou une URL. Pour en ajouter plusieurs à la fois, importez un fichier texte avec une adresse par ligne.
+  </Step>
+  <Step title="Vérifier la propriété">
+    Si le domaine n'est pas encore vérifié, passez à [vérification de la propriété](/fr/verification) . Un domaine déjà couvert par une preuve existante est réutilisé.
+  </Step>
+</Steps>
+
+Si vous saisissez une adresse déjà enregistrée dans l'espace de travail, RedRound affiche la cible existante au lieu de créer un doublon.
+
+## Vues
+
+**Actifs** a deux vues :
+
+- **Groupes d’actifs** affiche chaque actif avec ses cibles en dessous. Utilisez-le pour voir ce que vous possédez sur chaque hôte.
+- **Toutes les cibles** répertorie chaque cible. Utilisez-le pour trouver une entrée spécifique.
+
+Chaque ligne affiche l'adresse, le type, l'actif, le statut de propriété, les applications liées et un menu avec des détails, vérifier, modifier, lier à une application et archiver.
+
+## Modifier et archiver
+
+- **Modifier une description** ne change aucune portée.
+- **Changer une adresse** conserve l'adresse précédente dans les étendues et les rapports acceptés. Vérifiez la propriété de l'adresse mise à jour et examinez tous les liens d'application concernés.
+- **Archivage** une cible ou un actif l'empêche d'être utilisé dans de nouveaux pentests. Il n’annule pas les pentests acceptés, ne restaure pas les crédits utilisés et ne supprime pas les rapports. Vous pouvez restaurer les éléments archivés.
+
+Les pentests acceptés et les rapports publiés conservent toujours les adresses et la portée avec lesquelles ils ont été acceptés.

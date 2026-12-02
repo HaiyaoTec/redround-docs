@@ -1,0 +1,34 @@
+---
+title: "ve papi"
+description: "Agregue el registro TXT de verificación de RedRound a un dominio que use GoDaddy DNS."
+---
+
+Utilice esta guía si su dominio utiliza los servidores de nombres de GoDaddy.
+
+<Steps>
+  <Step title="Copiar el registro de RedRound">
+    En **Activos**, abra el dominio, seleccione **Verificar dominio** y elija **DNS TXT**. Copie el nombre y el valor del registro.
+  </Step>
+  <Step title="Gestión de DNS abierta">
+    Inicie sesión en GoDaddy, abra su **Portafolio de Dominios**, seleccione el dominio y abra **DNS**.
+  </Step>
+  <Step title="Agregar el registro">
+    Seleccione **Agregar nuevo registro** e ingrese:
+
+    | Campo | Valor |
+    | --- | --- |
+    | Tipo | `TXT` |
+    | Nombre | `@` para el dominio raíz o la etiqueta del subdominio |
+    | Valor | `redround-verification=<value>` |
+    | TTL | Por defecto |
+
+    Seleccione **Guardar**.
+  </Step>
+  <Step title="Verificar">
+    Regrese a RedRound y seleccione **Verificar prueba**. Los cambios GoDaddy pueden tardar hasta una hora en aparecer.
+  </Step>
+</Steps>
+
+## Notas
+
+Si su dominio está registrado con GoDaddy pero utiliza otro proveedor de DNS, como Cloudflare, agregue el registro en ese proveedor.

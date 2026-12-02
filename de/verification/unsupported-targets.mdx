@@ -1,0 +1,43 @@
+---
+title: "Nicht unterstützte Ziele"
+description: "Adresstypen und gehostete Plattformen, die RedRound nicht akzeptiert, und warum."
+---
+
+RedRound akzeptiert nur Domänen und HTTP- oder HTTPS-URLs auf Domänen, die Sie besitzen und verifizieren können.
+
+## Adresstypen werden nicht akzeptiert
+
+| Adresse | Beispiel |
+| --- | --- |
+| IPv4- oder IPv6-Adresse | `203.0.113.10` , `2001:db8::1` |
+| IP-Bereich | `203.0.113.0/24` |
+| URL mit einer IP-Adresse | `https://203.0.113.10/login` |
+| URL, die einen Benutzernamen oder ein Passwort enthält | `https://user:pass@example.com/` |
+| Domain ohne gültiges öffentliches Suffix | `intranet.local` |
+
+Registrieren Sie eine geeignete Domäne oder eine domänenbasierte URL, um fortzufahren.
+
+## Gehostete Plattformen
+
+Websites, die auf den folgenden Plattformen gehostet werden, werden nicht akzeptiert, da die Plattform die Server betreibt und nur die Plattform deren Tests genehmigen kann:
+
+| Plattform | Beispiele für erkannte Adressen |
+| --- | --- |
+| Shopify | `*.myshopify.com` , benutzerdefinierte Domänen auf Shopify |
+| Wix | `*.wixsite.com` , benutzerdefinierte Domänen auf Wix |
+| Squarespace | Benutzerdefinierte Domänen auf Squarespace |
+| WordPress.com | `*.wordpress.com` , benutzerdefinierte Domänen auf WordPress.com |
+| Webflow | `*.webflow.io` , benutzerdefinierte Domänen auf Webflow |
+| Framer | `*.framer.app` , `*.framer.website` |
+| GitHub Pages | `*.github.io` |
+| Notion | `*.notion.site` |
+| Carrd | `*.carrd.co` |
+| Weebly | `*.weebly.com` , `*.weeblysite.com` |
+
+RedRound erkennt diese Plattformen anhand des Domänennamens, ihrer CNAME-Einträge und Antwortheader, wenn Sie ein Ziel hinzufügen und erneut, wenn Sie einen Pentest einreichen. Wenn ein Ziel erkannt wird, benennt die Nachricht die Plattform.
+
+<Note>
+  Selbstgehostetes WordPress wird unterstützt. Nur auf WordPress.com gehostete Websites sind dies nicht.
+</Note>
+
+Wenn Sie glauben, dass ein Ziel versehentlich erkannt wurde, senden Sie eine E-Mail mit der Adresse an [support@redround.com](mailto:support@redround.com).

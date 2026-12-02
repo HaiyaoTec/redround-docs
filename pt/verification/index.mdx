@@ -1,11 +1,87 @@
 ---
-title: "Verificação de propriedade"
-sidebarTitle: "Verificação de propriedade"
-description: "Escolha um método para verificar a propriedade do domínio."
+title: "Visão geral da verificação de propriedade"
+sidebarTitle: "Visão geral"
+description: "Prove que possui um domínio antes de o RedRound o testar. Escolha um método de verificação e siga o guia do seu fornecedor ou host DNS."
 ---
 
-A RedRound verifica a propriedade do domínio antes de aceitar cada Pentest. Pode usar DNS TXT, um ficheiro ou uma meta tag HTML. Uma prova no domínio raiz pode abranger subdomínios.
+RedRound testa apenas domínios que comprovadamente possui. Publica um valor de verificação no domínio e RedRound verifica-o. Nada é testado até que a propriedade seja verificada, e a propriedade é verificada novamente antes de cada pentest ser aceite.
 
-São permitidas no máximo 10 verificações por domínio em 10 minutos. A verificação não adiciona Targets automaticamente a um Pentest.
+## Métodos de verificação
 
-[Consultar a referência completa em inglês](/verification)
+<CardGroup cols={3}>
+  <Card title="Registo DNS TXT" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z" /></svg>} href="/pt/verification/dns-txt">
+    Adicione um registo TXT ao seu fornecedor DNS. Funciona para qualquer domínio.
+  </Card>
+  <Card title="Arquivo de verificação" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z" /></svg>} href="/pt/verification/verification-file">
+    Carregue um ficheiro de texto no seu site.
+  </Card>
+  <Card title="Metatag HTML" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" /></svg>} href="/pt/verification/html-meta">
+    Adicione uma meta tag à sua página inicial.
+  </Card>
+</CardGroup>
+
+| Método | Onde publica | Melhor quando |
+| --- | --- | --- |
+| [Registo DNS TXT](/pt/verification/dns-txt) | Um registo TXT no domínio | Pode editar o DNS. Um registo no domínio raiz cobre os seus subdomínios. |
+| [Arquivo de verificação](/pt/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | Pode fazer upload de ficheiros para o servidor web. |
+| [Metatag HTML](/pt/verification/html-meta) | `<head>` de `https://<domain>/` | Pode editar o modelo da página inicial. |
+
+## Guias por fornecedor
+
+### Fornecedores de DNS
+
+| Provedor | Método |
+| --- | --- |
+| [nuvemflare](/pt/verification/cloudflare) | Registo DNS TXT |
+| [Rota Amazónica 53](/pt/verification/route-53) | Registo DNS TXT |
+| [Vai Papá](/pt/verification/godaddy) | Registo DNS TXT |
+| [Nome barato](/pt/verification/namecheap) | Registo DNS TXT |
+
+### Alojamento e servidores web
+
+| Plataforma | Método |
+| --- | --- |
+| [Vercel](/pt/verification/vercel) | Registo DNS TXT ou ficheiro de verificação |
+| [Netlificar](/pt/verification/netlify) | Registo DNS TXT ou ficheiro de verificação |
+| [Nginx](/pt/verification/nginx) | Arquivo de verificação |
+| [WordPress (auto-hospedado)](/pt/verification/wordpress) | Meta tag HTML ou ficheiro de verificação |
+
+## O valor de verificação
+
+Cada espaço de trabalho tem um valor de verificação, neste formato:
+
+```text
+redround-verification=<value>
+```
+
+Encontre o seu valor na consola, em **Ativos** , na caixa de diálogo de propriedade de qualquer domínio. Todos os métodos utilizam o mesmo valor. A meta tag utiliza apenas a parte após `=` .
+
+## Domínio raiz e subdomínios
+
+Ao verificar, escolha onde publicar a prova:
+
+- **Domínio raiz (recomendado)** : uma demonstração em `example.com` abrange `example.com` e todos os seus subdomínios, como `www.example.com` e `api.example.com` , neste espaço de trabalho.
+- **Apenas este domínio**: uma demonstração em `app.example.com` cobre apenas `app.example.com`. Não cobre o domínio raiz ou outros subdomínios.
+
+RedRound procura primeiro a demonstração no próprio domínio. Se não estiver lá, verifica o domínio raiz. O domínio raiz é determinado com a Lista Pública de Sufixos, pelo que, para um domínio como `myname.github.io` , `github.io` é tratado como um sufixo.
+
+## Status
+
+| Estatuto | Significado |
+| --- | --- |
+| **Verificado diretamente** | Uma prova válida é publicada neste domínio. |
+| **Abrangido pelo domínio raiz** | Uma prova válida no domínio raiz cobre este domínio. |
+| **Não verificado** | Nenhuma prova válida foi encontrada. |
+| **Nova verificação necessária** | Uma prova era válida antes, mas a última verificação do mesmo método não foi aprovada. |
+
+## O que a verificação não faz
+
+<Warning>
+  A verificação de um domínio não o adiciona a nenhum pentest. Cada pentest testa apenas os alvos selecionados e verifica novamente a propriedade dos seus domínios no momento do envio.
+</Warning>
+
+## Limites
+
+- Até 10 verificações por domínio em 10 minutos.
+- Os registos DNS são lidos através do DNS Cloudflare em HTTPS .
+- As verificações de ficheiros e meta seguem até quatro redireccionamentos, apenas para endereços no mesmo domínio raiz e apenas nas portas HTTP e HTTPS padrão.

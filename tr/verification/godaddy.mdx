@@ -1,0 +1,34 @@
+---
+title: "GoDaddy"
+description: "RedRound doğrulama TXT kaydını GoDaddy DNS kullanan bir alan adına ekleyin."
+---
+
+Alan adınız GoDaddy'nin ad sunucularını kullanıyorsa bu kılavuzu kullanın.
+
+<Steps>
+  <Step title="Kaydı RedRound'dan kopyalayın">
+    **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi seçin ve **DNS TXT**'yi seçin. Kayıt adını ve değerini kopyalayın.
+  </Step>
+  <Step title="DNS yönetimini aç">
+    GoDaddy'de oturum açın, **Alan Adı Portföyü**'nizi açın, alanı seçin ve **DNS**'yi açın.
+  </Step>
+  <Step title="Kaydı ekle">
+    **Yeni Kayıt Ekle**'yi seçin ve şunu girin:
+
+    | Alan | Değer |
+    | --- | --- |
+    | Tip | `TXT` |
+    | İsim | Kök etki alanı veya alt etki alanı etiketi için `@` |
+    | Değer | `redround-verification=<value>` |
+    | TTL | Varsayılan |
+
+    **Kaydet**'yi seçin.
+  </Step>
+  <Step title="Doğrulamak">
+    RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin. GoDaddy değişikliklerinin görünmesi bir saat kadar sürebilir.
+  </Step>
+</Steps>
+
+## Notlar
+
+Etki alanınız GoDaddy'ye kayıtlıysa ancak Cloudflare gibi başka bir DNS sağlayıcısı kullanıyorsa, bunun yerine kaydı o sağlayıcıya ekleyin.

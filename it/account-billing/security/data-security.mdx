@@ -1,0 +1,40 @@
+---
+title: "Sicurezza dei dati"
+description: "Dove RedRound archivia i tuoi dati, come vengono protetti report, prove e account di test e chi può accedervi."
+---
+
+## Dove vengono archiviati i dati
+
+RedRound funziona su Cloudflare . I database e l'archiviazione di file vengono creati nella giurisdizione degli Stati Uniti di Cloudflare. Il trattamento dei dati personali è descritto nella [politica sulla riservatezza](https://redround.com/privacy-policy).
+
+| Dati | Memorizzato in |
+| --- | --- |
+| Account, aree di lavoro, target, pentest e metadati dei report | Cloudflare D1 , giurisdizione statunitense |
+| Segnala contenuti, prove e PDF | Cloudflare R2 , giurisdizione statunitense, deposito privato |
+
+## Rapporti e prove
+
+- I report sono disponibili solo per i membri dell'area di lavoro, in base al livello di accesso del report.
+- Il download dei report e l'accesso alle prove richiedono che un membro dell'area di lavoro abbia effettuato l'accesso con l'accesso al report appropriato.
+- Le pagine dei report non vengono mai memorizzate nella cache e non sono indicizzate dai motori di ricerca.
+- Cookie, intestazioni di autorizzazione e token in evidenza vengono mascherati prima della pubblicazione.
+- Le notifiche e-mail contengono solo un breve riepilogo e un collegamento che richiede l'accesso. I dettagli sulla ricerca e i PDF non vengono inviati tramite e-mail.
+
+## Conti di prova
+
+I dettagli di accesso forniti per il test vengono crittografati prima dell'archiviazione. Vengono utilizzati solo per testare il Target in quel pentest e non vengono mostrati per supportare lo staff. Puoi sostituirli o rimuoverli durante la modifica di una bozza. Dopo l'invio, i dettagli sono di sola lettura.
+
+## Pagamenti
+
+I dettagli del pagamento sono gestiti da Stripe. RedRound non riceve né memorizza i numeri delle carte.
+
+## Fornitori di servizi
+
+| Fornitore | Scopo |
+| --- | --- |
+| Cloudflare | Hosting, database, archiviazione di file e DNS |
+| Stripe | Pagamenti, abbonamenti e fatture |
+| Resend | E-mail transazionale |
+| Google | Accedi, solo se scegli l'accesso Google |
+
+Le analisi sul sito Web pubblico vengono caricate solo con il tuo consenso, ove richiesto. La console e le pagine di accesso non caricano analisi o tag pubblicitari.

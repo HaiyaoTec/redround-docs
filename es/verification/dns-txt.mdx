@@ -1,0 +1,51 @@
+---
+title: "Registro DNS TXT"
+description: "Verifique la propiedad del dominio agregando un registro RedRound TXT en su proveedor de DNS."
+---
+
+Agregue un registro TXT que contenga el valor de verificación de su espacio de trabajo. Este método funciona para cualquier dominio y un registro en el dominio raíz cubre todos sus subdominios.
+
+## Detalles del registro
+
+| Campo | Valor |
+| --- | --- |
+| **Tipo** | `TXT` |
+| **Nombre** | `@` para el dominio raíz o la etiqueta del subdominio, como `app` para `app.example.com` |
+| **Valor** | `redround-verification=<value>` |
+| **TTL** | El valor predeterminado de su proveedor, o 300 segundos |
+
+La consola muestra el nombre y valor exactos con botones de copiar.
+
+## Pasos
+
+<Steps>
+  <Step title="Abrir el cuadro de diálogo de propiedad">
+    En **Activos**, abra el dominio y seleccione **Verificar dominio**. Elija dónde publicar la prueba y luego elija **DNS TXT**.
+  </Step>
+  <Step title="Agregar el registro">
+    Inicie sesión en su proveedor de DNS y agregue un registro TXT con el nombre y el valor que se muestran. Conserve todos los registros TXT existentes, como SPF.
+  </Step>
+  <Step title="Verificar">
+    Regrese a RedRound y seleccione **Verificar prueba**. La mayoría de los proveedores publican registros en cuestión de minutos. Algunos tardan más.
+  </Step>
+</Steps>
+
+## Comprueba el registro tú mismo
+
+```bash
+dig +short TXT example.com
+```
+
+La salida debe incluir una línea con su valor exacto:
+
+```text
+"redround-verification=<value>"
+```
+
+## Notas
+
+- Pueden existir varios registros TXT con el mismo nombre. RedRound acepta la prueba si alguna de ellas coincide exactamente.
+- Si su proveedor agrega el dominio al nombre automáticamente, ingrese solo `@` o la etiqueta del subdominio, no el dominio completo.
+- Mantenga el registro en su lugar. RedRound lo vuelve a comprobar antes de cada pentest.
+
+Guías: [Llamarada de nube](/es/verification/cloudflare) · [Ruta Amazónica 53](/es/verification/route-53) · [ve papi](/es/verification/godaddy) · [Nombre barato](/es/verification/namecheap)

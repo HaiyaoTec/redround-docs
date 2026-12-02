@@ -1,0 +1,41 @@
+---
+title: "Netlify"
+description: "Netlify tarafından sunulan bir alanı, Netlify DNS'deki bir DNS TXT kaydıyla veya yayınlama dizininizdeki bir doğrulama dosyasıyla doğrulayın."
+---
+
+Netlify tarafından sunulan bir alanı iki şekilde doğrulayabilirsiniz.
+
+<Tabs>
+  <Tab title="DNS TXT kaydı">
+    Etki alanı Netlify DNS kullanıyorsa bunu kullanın. Aksi takdirde kaydı DNS sağlayıcınıza ekleyin; bkz. [DNS TXT kaydı](/tr/verification/dns-txt).
+
+    <Steps>
+      <Step title="DNS ayarlarını aç">
+        Netlify'de **Alanlar**'ye gidin, etki alanını seçin ve DNS ayarlarını açın.
+      </Step>
+      <Step title="Kaydı ekle">
+        **Yeni kayıt ekle**'yi seçin. `TXT` türünü seçin, ad olarak `@` veya alt etki alanı etiketini ve değer olarak `redround-verification=<value>`'yi girin.
+      </Step>
+      <Step title="Doğrulamak">
+        RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Doğrulama dosyası">
+    <Steps>
+      <Step title="Dosyayı sitenize ekleyin">
+        İndirilen dosyayı yayınlama dizininizin içindeki `.well-known/redround-verification.txt` konumuna yerleştirin. `public` veya `static` gibi statik klasöre sahip çerçeveler için, yapının onu kopyalaması için onu oraya koyun.
+      </Step>
+      <Step title="Dağıt">
+        Doğruladığınız üretim etki alanına dağıtın.
+      </Step>
+      <Step title="Doğrulamak">
+        Onaylamak için `https://<domain>/.well-known/redround-verification.txt`'yi açın, ardından RedRound'de **Kanıtı doğrula**'yi seçin.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notlar
+
+Netlify, `!` ile bir kural zorunlu kılınmadığı sürece, yönlendirme kurallarını uygulamadan önce mevcut bir dosyayı sunar. Zorunlu tümünü yakalama kuralı kullanıyorsanız doğrulama dosyası için bir istisna ekleyin.

@@ -1,0 +1,42 @@
+---
+title: "韦尔塞尔"
+description: "使用 Vercel DNS 中的 DNS TXT 记录或项目中的验证文件验证 Vercel 提供服务的域。"
+---
+
+您可以通过两种方式验证Vercel服务的域。
+
+<Tabs>
+  <Tab title="DNS TXT 记录">
+    如果域使用Vercel的名称服务器，请使用此选项。否则，请在您的 DNS 提供商处添加记录；见[DNS TXT 记录](/zh/verification/dns-txt)。
+
+    <Steps>
+      <Step title="打开域名">
+        在Vercel仪表板中，打开团队的**域名**并选择域。
+      </Step>
+      <Step title="添加记录">
+        添加类型为`TXT` 、名称为`@`或子域标签以及值`redround-verification=<value>`的 DNS 记录。
+      </Step>
+      <Step title="核实">
+        返回到RedRound并选择**验证证明** 。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="验证文件">
+    <Steps>
+      <Step title="将文件添加到您的项目中">
+        将下载的文件保存为`public/.well-known/redround-verification.txt` 。 Vercel上的大多数框架（包括 Next.js）都提供站点根目录下的`public`文件夹。
+      </Step>
+      <Step title="部署">
+        部署到您正在验证的生产域。
+      </Step>
+      <Step title="核实">
+        打开`https://<domain>/.well-known/redround-verification.txt`确认，然后在RedRound中选择**验证证明** 。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 笔记
+
+- 如果您的项目使用捕获每个路径的重写或中间件，请确保`/.well-known/redround-verification.txt`仍返回该文件。
+- 每个域都单独检查。预览部署上的文件不会验证生产域。

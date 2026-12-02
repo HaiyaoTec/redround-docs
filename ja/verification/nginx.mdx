@@ -1,0 +1,49 @@
+---
+title: "Nginx"
+description: "Nginx Web サーバーから RedRound 検証ファイルを提供します。"
+---
+
+検証ファイルを`/.well-known/redround-verification.txt`で提供します。
+
+## オプション 1: ファイルを Web ルートに配置します。
+
+Nginxが`root`ディレクトリから静的ファイルを提供する場合は、そこにフォルダーとファイルを作成します。
+
+```bash
+sudo mkdir -p /var/www/example.com/.well-known
+sudo cp redround-verification.txt /var/www/example.com/.well-known/
+```
+
+`/var/www/example.com`を`server`ブロックの`root`に置き換えます。
+
+## オプション 2: ロケーション ブロックを追加する
+
+サイトがアプリケーション サーバーへのプロキシである場合は、ファイルを直接提供する場所を追加します。ドメインの`server`ブロック内:
+
+```nginx
+location = /.well-known/redround-verification.txt {
+    alias /etc/nginx/redround/redround-verification.txt;
+    default_type text/plain;
+}
+```
+
+次に、ファイルをコピーしてNginxをリロードします。
+
+```bash
+sudo mkdir -p /etc/nginx/redround
+sudo cp redround-verification.txt /etc/nginx/redround/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+## 確認する
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+応答は、最初の行に値を含む`200`である必要があります。次に、 RedRoundで**証拠を検証する**を選択します。
+
+## 注意事項
+
+- この方法で検証するすべてのドメインの`server`ブロック (HTTPSサーバー ブロックを含む) に場所を追加します。
+- ルールが`location ~ /\. { deny all; }`などのドットで始まるパスを拒否する場合は、その上に完全一致の場所を配置するか、 `.well-known`を除外します。

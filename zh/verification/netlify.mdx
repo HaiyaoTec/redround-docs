@@ -1,0 +1,41 @@
+---
+title: "网络化"
+description: "使用 Netlify DNS 中的 DNS TXT 记录或发布目录中的验证文件验证 Netlify 提供的域。"
+---
+
+您可以通过两种方式验证Netlify服务的域。
+
+<Tabs>
+  <Tab title="DNS TXT 记录">
+    如果域使用Netlify DNS，请使用此选项。否则，请在您的 DNS 提供商处添加记录；见[DNS TXT 记录](/zh/verification/dns-txt)。
+
+    <Steps>
+      <Step title="打开 DNS 设置">
+        在Netlify中，转到**域名** ，选择域，然后打开其 DNS 设置。
+      </Step>
+      <Step title="添加记录">
+        选择**添加新记录**。选择类型`TXT` ，输入`@`或子域标签作为名称，并输入`redround-verification=<value>`作为值。
+      </Step>
+      <Step title="核实">
+        返回到RedRound并选择**验证证明** 。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="验证文件">
+    <Steps>
+      <Step title="将文件添加到您的网站">
+        将下载的文件放在发布目录中的`.well-known/redround-verification.txt`中。对于具有静态文件夹的框架，例如`public`或`static` ，请将其放在那里，以便构建复制它。
+      </Step>
+      <Step title="部署">
+        部署到您正在验证的生产域。
+      </Step>
+      <Step title="核实">
+        打开`https://<domain>/.well-known/redround-verification.txt`确认，然后在RedRound中选择**验证证明** 。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 笔记
+
+Netlify在应用重定向规则之前提供现有文件，除非使用`!`强制使用规则。如果您使用强制捕获所有规则，请为验证文件添加例外。

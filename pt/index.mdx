@@ -1,17 +1,48 @@
 ---
-title: "Documentação RedRound"
-sidebarTitle: "Documentação RedRound"
-description: "Conheça Workspaces, Assets, Targets, Pentests, relatórios e verificação de propriedade de domínios."
+title: "Centro de documentação RedRound"
+sidebarTitle: "Centro de documentação"
+description: "Configure alvos, verifique a propriedade do domínio e leia os seus relatórios de pentest. Referência de produto, faturação e tratamento de dados para clientes RedRound."
 ---
 
-A RedRound realiza Pentests autorizados em domínios cuja propriedade foi verificada. Registe Targets, verifique o domínio, selecione o âmbito e envie o Pentest.
+RedRound executa testes de intrusão autorizados em sites de que é proprietário. Regista os domínios e URLs a testar, verifica a propriedade do domínio, seleciona os alvos no âmbito e envia um Pentest. Cada descoberta no relatório é revista por um investigador de segurança antes de ser publicada e vem com a sua localização, as provas e os passos para a corrigir.
 
-## Páginas traduzidas
+Esta documentação aborda o funcionamento de cada parte do produto: o que configura, o que o RedRound verifica antes do início do teste, o que o relatório contém e como funciona a faturação e o tratamento de dados.
 
-- [Conceitos principais](/pt/core-concepts)
-- [Verificação de propriedade](/pt/verification)
-- [Criar um Pentest](/pt/core/pentests/test-scope)
-- [Planos e preços](/pt/account-billing/plans/plan-overview)
-- [Segurança da conta](/pt/account-billing/security/account-security)
+## Explorar a documentação
 
-Consulte a [referência completa em inglês](/).
+<CardGroup cols={2}>
+  <Card title="Conceitos centrais" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H9C10.1947 3 11.2671 3.52375 12 4.35418C12.7329 3.52375 13.8053 3 15 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM20 19V5H15C13.8954 5 13 5.89543 13 7V19H20ZM11 19V7C11 5.89543 10.1046 5 9 5H4V19H11Z" /></svg>} href="/pt/core-concepts">
+    Espaços de trabalho, ativos, destinos, aplicações, pentests e relatórios e como se relacionam.
+  </Card>
+  <Card title="Verificação de propriedade" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z" /></svg>} href="/pt/verification">
+    Prove que possui um domínio com um registo DNS TXT, um ficheiro de verificação ou uma metatag HTML.
+  </Card>
+  <Card title="Relatórios" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7H13V17H11V7ZM15 11H17V17H15V11ZM7 13H9V17H7V13ZM15 4H5V20H19V8H15V4ZM3 2.9918C3 2.44405 3.44749 2 3.9985 2H16L20.9997 7L21 20.9925C21 21.5489 20.5551 22 20.0066 22H3.9934C3.44476 22 3 21.5447 3 21.0082V2.9918Z" /></svg>} href="/pt/core/reports/reading-a-report">
+    Leia as conclusões, verifique a cobertura, desbloqueie um relatório e solicite um novo teste.
+  </Card>
+  <Card title="Planos e preços" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z" /></svg>} href="/pt/account-billing/plans/plan-overview">
+    Compare relatórios únicos, planos mensais e anuais e veja como funciona o pentest gratuito.
+  </Card>
+</CardGroup>
+
+## Comece
+
+<Steps>
+  <Step title="Adicionar um alvo">
+    Em **Ativos** , adicione um domínio ou URL num domínio. RedRound arquiva-o automaticamente num Ativo. Consulte [Ativos e metas](/pt/core/assets-and-targets).
+  </Step>
+  <Step title="Verifique a propriedade">
+    Publique um valor de verificação no domínio. Nada é testado até que a propriedade seja verificada. Consulte [Verificação de propriedade](/pt/verification).
+  </Step>
+  <Step title="Crie e envie um Pentest">
+    Abra o **Pentests › Novo pentest**. Selecione os alvos verificados, descreva cada um deles e defina os parâmetros de teste. Envie a partir da mesma página ou guarde um rascunho para continuar mais tarde. Consulte [Crie um pentest](/pt/core/pentests/test-scope).
+  </Step>
+</Steps>
+
+## Comece pelo site
+
+Se introduzir um endereço em [redround. com](https://redround.com) , RedRound regressa ao passo de configuração desse endereço após o início de sessão. Conclua qualquer verificação em falta e reveja o seu primeiro Pentest antes de enviar.
+
+## Precisar de ajuda?
+
+Se não encontrar o que procura, envie um e-mail para [support@redround.com](mailto:support@redround.com) .

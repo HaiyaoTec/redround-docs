@@ -1,0 +1,44 @@
+---
+title: "Doğrulama dosyası"
+description: "RedRound metin dosyasını web sitenizde sabit bir yolda yayınlayarak alan adı sahipliğini doğrulayın."
+---
+
+Web sitenize bir metin dosyası yükleyin. RedRound dosyanın ilk satırını okur.
+
+## Dosya ayrıntıları
+
+| Öğe | Değer |
+| --- | --- |
+| **Adres** | `https://<domain>/.well-known/redround-verification.txt` |
+| **Kodlama** | UTF-8 düz metin |
+| **İlk satır** | `redround-verification=<value>` |
+| **Cevap** | HTTP durumu `200` |
+
+## Adımlar
+
+<Steps>
+  <Step title="Dosyayı indirin">
+    **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi, **Dosya**'yi ve **Doğrulama dosyasını indir**'yi seçin.
+  </Step>
+  <Step title="Yükle">
+    `redround-verification.txt`'yi web sitenizin kökündeki `.well-known` klasörüne yerleştirin, böylece yukarıdaki adreste sunulur.
+  </Step>
+  <Step title="Doğrulamak">
+    Değerin gösterildiğini onaylamak için adresi bir tarayıcıda açın, ardından RedRound'de **Kanıtı doğrula**'yi seçin.
+  </Step>
+</Steps>
+
+## Dosyayı kendiniz kontrol edin
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+## Gereksinimler
+
+- Dosyaya varsayılan bağlantı noktasında HTTP veya HTTPS üzerinden erişilebilir olmalıdır.
+- Yönlendirmeler yalnızca aynı kök etki alanında dört defaya kadar takip edilir.
+- `404` yanıtı, dosyanın henüz yerinde olmadığı anlamına gelir.
+- Dosya en fazla 4 KB olabilir.
+
+Kılavuzlar: [Versel](/tr/verification/vercel) · [Netlify](/tr/verification/netlify) · [Nginx](/tr/verification/nginx) · [WordPress](/tr/verification/wordpress)

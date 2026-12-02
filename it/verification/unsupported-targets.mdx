@@ -1,0 +1,43 @@
+---
+title: "Obiettivi non supportati"
+description: "Tipi di indirizzi e piattaforme ospitate che RedRound non accetta e perché."
+---
+
+RedRound accetta solo domini e URL HTTP o HTTPS su domini di tua proprietà e che puoi verificare.
+
+## Tipi di indirizzo non accettati
+
+| Indirizzo | Esempio |
+| --- | --- |
+| Indirizzo IPv4 o IPv6 | `203.0.113.10`, `2001:db8::1` |
+| Intervallo IP | `203.0.113.0/24` |
+| URL con un indirizzo IP | `https://203.0.113.10/login` |
+| URL contenente un nome utente o una password | `https://user:pass@example.com/` |
+| Dominio senza suffisso pubblico valido | `intranet.local` |
+
+Registra un dominio idoneo o un URL basato su dominio per procedere.
+
+## Piattaforme ospitate
+
+Non sono accettati siti ospitati sulle seguenti piattaforme, poiché la piattaforma gestisce i server e solo la piattaforma può autorizzare a testarli:
+
+| Piattaforma | Esempi di indirizzi riconosciuti |
+| --- | --- |
+| Shopify | `*.myshopify.com`, domini personalizzati su Shopify |
+| Wix | `*.wixsite.com`, domini personalizzati su Wix |
+| Squarespace | Domini personalizzati su Squarespace |
+| WordPress.com | `*.wordpress.com`, domini personalizzati su WordPress.com |
+| Webflow | `*.webflow.io`, domini personalizzati su Webflow |
+| Framer | `*.framer.app`, `*.framer.website` |
+| GitHub Pages | `*.github.io` |
+| Notion | `*.notion.site` |
+| Carrd | `*.carrd.co` |
+| Weebly | `*.weebly.com`, `*.weeblysite.com` |
+
+RedRound riconosce queste piattaforme dal nome di dominio, dai suoi record CNAME e dalle intestazioni di risposta, quando aggiungi un Target e di nuovo quando invii un pentest. Se viene riconosciuto un target, il messaggio nomina la piattaforma.
+
+<Note>
+  È supportato WordPress self-hosted. Solo i siti ospitati su WordPress.com non lo sono.
+</Note>
+
+Se ritieni che un target sia stato riconosciuto per errore, invia un'e-mail a [support@redround.com](mailto:support@redround.com) con l'indirizzo.

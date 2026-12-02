@@ -1,0 +1,35 @@
+---
+title: "クラウドフレア"
+description: "RedRound検証TXTレコードをCloudflare DNSを使用するドメインに追加します。"
+---
+
+ドメインのネームサーバーがCloudflareを指している場合は、このガイドを使用してください。
+
+<Steps>
+  <Step title="RedRound からレコードをコピーします">
+    **アセット**でドメインを開き、 **ドメインを検証**を選択し、 **DNS TXT**を選択します。レコード名と値をコピーします。
+  </Step>
+  <Step title="DNS レコードを開く">
+    Cloudflareダッシュボードでアカウントとドメインを選択し、 **DNS** › **記録**に移動します。
+  </Step>
+  <Step title="レコードを追加する">
+    **レコードの追加**を選択し、次のように入力します。
+
+    | 分野 | 価値 |
+    | --- | --- |
+    | タイプ | `TXT` |
+    | 名前 | ルート ドメインまたはサブドメイン ラベルの場合は`@` |
+    | TTL | `Auto` |
+    | コンテンツ | `redround-verification=<value>` |
+
+    **保存**を選択します。
+  </Step>
+  <Step title="確認する">
+    RedRoundに戻り、 **証拠を検証する**を選択します。 Cloudflareは通常、1 分以内にレコードを公開します。
+  </Step>
+</Steps>
+
+## 注意事項
+
+- TXT レコードはプロキシ処理されないため、オレンジ色の雲の設定は適用されません。
+- Cloudflareを使用してワーカーまたはページでサイトをホストする場合も、[検証ファイル](/ja/verification/verification-file)メソッドが機能します。

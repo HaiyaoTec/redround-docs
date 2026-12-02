@@ -1,0 +1,43 @@
+---
+title: "サポートされていないターゲット"
+description: "RedRound が受け入れないアドレスの種類とホストされるプラットフォーム、およびその理由。"
+---
+
+RedRoundは、所有していて検証できるドメインと、ドメイン上のHTTPまたはHTTPS URL のみを受け入れます。
+
+## 受け入れられないアドレスの種類
+
+| 住所 | 例 |
+| --- | --- |
+| IPv4 または IPv6 アドレス | `203.0.113.10`、`2001:db8::1` |
+| IP範囲 | `203.0.113.0/24` |
+| IPアドレスを含むURL | `https://203.0.113.10/login` |
+| ユーザー名またはパスワードを含む URL | `https://user:pass@example.com/` |
+| 有効なパブリックサフィックスのないドメイン | `intranet.local` |
+
+対象となるドメインまたはドメインベースの URL を登録して続行します。
+
+## ホスト型プラットフォーム
+
+次のプラットフォームでホストされているサイトは、そのプラットフォームがサーバーを運用しており、そのプラットフォームのみがサーバーのテストを許可できるため、受け入れられません。
+
+| プラットフォーム | 認識されるアドレスの例 |
+| --- | --- |
+| Shopify | `*.myshopify.com` 、Shopifyのカスタム ドメイン |
+| Wix | `*.wixsite.com` 、Wixのカスタム ドメイン |
+| Squarespace | Squarespaceのカスタム ドメイン |
+| WordPress.com | `*.wordpress.com` 、WordPress.comのカスタム ドメイン |
+| Webflow | `*.webflow.io` 、Webflowのカスタム ドメイン |
+| Framer | `*.framer.app`、`*.framer.website` |
+| GitHub Pages | `*.github.io` |
+| Notion | `*.notion.site` |
+| Carrd | `*.carrd.co` |
+| Weebly | `*.weebly.com`、`*.weeblysite.com` |
+
+RedRoundは、ターゲットを追加するとき、および侵入テストを送信するときに、ドメイン名、そのCNAMEレコード、および応答ヘッダーによってこれらのプラットフォームを認識します。ターゲットが認識されると、メッセージでプラットフォームの名前が表示されます。
+
+<Note>
+  セルフホスト型WordPressがサポートされています。 WordPress.comでホストされているサイトのみがそうではありません。
+</Note>
+
+ターゲットが誤って認識されたと思われる場合は、そのアドレスを[support@redround.com](mailto:support@redround.com)に電子メールで送信してください。

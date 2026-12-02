@@ -1,0 +1,58 @@
+---
+title: "Espaços de trabalho"
+description: "Como os espaços de trabalho mantêm os seus alvos, testes de intrusão, relatórios, membros e faturação, e o que os proprietários, administradores e membros podem fazer."
+---
+
+Um espaço de trabalho contém ativos e objetivos, registos de verificação de propriedade, aplicações, Pentests, relatórios, faturação e associação ao espaço de trabalho. O seu login pertence-lhe a si, não a um espaço de trabalho.
+
+## Possuir e aderir a espaços de trabalho
+
+- Cada utilizador pode possuir um espaço de trabalho. A inscrição cria isso e torna-se o seu proprietário.
+- Pode aderir a outros espaços de trabalho por convite. Se pertencer a mais do que um, alterne entre eles no menu no canto superior esquerdo da consola.
+- Se tiver aderido primeiro por convite, ainda poderá criar o seu próprio espaço de trabalho mais tarde em **Perfil**.
+
+## Funções
+
+Cada ambiente de trabalho tem exactamente um **Proprietário** e pode ter vários **Administradores** e **Membros** . Os membros têm acesso de leitura apenas aos dados comerciais do espaço de trabalho. Os limites de acesso e retenção de relatórios aplicam-se a todas as funções.
+
+| Ação | Proprietário | Administrador | Membro |
+| --- | --- | --- | --- |
+| Visualize ativos, aplicações, pentests, retestes, relatórios e descobertas | Por acesso | Por acesso | Por acesso |
+| Adicionar, editar, arquivar ou restaurar alvos; gerir aplicações; verificar domínios | Sim | Sim | Não |
+| Crie, edite, envie ou elimine rascunhos do Pentest | Sim | Sim | Não |
+| Pausar, retomar, cancelar ou interromper um Pentest ou Retest | Por estado da tarefa | Por estado da tarefa | Não |
+| Solicite um novo teste, atualize a descoberta do tratamento, envie feedback do relatório | Por acesso | Por acesso | Não |
+| Veja a assinatura e a utilização | Sim | Sim | Sim |
+| Gerir faturação, métodos de pagamento e faturas; fazer pagamentos | Sim | Sim | Não |
+| Desbloqueie relatórios com subscrição, créditos de compensação ou pagamento | Sim | Sim | Não |
+| Apagar relatórios | Sim | Sim | Não |
+| Convidar ou remover membros | Sim | Sim | Não |
+| Convide ou remova administradores, altere funções, transfira propriedade | Sim | Não | Não |
+| Renomeie o espaço de trabalho | Sim | Sim | Não |
+| Apague o espaço de trabalho | Sim | Não | Não |
+| Sair do espaço de trabalho | Transfira primeiro a propriedade | Sim | Sim |
+
+As definições de perfil, início de sessão, idioma e fuso horário pertencem à conta pessoal.
+
+## Sócios e convites
+
+Os proprietários e administradores convidam as pessoas por e-mail a partir de **Definições › Membros**. A caixa de diálogo do convite descreve cada função antes de a enviar. O membro é selecionado por defeito; apenas o proprietário pode escolher Admin.
+
+- Um link de convite é válido por 7 dias e pode ser utilizado uma vez.
+- A pessoa convidada deve fazer login ou registar-se com o endereço de e-mail convidado para aceitar.
+- Um espaço de trabalho pode ter até 20 convites pendentes de cada vez.
+- Os proprietários podem retirar qualquer convite pendente e gerir funções de administrador e de membro. Os administradores podem retirar convites de membros e remover membros, mas não podem gerir outros administradores.
+- A função concedida é guardada com o convite e aplicada quando é aceite.
+- Os proprietários podem transferir a propriedade para um administrador ou membro existente que ainda não possua um espaço de trabalho. O antigo Proprietário torna-se um Membro de leitura apenas.
+- As alterações de função entram em vigor nos pedidos subsequentes do servidor; uma página mais antiga não pode reter as permissões de escrita após um downgrade.
+
+Um membro que saia ou seja removido perde o acesso imediatamente. Os alvos adicionados e os testes de intrusão enviados permanecem no espaço de trabalho. Os registos de autorização mantêm o endereço de e-mail da pessoa que autorizou cada pentest.
+
+## Eliminar um espaço de trabalho
+
+Apenas o proprietário pode eliminar um espaço de trabalho de **Definições › Espaço de trabalho** . Antes de poder eliminá-lo:
+
+1. Cancele a renovação e aguarde o término de qualquer subscrição ativa.
+2. Aguarde a conclusão dos Pentests e Retestes ativos.
+
+A eliminação entra em vigor imediatamente e não pode ser anulada. Todos os membros perdem o acesso e o RedRound agenda a eliminação do conteúdo do relatório, das provas e dos PDF. Consulte [Retenção de dados](/pt/account-billing/security/data-retention) para obter os registos que RedRound deve manter.

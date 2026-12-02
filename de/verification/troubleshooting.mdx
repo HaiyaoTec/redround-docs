@@ -1,0 +1,45 @@
+---
+title: "Überprüfung der Fehlerbehebung"
+description: "Warum eine Eigentumsprüfung nicht bestanden wurde und wie man die einzelnen Fehlermeldungen behebt."
+---
+
+Wenn eine Prüfung fehlschlägt, zeigt das Eigentümerdialogfeld den Grund und, sofern verfügbar, den gefundenen Wert an.
+
+## Fehlermeldungen
+
+| Nachricht | Ursache | Fix |
+| --- | --- | --- |
+| Der Beweis wurde nicht gefunden oder stimmt nicht überein. | Der Datensatz, die Datei oder das Tag ist vorhanden, enthält jedoch nicht Ihren genauen Wert oder wurde nicht gefunden. | Kopieren Sie den Wert erneut von der Konsole. Entfernen Sie zusätzliche Leerzeichen oder Anführungszeichen. |
+| Wir konnten die DNS-Einträge nicht nachschlagen. | Ein vorübergehender DNS-Suchfehler. | Versuchen Sie es in einer Minute noch einmal. |
+| Wir konnten die Domain im DNS nicht finden. | Die Domäne wird nicht aufgelöst. | Überprüfen Sie, ob die Domäne über einen A-, AAAA- oder CNAME-Eintrag verfügt. |
+| Die Domain verweist auf eine Adresse, zu der wir keine Verbindung herstellen. | Die Domäne wird in eine private, lokale oder reservierte Adresse aufgelöst. | Überprüfen Sie stattdessen mit einem DNS TXT-Eintrag. |
+| Die Seite leitet zu einer Adresse weiter, der wir nicht folgen. | Eine Umleitung erfolgt zu einer anderen Stammdomäne, einem nicht standardmäßigen Port oder mehr als viermal. | Stellen Sie die Datei oder das Tag bereit, ohne auf eine andere Domäne umzuleiten. |
+| Die Domain hat nicht rechtzeitig geantwortet. | Der Server hat nicht geantwortet. | Überprüfen Sie, ob die Website online ist, und versuchen Sie es dann erneut. |
+| Wir konnten keine Verbindung zur Domäne herstellen. | Die Verbindung ist fehlgeschlagen. | Überprüfen Sie die Firewall-Regeln, die möglicherweise die Überprüfungen von RedRound blockieren. |
+| Die Seite ist zu groß zum Lesen. | Die Datei ist über 4 KB groß oder die Homepage ist über 256 KB groß. | Verwenden Sie die DNS TXT-Methode oder reduzieren Sie die Antwortgröße. |
+| Die Seite antwortete mit dem Status *Code* . | Der Server hat einen anderen Status als `200` zurückgegeben. | Stellen Sie sicher, dass die Adresse ohne Anmeldung `200` zurückgibt. |
+| Die Datei ist noch nicht da: Der Pfad antwortet mit 404. | Die Datei befindet sich nicht unter `/.well-known/redround-verification.txt`. | Überprüfen Sie den Ordnernamen, einschließlich des führenden Punktes. |
+| Zu viele Verifizierungsversuche. | Mehr als 10 Prüfungen der Domain in 10 Minuten. | Warten Sie 10 Minuten. |
+
+## DNS-Änderungen sind noch nicht sichtbar
+
+Es kann einige Minuten bis einige Stunden dauern, bis DNS-Anbieter Änderungen veröffentlichen. Erkundigen Sie sich bei:
+
+```bash
+dig +short TXT example.com @1.1.1.1
+```
+
+RedRound verwendet Cloudflare DNS über HTTPS (1.1.1.1), daher zeigt dieser Befehl, was RedRound sieht.
+
+## Nachprüfung erforderlich
+
+**Erneute Prüfung erforderlich** bedeutet, dass ein Beweis, der zuvor gültig war, die letzte Prüfung mit derselben Methode nicht bestanden hat. Häufige Ursachen:
+
+- Der Eintrag, die Datei oder das Tag wurde während einer Site- oder DNS-Änderung entfernt.
+- Die Domain wurde zu einem anderen DNS-Anbieter verschoben und der Eintrag wurde nicht kopiert.
+
+Veröffentlichen Sie den Proof erneut und wählen Sie **Eigentum erneut prüfen** aus. Sollte ein mit einer anderen Methode erstellter Beweis noch gültig sein, bleibt er in Kraft.
+
+## Eine Überprüfung wurde unterbrochen
+
+Wenn im Dialogfeld angezeigt wird, dass die letzte Prüfung unterbrochen wurde, versuchen Sie es erneut. Eine unterbrochene Prüfung ersetzt nicht vorhandene Beweismittel.

@@ -1,0 +1,44 @@
+---
+title: "驗證文件"
+description: "透過在網站上的固定路徑發布 RedRound 文字檔案來驗證網域所有權。"
+---
+
+將文字檔案上傳到您的網站。 RedRound讀取檔案的第一行。
+
+## 文件詳情
+
+| 物品 | 價值 |
+| --- | --- |
+| **地址** | `https://<domain>/.well-known/redround-verification.txt` |
+| **編碼** | UTF-8純文字 |
+| **第一行** | `redround-verification=<value>` |
+| **回覆** | HTTP狀態`200` |
+
+## 步驟
+
+<Steps>
+  <Step title="下載文件">
+    在**資產**中，開啟網域，選擇**驗證網域名稱** ，選擇**檔案** ，然後選擇**下載驗證檔案** 。
+  </Step>
+  <Step title="上傳">
+    將`redround-verification.txt`放在網站根目錄的`.well-known`資料夾中，以便在上面的位址提供服務。
+  </Step>
+  <Step title="核實">
+    在瀏覽器中開啟位址以確認顯示值，然後在RedRound中選擇**驗證證明** 。
+  </Step>
+</Steps>
+
+## 自己查一下文件
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+## 要求
+
+- 此文件必須可透過預設連接埠上的HTTP或HTTPS存取。
+- 重定向最多可追蹤四次，且僅限於同一根域內。
+- `404`回應意味著檔案尚未就位。
+- 文件最大可為 4 KB。
+
+指引：[韋爾塞爾](/zh-hant/verification/vercel)·[網路化](/zh-hant/verification/netlify)·[nginx](/zh-hant/verification/nginx)·[WordPress](/zh-hant/verification/wordpress)

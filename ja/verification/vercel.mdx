@@ -1,0 +1,42 @@
+---
+title: "ヴェルセル"
+description: "Vercel DNS の DNS TXT レコード、またはプロジェクト内の検証ファイルを使用して、Vercel によって提供されるドメインを検証します。"
+---
+
+Vercelが提供するドメインは 2 つの方法で検証できます。
+
+<Tabs>
+  <Tab title="DNS TXT レコード">
+    ドメインがVercelのネームサーバーを使用している場合は、これを使用します。それ以外の場合は、DNS プロバイダーでレコードを追加します。 [DNS TXT レコード](/ja/verification/dns-txt)を参照してください。
+
+    <Steps>
+      <Step title="ドメインを開く">
+        Vercelダッシュボードで、チームの**ドメイン**を開き、ドメインを選択します。
+      </Step>
+      <Step title="レコードを追加する">
+        タイプ`TXT` 、名前`@`またはサブドメイン ラベル、値`redround-verification=<value>`の DNS レコードを追加します。
+      </Step>
+      <Step title="確認する">
+        RedRoundに戻り、 **証拠を検証する**を選択します。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="検証ファイル">
+    <Steps>
+      <Step title="ファイルをプロジェクトに追加します">
+        ダウンロードしたファイルを`public/.well-known/redround-verification.txt`として保存します。 Next.js を含むVercelのほとんどのフレームワークは、サイトのルートで`public`フォルダーを提供します。
+      </Step>
+      <Step title="展開する">
+        検証している運用ドメインにデプロイします。
+      </Step>
+      <Step title="確認する">
+        `https://<domain>/.well-known/redround-verification.txt`を開いて確認し、 RedRoundで**証拠を検証する**を選択します。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 注意事項
+
+- プロジェクトですべてのパスをキャッチするリライトまたはミドルウェアを使用している場合は、`/.well-known/redround-verification.txt`が引き続きファイルを返すようにしてください。
+- 各ドメインは個別にチェックされます。プレビュー展開上のファイルは実稼働ドメインを検証しません。

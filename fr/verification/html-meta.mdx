@@ -1,0 +1,41 @@
+---
+title: "Balise méta HTML"
+description: "Vérifiez la propriété du domaine en ajoutant une balise méta RedRound en en-tête de votre page d'accueil."
+---
+
+Ajoutez une balise méta au `<head>` de la page d'accueil du domaine.
+
+## Étiqueter
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>` est la valeur de vérification de votre espace de travail sans le préfixe `redround-verification=`. La console affiche la balise complète avec un bouton de copie.
+
+## Mesures
+
+<Steps>
+  <Step title="Copiez la balise">
+    Dans **Actifs** , ouvrez le domaine, sélectionnez **Vérifier le domaine** et choisissez **HTML meta** .
+  </Step>
+  <Step title="Ajoutez-le à la page d'accueil">
+    Collez la balise à l'intérieur de `<head>` de la page diffusée sur `https://<domain>/` .
+  </Step>
+  <Step title="Vérifier">
+    Publiez la modification, puis sélectionnez **Vérifier la preuve** dans RedRound .
+  </Step>
+</Steps>
+
+## Exigences
+
+- La balise doit être dans l'élément `<head>` du HTML renvoyé par le serveur. Les balises ajoutées ultérieurement par JavaScript ne sont pas visibles.
+- Les balises contenues dans les commentaires, les scripts ou le `<body>` sont ignorées.
+- La page d'accueil doit répondre avec le statut HTTP `200` , après au plus quatre redirections au sein du même domaine racine.
+- La page peut faire au maximum 256 Ko.
+
+## Vérifiez vous-même l'étiquette
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

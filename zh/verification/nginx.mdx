@@ -1,0 +1,49 @@
+---
+title: "nginx"
+description: "从 Nginx Web 服务器提供 RedRound 验证文件。"
+---
+
+将验证文件发送至`/.well-known/redround-verification.txt` 。
+
+## 选项 1：将文件放置在 Web 根目录中
+
+如果Nginx从`root`目录提供静态文件，请在其中创建文件夹和文件：
+
+```bash
+sudo mkdir -p /var/www/example.com/.well-known
+sudo cp redround-verification.txt /var/www/example.com/.well-known/
+```
+
+将`/var/www/example.com`替换为`server`模块的`root`。
+
+## 选项 2：添加位置块
+
+如果该站点是应用程序服务器的代理，请添加直接提供该文件的位置。在域的`server`块内：
+
+```nginx
+location = /.well-known/redround-verification.txt {
+    alias /etc/nginx/redround/redround-verification.txt;
+    default_type text/plain;
+}
+```
+
+然后复制文件并重新加载Nginx ：
+
+```bash
+sudo mkdir -p /etc/nginx/redround
+sudo cp redround-verification.txt /etc/nginx/redround/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+## 核实
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+响应必须是`200`，并且您的值位于第一行。然后在RedRound中选择**验证证明**。
+
+## 笔记
+
+- 将位置添加到您以此方式验证的每个域的`server`块，包括HTTPS服务器块。
+- 如果规则拒绝以点开头的路径（例如`location ~ /\. { deny all; }` ），请将完全匹配位置放在其上方或排除`.well-known` 。

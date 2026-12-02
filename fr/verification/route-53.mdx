@@ -1,0 +1,35 @@
+---
+title: "Amazonie Route 53"
+description: "Ajoutez l'enregistrement TXT de vérification RedRound à un domaine hébergé dans une zone hébergée publique Amazon Route 53."
+---
+
+Utilisez ce guide si le DNS de votre domaine est une zone hébergée publique dans Amazon Route 53 .
+
+<Steps>
+  <Step title="Copiez l'enregistrement de RedRound">
+    Dans **Actifs** , ouvrez le domaine, sélectionnez **Vérifier le domaine** et choisissez **DNS TXT** . Copiez la valeur d'enregistrement.
+  </Step>
+  <Step title="Ouvrir la zone hébergée">
+    Dans la console AWS, accédez à **Itinéraire 53** › **Zones hébergées** et sélectionnez la zone hébergée publique pour votre domaine.
+  </Step>
+  <Step title="Créer l'enregistrement">
+    Sélectionnez **Créer un enregistrement** et saisissez :
+
+    | Champ | Valeur |
+    | --- | --- |
+    | Nom de l'enregistrement | Laissez vide pour le domaine racine ou entrez le libellé du sous-domaine |
+    | Type d'enregistrement | `TXT` |
+    | Valeur | `"redround-verification=<value>"` |
+    | TTL | `300` |
+
+    Sélectionnez **Créer des enregistrements** .
+  </Step>
+  <Step title="Vérifier">
+    Revenez à RedRound et sélectionnez **Vérifier la preuve** .
+  </Step>
+</Steps>
+
+## Remarques
+
+- Route 53 nécessite les valeurs TXT entre guillemets doubles.
+- Si un enregistrement TXT existe déjà pour le même nom, modifiez-le et ajoutez la valeur RedRound sur une nouvelle ligne au lieu de créer un deuxième enregistrement. Route 53 n'autorise qu'un seul jeu d'enregistrements par nom et type.

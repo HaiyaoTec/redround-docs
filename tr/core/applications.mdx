@@ -1,0 +1,50 @@
+---
+title: "Uygulamalar"
+description: "İsteğe bağlı olarak bir ürünün veya sistemin Hedeflerini bir Uygulama halinde düzenleyin."
+---
+
+**Uygulama**, çevrimiçi mağaza, müşteri portalı veya API ile SaaS ürünü gibi tek bir iş amacına hizmet eden bir ürün veya sistemdir. Gruplandırma yaparken Uygulamaları kullanın, ilgili Hedefleri bulmanıza ve yönetmenize yardımcı olur. Varlıklar veya Uygulamalar genelinde seçilen Hedeflerden doğrudan bir Sızma Testi oluşturabilirsiniz.
+
+## Tek bir Uygulamaya ait olanlar
+
+Aynı ürünü oluşturan Hedefleri bağlayın, örneğin:
+
+- `https://shop.example.com/` gibi ön uç
+- `https://example.com/admin` gibi yönetici alanı
+- `https://api.example.com/v1/` gibi ona hizmet eden API
+
+Bu Hedefler farklı Varlıklardan gelebilir. Her Hedef için bu Başvurudaki amacını açıklayın.
+
+Bir şirketi, kök etki alanını, oturum açma sistemini veya arka ucu paylaşsalar bile ayrı ürünleri ayrı Uygulamalarda tutun. Bir Pentest oluşturduğunuzda dahil etmek istediğiniz Hedefleri tam olarak seçin.
+
+<Tip>
+  Aynı etki alanındaki `/shop/` ve `/support/` iki farklı ürün sunuyorsa, bunları iki URL Hedefi olarak kaydedin ve her birini kendi Uygulamasına bağlayın.
+</Tip>
+
+## Uygulama Oluştur
+
+<Steps>
+  <Step title="Uygulamaları Aç">
+    **Uygulamalar**'ye gidin ve **Uygulama ekle**'yi seçin.
+  </Step>
+  <Step title="Açıkla">
+    Ürünün ne yaptığına ilişkin bir ad ve kısa bir açıklama girin.
+  </Step>
+  <Step title="Bağlantı Hedefleri">
+    Kayıtlı Hedefleri seçin ve her birinin amacını girin. İsteğe bağlı olarak bir birincil Hedef ve birincil URL ayarlayın.
+  </Step>
+</Steps>
+
+Yeni Hedefler hiçbir zaman bir Uygulamaya otomatik olarak eklenmez. Ona ait olduklarında onları kendinize bağlayın.
+
+## Daha önceki bir Pentest'i yeniden kullanma
+
+Önceki Pentest'i açın ve mümkün olduğunda **Sızma testini kopyala**'yi seçin. Yeni isteği göndermeden önce önceden doldurulmuş Hedefleri, açıklamaları ve parametreleri inceleyin. Gerekirse yeni test hesabı ayrıntılarını ekleyin.
+
+## Hedef değiştiğinde
+
+Bağlantılı bir Hedefin adresini değiştirirseniz bağlantı incelenmek üzere işaretlenir. Uygulamayı açın ve yeni adresin bağlantısını onaylayın. Yeni bir Pentest'e eklemeden önce güncellenen adresi ve sahiplik doğrulamasını inceleyin.
+
+## Daha büyük kapsamlar
+
+30'dan fazla benzersiz Varlık arasından Hedefleri seçen bir sızma testi, bizimle iletişime geçmeniz için bir istem gösteriyor. Aynı Varlık üzerindeki birden fazla Hedef bir kez sayılır. Kapsamın nasıl sayıldığına ilişkin ayrıntılar için bkz. [Krediler ve kullanım](/tr/account-billing/plans/usage#daha-büyük-kapsamlar) .

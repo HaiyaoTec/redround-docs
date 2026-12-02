@@ -1,0 +1,42 @@
+---
+title: "Vercel"
+description: "Vérifiez un domaine servi par Vercel avec un enregistrement DNS TXT dans Vercel DNS ou un fichier de vérification dans votre projet."
+---
+
+Vous pouvez vérifier un domaine servi par Vercel de deux manières.
+
+<Tabs>
+  <Tab title="Enregistrement DNS TXT">
+    Utilisez-le si le domaine utilise les serveurs de noms de Vercel. Sinon, ajoutez l'enregistrement auprès de votre fournisseur DNS ; voir [Enregistrement DNS TXT](/fr/verification/dns-txt) .
+
+    <Steps>
+      <Step title="Ouvrir le domaine">
+        Dans le tableau de bord Vercel, ouvrez le **Domaines** de votre équipe et sélectionnez le domaine.
+      </Step>
+      <Step title="Ajouter l'enregistrement">
+        Ajoutez un enregistrement DNS avec le type `TXT` , le nom `@` ou l'étiquette du sous-domaine et la valeur `redround-verification=<value>` .
+      </Step>
+      <Step title="Vérifier">
+        Revenez à RedRound et sélectionnez **Vérifier la preuve** .
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Fichier de vérification">
+    <Steps>
+      <Step title="Ajoutez le fichier à votre projet">
+        Enregistrez le fichier téléchargé sous `public/.well-known/redround-verification.txt` . La plupart des frameworks sur Vercel , y compris Next.js, servent le dossier `public` à la racine du site.
+      </Step>
+      <Step title="Déployer">
+        Déployez sur le domaine de production que vous vérifiez.
+      </Step>
+      <Step title="Vérifier">
+        Ouvrez `https://<domain>/.well-known/redround-verification.txt` pour confirmer, puis sélectionnez **Vérifier la preuve** dans RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Remarques
+
+- Si votre projet utilise des réécritures ou un middleware qui capturent tous les chemins, assurez-vous que `/.well-known/redround-verification.txt` renvoie toujours le fichier.
+- Chaque domaine est vérifié séparément. Un fichier sur un déploiement préliminaire ne vérifie pas le domaine de production.

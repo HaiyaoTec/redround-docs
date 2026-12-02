@@ -1,0 +1,44 @@
+---
+title: "Arquivo de verificação"
+description: "Verifique a propriedade do domínio publicando um ficheiro de texto RedRound num caminho fixo no seu website."
+---
+
+Carregue um ficheiro de texto no seu site. RedRound lê a primeira linha do ficheiro.
+
+## Detalhes do ficheiro
+
+| Artigo | Valor |
+| --- | --- |
+| **Endereço** | `https://<domain>/.well-known/redround-verification.txt` |
+| **Codificação** | Texto simples UTF-8 |
+| **Primeira linha** | `redround-verification=<value>` |
+| **Resposta** | Estado HTTP `200` |
+
+## Passos
+
+<Steps>
+  <Step title="Baixe o ficheiro">
+    Em **Ativos** , abra o domínio, seleccione **Verificar domínio** , escolha **Ficheiro** e seleccione **Descarregar ficheiro de verificação** .
+  </Step>
+  <Step title="Faça upload">
+    Coloque `redround-verification.txt` na pasta `.well-known` na raiz do seu site, para que seja veiculado no endereço acima.
+  </Step>
+  <Step title="Verificar">
+    Abra o endereço num browser para confirmar se o valor é apresentado e selecione **Verifique a prova** em RedRound .
+  </Step>
+</Steps>
+
+## Verifique o ficheiro você mesmo
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+## Requisitos
+
+- O ficheiro deve ser acessível por HTTP ou HTTPS na porta padrão.
+- Os redireccionamentos são seguidos até quatro vezes, apenas dentro do mesmo domínio raiz.
+- Uma resposta `404` significa que o ficheiro ainda não está instalado.
+- O ficheiro pode ter no máximo 4 KB.
+
+Guias: [Vercel](/pt/verification/vercel) · [Netlificar](/pt/verification/netlify) · [Nginx](/pt/verification/nginx) · [WordPress](/pt/verification/wordpress)

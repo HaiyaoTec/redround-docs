@@ -1,0 +1,40 @@
+---
+title: "Segurança de dados"
+description: "Onde o RedRound armazena os seus dados, como são protegidos os relatórios, provas e contas de testes e quem pode aceder a eles."
+---
+
+## Onde os dados são armazenados
+
+RedRound é executado em Cloudflare . As bases de dados e o armazenamento de ficheiros são criados na jurisdição dos Estados Unidos da Cloudflare. O tratamento de dados pessoais está descrito no [política de Privacidade](https://redround.com/privacy-policy).
+
+| Dados | Armazenado em |
+| --- | --- |
+| Contas, espaços de trabalho, targets, pentests e metadados de relatórios | Cloudflare D1, jurisdição dos EUA |
+| Denunciar conteúdo, provas e PDFs | Cloudflare R2, jurisdição dos EUA, armazenamento privado |
+
+## Relatórios e evidências
+
+- Os relatórios estão apenas disponíveis para os membros do espaço de trabalho, de acordo com o nível de acesso do relatório.
+- Os downloads de relatórios e o acesso às provas requerem um membro do espaço de trabalho ligado com o acesso de relatórios apropriado.
+- As páginas de relatórios nunca são armazenadas em cache e não são indexadas pelos motores de pesquisa.
+- Os cookies, os cabeçalhos de autorização e os tokens em evidência são mascarados antes da publicação.
+- As notificações por e-mail contêm apenas um breve resumo e um link que requer login. A localização de detalhes e PDFs não são enviados por e-mail.
+
+## Testando contas
+
+Os dados de início de sessão fornecidos para teste são encriptados antes do armazenamento. São utilizados apenas para testar o alvo nesse pentest e não são mostrados à equipa de suporte. Pode substituí-los ou removê-los durante a edição de um rascunho. Após o envio, os detalhes são de leitura apenas.
+
+## Pagamentos
+
+Os dados de pagamento são tratados por Stripe. RedRound não recebe nem armazena números de cartão.
+
+## Prestadores de serviços
+
+| Provedor | Finalidade |
+| --- | --- |
+| Cloudflare | Alojamento, base de dados, armazenamento de ficheiros e DNS |
+| Stripe | Pagamentos, assinaturas e faturas |
+| Resend | E-mail transacional |
+| Google | Login, apenas se escolher o login Google |
+
+As análises no site público são carregadas apenas com o seu consentimento, quando necessário. A consola e as páginas de início de sessão não carregam tags de análise ou publicidade.

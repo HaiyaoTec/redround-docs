@@ -1,11 +1,25 @@
 ---
-title: "Grundlagen"
-sidebarTitle: "Grundlagen"
-description: "Die zentralen Objekte und den Umfang eines Pentests verstehen."
+title: "Kernkonzepte"
+description: "Verstehen Sie, wie Arbeitsbereiche, Assets, Ziele, Anwendungen, Pentests, Berichte und erneute Tests zusammenhängen."
 ---
 
-Workspace, Asset, Target, Application, Pentest, Report und Retest sind die zentralen Objekte. Ein Target ist eine registrierte Domain oder URL. Ein Asset gruppiert Targets nach Hostnamen. Eine Application ist eine optionale Gruppe für ein Produkt.
+Die **Von Ihnen ausgewählte Ziele** definieren den Umfang eines Pentests. Assets-gruppenbezogene Adressen und Anwendungen sind optionale Gruppen für Ziele, die dasselbe Produkt oder System bedienen. Ein Pentest kann Ziele für alle Assets und Anwendungen umfassen.
 
-Der Umfang eines Pentests ergibt sich aus den ausgewählten Targets und den bestätigten Bedingungen. Spätere Änderungen wirken sich nicht auf einen bereits angenommenen Pentest aus.
+| Objekt | Was es ist |
+| --- | --- |
+| **Arbeitsbereich** | Enthält Ihre Mitglieder, Ziele, Pentests, Berichte und Abrechnungen. |
+| **Asset** | Gruppiert Ziele nach Hostnamen. Die Stammdomäne und der entsprechende `www`-Hostname teilen sich ein Asset. Andere Subdomains bilden separate Assets. |
+| **Ziel** | Eine registrierte Domäne oder URL, z. B. `example.com` oder `https://api.example.com/v1/` . Jedes Ziel gehört zu einem Vermögenswert. |
+| **Anwendung** | Eine optionale Gruppe von Zielen, die ein Produkt oder System bedienen. Ein Ziel kann zu mehreren Anwendungen gehören. |
+| **Testumfang** | Die ausgewählten Ziele, ihre tatsächlichen Adressen, eine Beschreibung für jedes Ziel, Ausschlüsse und Autorisierung. |
+| **Pentest** | Eine Bewertungsanfrage mit eigenem Umfang und eigenen Parametern. Bei der Annahme erstellt RedRound eine Momentaufnahme des genehmigten Umfangs. |
+| **Bericht** | Die veröffentlichten Ergebnisse eines Pentests, mit einem Webbericht und PDF, sofern Ihr Zugriff dies zulässt. Durch Revisionen entstehen neue Versionen. |
+| **Nachtest** | Überprüfung der bereitgestellten Korrekturen für ausgewählte Ergebnisse und betroffene Standorte anhand eines vorhandenen Berichts. |
 
-[Ausführliche Referenz auf Englisch lesen](/core-concepts)
+## Geltungsbereich und Autorisierung
+
+- Überprüfen Sie den Besitz der tatsächlichen Domänen, bevor Sie einen Pentest durchführen. Ein Root-Domain-Proof kann seine Subdomains abdecken. Siehe [Eigentumsverifizierung](/de/verification) .
+- RedRound bewertet nur die Ziele, die Sie innerhalb Ihres Testfensters und Ihrer Ausschlüsse auswählen und autorisieren.
+- Bei späteren Änderungen an einem Asset, Ziel oder einer Anwendung bleiben der akzeptierte Umfang und der veröffentlichte Bericht unverändert.
+
+Die Übermittlungsschritte finden Sie unter [Erstellen Sie einen Pentest](/de/core/pentests/test-scope).

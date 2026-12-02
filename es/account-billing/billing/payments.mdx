@@ -1,0 +1,37 @@
+---
+title: "Pagos"
+description: "Cómo recibe RedRound el pago a través de Stripe, qué métodos de pago se aceptan y quién en el espacio de trabajo puede pagar."
+---
+
+RedRound acepta pagos a través de Stripe. Los detalles de la tarjeta se ingresan en las páginas de Stripe y RedRound no los almacena.
+
+## quien puede pagar
+
+Los propietarios y administradores del espacio de trabajo pueden comprar un informe único, utilizar créditos de suscripción o compensación para desbloquear un informe y administrar la suscripción, los métodos de pago y las facturas. Los miembros pueden ver la información y el uso del plan.
+
+## Métodos de pago
+
+Stripe Checkout muestra los métodos de pago disponibles para su país y moneda. Los precios están en dólares estadounidenses.
+
+## cuando te cobran
+
+| Compra | Cargado |
+| --- | --- |
+| Informe único para un nuevo pentest | Después de pasar la verificación del alcance y antes de que comiencen las pruebas. El pentest muestra **Pendiente de pago** hasta que el pago se realice correctamente. |
+| Informe único para desbloquear un informe | Cuando confirmas el desbloqueo. |
+| Suscripción mensual | Al inicio de cada mes de servicio. |
+| Suscripción anual | Al inicio de cada año de servicio. Los créditos todavía se otorgan mensualmente. |
+
+## Renovación fallida
+
+Si falla la renovación de una suscripción, verifique **Configuración › Facturación** para conocer el estado actual y actualice su método de pago. Mientras el pago esté pendiente:
+
+- El espacio de trabajo puede mostrar un aviso de pago.
+- No se otorgan nuevos créditos para el mes de servicio hasta que el pago se realice correctamente.
+- Los pentests aceptados y los informes existentes no se ven afectados.
+
+Consulta la actualización de pago en Facturación antes de iniciar un nuevo Pentest sobre un crédito de suscripción.
+
+## Impuestos
+
+Los impuestos se calculan al finalizar la compra según los detalles de facturación que proporcione. Para mostrar un nombre legal y una identificación fiscal en las facturas, ingréselo al finalizar la compra.

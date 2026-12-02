@@ -1,0 +1,38 @@
+---
+title: "Retestes"
+description: "Solicite um novo teste de correções para descobertas num relatório e leia os resultados da verificação."
+---
+
+Um novo teste verifica as correções implementadas para as descobertas selecionadas e locais afetados do relatório original. Crie um novo Pentest se necessitar de avaliar novos endereços, caminhos ou recursos.
+
+## Elegibilidade para relatórios padrão
+
+- O espaço de trabalho tem acesso total padrão ao relatório. Um relatório completo gratuito não inclui rondas de reteste.
+- A versão mais recente do relatório confirmou as conclusões, uma ronda de reteste disponível e uma janela de pedido aberta.
+- Qualquer reteste anterior para o mesmo relatório foi concluído.
+- Um proprietário ou administrador envia o pedido.
+
+Um relatório integral padrão inclui duas rondas de reteste. As duas rondas podem ser pedidas no mesmo prazo de 30 dias a contar do primeiro acesso integral padrão. Consulte o **Prazo para pedir um reteste** no relatório. Os pedidos aceites antes do prazo podem prosseguir depois dessa data.
+
+## Solicite um novo teste
+
+1. Abra o relatório mais recente e selecione **Pedir reteste** . Também pode começar pelas descobertas selecionadas em **Constatações**.
+2. Selecione as descobertas e os locais afetados. Pode pesquisar encontrando ID, título ou localização. Reveja todas as descobertas já selecionadas porque as marcou como **Pronto para reteste** .
+3. Introduza o **Detalhes das correções** necessário. Adicione uma versão de implementação ou uma janela de teste aprovada, se necessário. Mantenha as palavras-passe, tokens e chaves fora das anotações.
+4. Confirme a autorização e selecione **Enviar solicitação**. A RedRound volta a verificar a titularidade dos domínios. Num relatório padrão, o pedido reserva uma das rondas de reteste incluídas.
+
+## Uso de rodada padrão
+
+Um pedido aceite reserva uma ronda. A ronda é utilizada quando os resultados são publicados ou quando a interrompe após o início do teste. Caso seja cancelada ou recusada antes do início dos testes, a ronda volta a estar disponível, mediante o prazo de solicitação. Para a disponibilidade atual, consulte **Retestes** no relatório.
+
+## Leia os resultados do novo teste
+
+| Resultado | Significado |
+| --- | --- |
+| **Correção verificada** | A descoberta original foi confirmada fixada no local selecionado nas condições desta ronda. |
+| **Não corrigido** | A descoberta original ainda está presente no local selecionado. |
+| **Não verificado** | O resultado indica por que razão RedRound não conseguiu verificar a localização. |
+
+Uma descoberta será **Correção verificada** apenas se a correção for verificada em todos os locais afetados. As descobertas originais e a distribuição da gravidade permanecem no relatório. Os resultados dos retestes publicados têm a sua própria versão e PDF .
+
+No separador **Constatações**, os proprietários e administradores podem definir **Não tratado** , **Correção em curso** , **Pronto para reteste** ou **Risco aceito** . Utilize **Pronto para reteste** quando a correção for implementada. O resultado verificado provém do resultado do reteste publicado.

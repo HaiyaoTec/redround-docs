@@ -1,0 +1,50 @@
+---
+title: "Aplicativos"
+description: "Opcionalmente, organize os Destinos de um produto ou sistema numa Aplicação."
+---
+
+Um **Aplicação** é um produto ou sistema que serve um propósito comercial, como uma loja online, um portal do cliente ou um produto SaaS com o seu API. Utilizar Aplicações ao agrupar ajuda a encontrar e gerir Destinos relacionados. Pode criar um Pentest diretamente a partir de alvos selecionados em ativos ou aplicações.
+
+## O que pertence a uma aplicação
+
+Ligue os Targets que compõem o mesmo produto, por exemplo:
+
+- O front-end, como o `https://shop.example.com/`
+- A sua área de administração, como `https://example.com/admin`
+- O API que o serve, como o `https://api.example.com/v1/`
+
+Estes Alvos podem vir de diferentes Ativos. Para cada Alvo, descreva a sua finalidade nesta Aplicação.
+
+Mantenha os produtos separados em Aplicações separadas, mesmo que partilhem uma empresa, um domínio raiz, um sistema de login ou um back-end. Selecione os alvos exatos que pretende incluir sempre que criar um Pentest.
+
+<Tip>
+  Se `/shop/` e `/support/` no mesmo domínio servirem dois produtos diferentes, registe-os como dois URLs de destino e ligue cada um à sua própria Aplicação.
+</Tip>
+
+## Crie uma aplicação
+
+<Steps>
+  <Step title="Abrir aplicações">
+    Vá para **Aplicações** e selecione **Adicionar aplicação** .
+  </Step>
+  <Step title="Descreva">
+    Introduza um nome e uma breve descrição do que o produto faz.
+  </Step>
+  <Step title="Alvos de links">
+    Selecione os Targets registados e insira a finalidade de cada um. Opcionalmente, defina um destino primário e um URL primário.
+  </Step>
+</Steps>
+
+Os novos destinos nunca são adicionados automaticamente a uma aplicação. Vincule-os você mesmo quando lhe pertencem.
+
+## Reutilizar um Pentest anterior
+
+Abra o Pentest anterior e selecione **Duplicar pentest** quando disponível. Reveja os destinos, as descrições e os parâmetros pré-preenchidos antes de enviar o novo pedido. Adicione novos detalhes da conta de teste, se necessário.
+
+## Quando um alvo muda
+
+Se alterar o endereço de um Target ligado, o link será marcado para revisão. Abra a Aplicação e confirme o link do novo endereço. Reveja o endereço atualizado e a verificação da sua propriedade antes de o incluir num novo Pentest.
+
+## Escopos maiores
+
+Um pentest que seleciona alvos entre mais de 30 ativos únicos mostra um pedido para entrar em contacto connosco. Vários alvos no mesmo ativo contam uma vez. Para obter detalhes sobre como o âmbito é contabilizado, consulte [Créditos e utilização](/pt/account-billing/plans/usage#escopos-maiores).

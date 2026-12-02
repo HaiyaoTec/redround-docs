@@ -1,0 +1,43 @@
+---
+title: "Cibles non prises en charge"
+description: "Types d'adresses et plates-formes hébergées que RedRound n'accepte pas, et pourquoi."
+---
+
+RedRound accepte uniquement les domaines et les URL HTTP ou HTTPS sur les domaines que vous possédez et pouvez vérifier.
+
+## Types d'adresses non acceptés
+
+| Adresse | Exemple |
+| --- | --- |
+| Adresse IPv4 ou IPv6 | `203.0.113.10`, `2001:db8::1` |
+| Plage IP | `203.0.113.0/24` |
+| URL avec une adresse IP | `https://203.0.113.10/login` |
+| URL contenant un nom d'utilisateur ou un mot de passe | `https://user:pass@example.com/` |
+| Domaine sans suffixe public valide | `intranet.local` |
+
+Enregistrez un domaine éligible ou une URL basée sur un domaine pour continuer.
+
+## Plateformes hébergées
+
+Les sites hébergés sur les plateformes suivantes ne sont pas acceptés, car la plateforme exploite les serveurs et seule la plateforme peut autoriser les tester :
+
+| Plate-forme | Exemples d'adresses reconnues |
+| --- | --- |
+| Shopify | `*.myshopify.com` , domaines personnalisés sur Shopify |
+| Wix | `*.wixsite.com` , domaines personnalisés sur Wix |
+| Squarespace | Domaines personnalisés sur Squarespace |
+| WordPress.com | `*.wordpress.com` , domaines personnalisés sur WordPress.com |
+| Webflow | `*.webflow.io` , domaines personnalisés sur Webflow |
+| Framer | `*.framer.app`, `*.framer.website` |
+| GitHub Pages | `*.github.io` |
+| Notion | `*.notion.site` |
+| Carrd | `*.carrd.co` |
+| Weebly | `*.weebly.com`, `*.weeblysite.com` |
+
+RedRound reconnaît ces plateformes par le nom de domaine, ses enregistrements CNAME et les en-têtes de réponse, lorsque vous ajoutez une cible et à nouveau lorsque vous soumettez un pentest. Si une cible est reconnue, le message nomme la plateforme.
+
+<Note>
+  WordPress auto-hébergé est pris en charge. Seuls les sites hébergés sur WordPress.com ne le sont pas.
+</Note>
+
+Si vous pensez qu'une cible a été reconnue par erreur, envoyez un e-mail à [support@redround.com](mailto:support@redround.com) avec l'adresse.

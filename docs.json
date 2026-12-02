@@ -163,282 +163,1092 @@
       },
       {
         "language": "fr",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introduction",
-            "pages": [
-              "fr/index"
-            ]
-          },
-          {
-            "group": "Concepts",
-            "pages": [
-              "fr/core-concepts",
-              "fr/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "Vérification de propriété",
-            "pages": [
-              "fr/verification/index"
-            ]
-          },
-          {
-            "group": "Compte et facturation",
-            "pages": [
-              "fr/account-billing/plans/plan-overview",
-              "fr/account-billing/security/account-security"
+            "tab": "Documentation",
+            "groups": [
+              {
+                "group": "Introduction",
+                "pages": [
+                  "fr/index",
+                  "fr/core-concepts"
+                ]
+              },
+              {
+                "group": "Cœur",
+                "pages": [
+                  "fr/core/workspaces",
+                  "fr/core/assets-and-targets",
+                  "fr/core/applications",
+                  {
+                    "group": "Pentests",
+                    "pages": [
+                      "fr/core/pentests/test-scope",
+                      "fr/core/pentests/pentest-statuses",
+                      "fr/core/pentests/test-parameters",
+                      "fr/core/pentests/testing-accounts",
+                      "fr/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Rapports",
+                    "pages": [
+                      "fr/core/reports/reading-a-report",
+                      "fr/core/reports/report-access",
+                      "fr/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Vérification de la propriété",
+                "pages": [
+                  "fr/verification/index",
+                  {
+                    "group": "Méthodes de vérification",
+                    "pages": [
+                      "fr/verification/dns-txt",
+                      "fr/verification/verification-file",
+                      "fr/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "Fournisseurs DNS",
+                    "pages": [
+                      "fr/verification/cloudflare",
+                      "fr/verification/route-53",
+                      "fr/verification/godaddy",
+                      "fr/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Hébergement et serveurs web",
+                    "pages": [
+                      "fr/verification/vercel",
+                      "fr/verification/netlify",
+                      "fr/verification/nginx",
+                      "fr/verification/wordpress"
+                    ]
+                  },
+                  "fr/verification/troubleshooting",
+                  "fr/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Compte et facturation",
+                "pages": [
+                  {
+                    "group": "Forfaits et tarifs",
+                    "pages": [
+                      "fr/account-billing/plans/plan-overview",
+                      "fr/account-billing/plans/free-pentest",
+                      "fr/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Facturation et abonnement",
+                    "pages": [
+                      "fr/account-billing/billing/payments",
+                      "fr/account-billing/billing/change-plan",
+                      "fr/account-billing/billing/cancel-and-refunds",
+                      "fr/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Sécurité et protection des données",
+                    "pages": [
+                      "fr/account-billing/security/account-security",
+                      "fr/account-billing/security/data-security",
+                      "fr/account-billing/security/data-retention",
+                      "fr/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Assistance",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Commencer gratuitement",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "ja",
-        "groups": [
+        "tabs": [
           {
-            "group": "概要",
-            "pages": [
-              "ja/index"
-            ]
-          },
-          {
-            "group": "基本概念",
-            "pages": [
-              "ja/core-concepts",
-              "ja/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "所有権の確認",
-            "pages": [
-              "ja/verification/index"
-            ]
-          },
-          {
-            "group": "アカウントと請求",
-            "pages": [
-              "ja/account-billing/plans/plan-overview",
-              "ja/account-billing/security/account-security"
+            "tab": "ドキュメント",
+            "groups": [
+              {
+                "group": "イントロ",
+                "pages": [
+                  "ja/index",
+                  "ja/core-concepts"
+                ]
+              },
+              {
+                "group": "コア",
+                "pages": [
+                  "ja/core/workspaces",
+                  "ja/core/assets-and-targets",
+                  "ja/core/applications",
+                  {
+                    "group": "侵入テスト",
+                    "pages": [
+                      "ja/core/pentests/test-scope",
+                      "ja/core/pentests/pentest-statuses",
+                      "ja/core/pentests/test-parameters",
+                      "ja/core/pentests/testing-accounts",
+                      "ja/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "レポート",
+                    "pages": [
+                      "ja/core/reports/reading-a-report",
+                      "ja/core/reports/report-access",
+                      "ja/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "所有権の確認",
+                "pages": [
+                  "ja/verification/index",
+                  {
+                    "group": "検証方法",
+                    "pages": [
+                      "ja/verification/dns-txt",
+                      "ja/verification/verification-file",
+                      "ja/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "DNSプロバイダー",
+                    "pages": [
+                      "ja/verification/cloudflare",
+                      "ja/verification/route-53",
+                      "ja/verification/godaddy",
+                      "ja/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "ホスティングおよびウェブサーバー",
+                    "pages": [
+                      "ja/verification/vercel",
+                      "ja/verification/netlify",
+                      "ja/verification/nginx",
+                      "ja/verification/wordpress"
+                    ]
+                  },
+                  "ja/verification/troubleshooting",
+                  "ja/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "アカウントと請求",
+                "pages": [
+                  {
+                    "group": "プランと料金",
+                    "pages": [
+                      "ja/account-billing/plans/plan-overview",
+                      "ja/account-billing/plans/free-pentest",
+                      "ja/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "請求とサブスクリプション",
+                    "pages": [
+                      "ja/account-billing/billing/payments",
+                      "ja/account-billing/billing/change-plan",
+                      "ja/account-billing/billing/cancel-and-refunds",
+                      "ja/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "セキュリティとデータ保護",
+                    "pages": [
+                      "ja/account-billing/security/account-security",
+                      "ja/account-billing/security/data-security",
+                      "ja/account-billing/security/data-retention",
+                      "ja/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "サポート",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "無料で始める",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "de",
-        "groups": [
+        "tabs": [
           {
-            "group": "Einführung",
-            "pages": [
-              "de/index"
-            ]
-          },
-          {
-            "group": "Grundlagen",
-            "pages": [
-              "de/core-concepts",
-              "de/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "Eigentumsprüfung",
-            "pages": [
-              "de/verification/index"
-            ]
-          },
-          {
-            "group": "Konto und Abrechnung",
-            "pages": [
-              "de/account-billing/plans/plan-overview",
-              "de/account-billing/security/account-security"
+            "tab": "Dokumentation",
+            "groups": [
+              {
+                "group": "Einführung",
+                "pages": [
+                  "de/index",
+                  "de/core-concepts"
+                ]
+              },
+              {
+                "group": "Kern",
+                "pages": [
+                  "de/core/workspaces",
+                  "de/core/assets-and-targets",
+                  "de/core/applications",
+                  {
+                    "group": "Pentests",
+                    "pages": [
+                      "de/core/pentests/test-scope",
+                      "de/core/pentests/pentest-statuses",
+                      "de/core/pentests/test-parameters",
+                      "de/core/pentests/testing-accounts",
+                      "de/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Berichte",
+                    "pages": [
+                      "de/core/reports/reading-a-report",
+                      "de/core/reports/report-access",
+                      "de/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Eigentumsüberprüfung",
+                "pages": [
+                  "de/verification/index",
+                  {
+                    "group": "Überprüfungsmethoden",
+                    "pages": [
+                      "de/verification/dns-txt",
+                      "de/verification/verification-file",
+                      "de/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "DNS-Anbieter",
+                    "pages": [
+                      "de/verification/cloudflare",
+                      "de/verification/route-53",
+                      "de/verification/godaddy",
+                      "de/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Hosting und Webserver",
+                    "pages": [
+                      "de/verification/vercel",
+                      "de/verification/netlify",
+                      "de/verification/nginx",
+                      "de/verification/wordpress"
+                    ]
+                  },
+                  "de/verification/troubleshooting",
+                  "de/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Konto und Abrechnung",
+                "pages": [
+                  {
+                    "group": "Pläne und Preise",
+                    "pages": [
+                      "de/account-billing/plans/plan-overview",
+                      "de/account-billing/plans/free-pentest",
+                      "de/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Abrechnung und Abonnement",
+                    "pages": [
+                      "de/account-billing/billing/payments",
+                      "de/account-billing/billing/change-plan",
+                      "de/account-billing/billing/cancel-and-refunds",
+                      "de/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Sicherheit & Datenschutz",
+                    "pages": [
+                      "de/account-billing/security/account-security",
+                      "de/account-billing/security/data-security",
+                      "de/account-billing/security/data-retention",
+                      "de/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Support",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Kostenlos starten",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "pt",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introdução",
-            "pages": [
-              "pt/index"
-            ]
-          },
-          {
-            "group": "Conceitos",
-            "pages": [
-              "pt/core-concepts",
-              "pt/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "Verificação de propriedade",
-            "pages": [
-              "pt/verification/index"
-            ]
-          },
-          {
-            "group": "Conta e faturação",
-            "pages": [
-              "pt/account-billing/plans/plan-overview",
-              "pt/account-billing/security/account-security"
+            "tab": "Documentação",
+            "groups": [
+              {
+                "group": "Introdução",
+                "pages": [
+                  "pt/index",
+                  "pt/core-concepts"
+                ]
+              },
+              {
+                "group": "Núcleo",
+                "pages": [
+                  "pt/core/workspaces",
+                  "pt/core/assets-and-targets",
+                  "pt/core/applications",
+                  {
+                    "group": "Testes de intrusão",
+                    "pages": [
+                      "pt/core/pentests/test-scope",
+                      "pt/core/pentests/pentest-statuses",
+                      "pt/core/pentests/test-parameters",
+                      "pt/core/pentests/testing-accounts",
+                      "pt/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Relatórios",
+                    "pages": [
+                      "pt/core/reports/reading-a-report",
+                      "pt/core/reports/report-access",
+                      "pt/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Verificação de propriedade",
+                "pages": [
+                  "pt/verification/index",
+                  {
+                    "group": "Métodos de verificação",
+                    "pages": [
+                      "pt/verification/dns-txt",
+                      "pt/verification/verification-file",
+                      "pt/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "Fornecedores de DNS",
+                    "pages": [
+                      "pt/verification/cloudflare",
+                      "pt/verification/route-53",
+                      "pt/verification/godaddy",
+                      "pt/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Alojamento e servidores web",
+                    "pages": [
+                      "pt/verification/vercel",
+                      "pt/verification/netlify",
+                      "pt/verification/nginx",
+                      "pt/verification/wordpress"
+                    ]
+                  },
+                  "pt/verification/troubleshooting",
+                  "pt/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Conta e faturação",
+                "pages": [
+                  {
+                    "group": "Planos e preços",
+                    "pages": [
+                      "pt/account-billing/plans/plan-overview",
+                      "pt/account-billing/plans/free-pentest",
+                      "pt/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Faturação e assinatura",
+                    "pages": [
+                      "pt/account-billing/billing/payments",
+                      "pt/account-billing/billing/change-plan",
+                      "pt/account-billing/billing/cancel-and-refunds",
+                      "pt/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Segurança e proteção de dados",
+                    "pages": [
+                      "pt/account-billing/security/account-security",
+                      "pt/account-billing/security/data-security",
+                      "pt/account-billing/security/data-retention",
+                      "pt/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Apoio",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Começar gratuitamente",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "es",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introducción",
-            "pages": [
-              "es/index"
-            ]
-          },
-          {
-            "group": "Conceptos básicos",
-            "pages": [
-              "es/core-concepts",
-              "es/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "Verificación de propiedad",
-            "pages": [
-              "es/verification/index"
-            ]
-          },
-          {
-            "group": "Cuenta y facturación",
-            "pages": [
-              "es/account-billing/plans/plan-overview",
-              "es/account-billing/security/account-security"
+            "tab": "Documentación",
+            "groups": [
+              {
+                "group": "Introducción",
+                "pages": [
+                  "es/index",
+                  "es/core-concepts"
+                ]
+              },
+              {
+                "group": "Centro",
+                "pages": [
+                  "es/core/workspaces",
+                  "es/core/assets-and-targets",
+                  "es/core/applications",
+                  {
+                    "group": "pentests",
+                    "pages": [
+                      "es/core/pentests/test-scope",
+                      "es/core/pentests/pentest-statuses",
+                      "es/core/pentests/test-parameters",
+                      "es/core/pentests/testing-accounts",
+                      "es/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Informes",
+                    "pages": [
+                      "es/core/reports/reading-a-report",
+                      "es/core/reports/report-access",
+                      "es/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Verificación de propiedad",
+                "pages": [
+                  "es/verification/index",
+                  {
+                    "group": "Métodos de verificación",
+                    "pages": [
+                      "es/verification/dns-txt",
+                      "es/verification/verification-file",
+                      "es/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "Proveedores de DNS",
+                    "pages": [
+                      "es/verification/cloudflare",
+                      "es/verification/route-53",
+                      "es/verification/godaddy",
+                      "es/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Hosting y servidores web",
+                    "pages": [
+                      "es/verification/vercel",
+                      "es/verification/netlify",
+                      "es/verification/nginx",
+                      "es/verification/wordpress"
+                    ]
+                  },
+                  "es/verification/troubleshooting",
+                  "es/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Cuenta y facturación",
+                "pages": [
+                  {
+                    "group": "Planes y precios",
+                    "pages": [
+                      "es/account-billing/plans/plan-overview",
+                      "es/account-billing/plans/free-pentest",
+                      "es/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Facturación y suscripción",
+                    "pages": [
+                      "es/account-billing/billing/payments",
+                      "es/account-billing/billing/change-plan",
+                      "es/account-billing/billing/cancel-and-refunds",
+                      "es/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Seguridad y protección de datos",
+                    "pages": [
+                      "es/account-billing/security/account-security",
+                      "es/account-billing/security/data-security",
+                      "es/account-billing/security/data-retention",
+                      "es/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Soporte",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Empezar gratis",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "it",
-        "groups": [
+        "tabs": [
           {
-            "group": "Introduzione",
-            "pages": [
-              "it/index"
-            ]
-          },
-          {
-            "group": "Concetti",
-            "pages": [
-              "it/core-concepts",
-              "it/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "Verifica della proprietà",
-            "pages": [
-              "it/verification/index"
-            ]
-          },
-          {
-            "group": "Account e fatturazione",
-            "pages": [
-              "it/account-billing/plans/plan-overview",
-              "it/account-billing/security/account-security"
+            "tab": "Documentazione",
+            "groups": [
+              {
+                "group": "Introduzione",
+                "pages": [
+                  "it/index",
+                  "it/core-concepts"
+                ]
+              },
+              {
+                "group": "Nucleo",
+                "pages": [
+                  "it/core/workspaces",
+                  "it/core/assets-and-targets",
+                  "it/core/applications",
+                  {
+                    "group": "Pentest",
+                    "pages": [
+                      "it/core/pentests/test-scope",
+                      "it/core/pentests/pentest-statuses",
+                      "it/core/pentests/test-parameters",
+                      "it/core/pentests/testing-accounts",
+                      "it/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Rapporti",
+                    "pages": [
+                      "it/core/reports/reading-a-report",
+                      "it/core/reports/report-access",
+                      "it/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Verifica della proprietà",
+                "pages": [
+                  "it/verification/index",
+                  {
+                    "group": "Metodi di verifica",
+                    "pages": [
+                      "it/verification/dns-txt",
+                      "it/verification/verification-file",
+                      "it/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "Provider DNS",
+                    "pages": [
+                      "it/verification/cloudflare",
+                      "it/verification/route-53",
+                      "it/verification/godaddy",
+                      "it/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Hosting e server web",
+                    "pages": [
+                      "it/verification/vercel",
+                      "it/verification/netlify",
+                      "it/verification/nginx",
+                      "it/verification/wordpress"
+                    ]
+                  },
+                  "it/verification/troubleshooting",
+                  "it/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Conto e fatturazione",
+                "pages": [
+                  {
+                    "group": "Piani e prezzi",
+                    "pages": [
+                      "it/account-billing/plans/plan-overview",
+                      "it/account-billing/plans/free-pentest",
+                      "it/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Fatturazione e abbonamento",
+                    "pages": [
+                      "it/account-billing/billing/payments",
+                      "it/account-billing/billing/change-plan",
+                      "it/account-billing/billing/cancel-and-refunds",
+                      "it/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Sicurezza e protezione dei dati",
+                    "pages": [
+                      "it/account-billing/security/account-security",
+                      "it/account-billing/security/data-security",
+                      "it/account-billing/security/data-retention",
+                      "it/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Assistenza",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Inizia gratis",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "tr",
-        "groups": [
+        "tabs": [
           {
-            "group": "Giriş",
-            "pages": [
-              "tr/index"
-            ]
-          },
-          {
-            "group": "Temel kavramlar",
-            "pages": [
-              "tr/core-concepts",
-              "tr/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "Sahiplik doğrulaması",
-            "pages": [
-              "tr/verification/index"
-            ]
-          },
-          {
-            "group": "Hesap ve faturalama",
-            "pages": [
-              "tr/account-billing/plans/plan-overview",
-              "tr/account-billing/security/account-security"
+            "tab": "Dokümantasyon",
+            "groups": [
+              {
+                "group": "Giriş",
+                "pages": [
+                  "tr/index",
+                  "tr/core-concepts"
+                ]
+              },
+              {
+                "group": "Çekirdek",
+                "pages": [
+                  "tr/core/workspaces",
+                  "tr/core/assets-and-targets",
+                  "tr/core/applications",
+                  {
+                    "group": "Sızma testleri",
+                    "pages": [
+                      "tr/core/pentests/test-scope",
+                      "tr/core/pentests/pentest-statuses",
+                      "tr/core/pentests/test-parameters",
+                      "tr/core/pentests/testing-accounts",
+                      "tr/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "Raporlar",
+                    "pages": [
+                      "tr/core/reports/reading-a-report",
+                      "tr/core/reports/report-access",
+                      "tr/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Sahiplik doğrulaması",
+                "pages": [
+                  "tr/verification/index",
+                  {
+                    "group": "Doğrulama yöntemleri",
+                    "pages": [
+                      "tr/verification/dns-txt",
+                      "tr/verification/verification-file",
+                      "tr/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "DNS sağlayıcıları",
+                    "pages": [
+                      "tr/verification/cloudflare",
+                      "tr/verification/route-53",
+                      "tr/verification/godaddy",
+                      "tr/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "Barındırma ve web sunucuları",
+                    "pages": [
+                      "tr/verification/vercel",
+                      "tr/verification/netlify",
+                      "tr/verification/nginx",
+                      "tr/verification/wordpress"
+                    ]
+                  },
+                  "tr/verification/troubleshooting",
+                  "tr/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "Hesap ve faturalandırma",
+                "pages": [
+                  {
+                    "group": "Planlar ve fiyatlandırma",
+                    "pages": [
+                      "tr/account-billing/plans/plan-overview",
+                      "tr/account-billing/plans/free-pentest",
+                      "tr/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "Faturalandırma ve abonelik",
+                    "pages": [
+                      "tr/account-billing/billing/payments",
+                      "tr/account-billing/billing/change-plan",
+                      "tr/account-billing/billing/cancel-and-refunds",
+                      "tr/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "Güvenlik ve veri koruma",
+                    "pages": [
+                      "tr/account-billing/security/account-security",
+                      "tr/account-billing/security/data-security",
+                      "tr/account-billing/security/data-retention",
+                      "tr/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Destek",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Ücretsiz başlayın",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "zh",
-        "groups": [
+        "tabs": [
           {
-            "group": "介绍",
-            "pages": [
-              "zh/index"
-            ]
-          },
-          {
-            "group": "核心概念",
-            "pages": [
-              "zh/core-concepts",
-              "zh/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "所有权验证",
-            "pages": [
-              "zh/verification/index"
-            ]
-          },
-          {
-            "group": "账户与账单",
-            "pages": [
-              "zh/account-billing/plans/plan-overview",
-              "zh/account-billing/security/account-security"
+            "tab": "文档",
+            "groups": [
+              {
+                "group": "简介",
+                "pages": [
+                  "zh/index",
+                  "zh/core-concepts"
+                ]
+              },
+              {
+                "group": "核",
+                "pages": [
+                  "zh/core/workspaces",
+                  "zh/core/assets-and-targets",
+                  "zh/core/applications",
+                  {
+                    "group": "渗透测试",
+                    "pages": [
+                      "zh/core/pentests/test-scope",
+                      "zh/core/pentests/pentest-statuses",
+                      "zh/core/pentests/test-parameters",
+                      "zh/core/pentests/testing-accounts",
+                      "zh/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "报告",
+                    "pages": [
+                      "zh/core/reports/reading-a-report",
+                      "zh/core/reports/report-access",
+                      "zh/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "所有权验证",
+                "pages": [
+                  "zh/verification/index",
+                  {
+                    "group": "验证方法",
+                    "pages": [
+                      "zh/verification/dns-txt",
+                      "zh/verification/verification-file",
+                      "zh/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "DNS 提供商",
+                    "pages": [
+                      "zh/verification/cloudflare",
+                      "zh/verification/route-53",
+                      "zh/verification/godaddy",
+                      "zh/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "托管和网络服务器",
+                    "pages": [
+                      "zh/verification/vercel",
+                      "zh/verification/netlify",
+                      "zh/verification/nginx",
+                      "zh/verification/wordpress"
+                    ]
+                  },
+                  "zh/verification/troubleshooting",
+                  "zh/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "账户和账单",
+                "pages": [
+                  {
+                    "group": "计划和定价",
+                    "pages": [
+                      "zh/account-billing/plans/plan-overview",
+                      "zh/account-billing/plans/free-pentest",
+                      "zh/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "计费和订阅",
+                    "pages": [
+                      "zh/account-billing/billing/payments",
+                      "zh/account-billing/billing/change-plan",
+                      "zh/account-billing/billing/cancel-and-refunds",
+                      "zh/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "安全和数据保护",
+                    "pages": [
+                      "zh/account-billing/security/account-security",
+                      "zh/account-billing/security/data-security",
+                      "zh/account-billing/security/data-retention",
+                      "zh/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "联系支持",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "免费开始",
+            "href": "https://redround.com"
+          }
+        }
       },
       {
         "language": "zh-Hant",
-        "groups": [
+        "tabs": [
           {
-            "group": "介紹",
-            "pages": [
-              "zh-hant/index"
-            ]
-          },
-          {
-            "group": "核心概念",
-            "pages": [
-              "zh-hant/core-concepts",
-              "zh-hant/core/pentests/test-scope"
-            ]
-          },
-          {
-            "group": "所有權驗證",
-            "pages": [
-              "zh-hant/verification/index"
-            ]
-          },
-          {
-            "group": "帳戶與帳單",
-            "pages": [
-              "zh-hant/account-billing/plans/plan-overview",
-              "zh-hant/account-billing/security/account-security"
+            "tab": "文件",
+            "groups": [
+              {
+                "group": "簡介",
+                "pages": [
+                  "zh-hant/index",
+                  "zh-hant/core-concepts"
+                ]
+              },
+              {
+                "group": "核",
+                "pages": [
+                  "zh-hant/core/workspaces",
+                  "zh-hant/core/assets-and-targets",
+                  "zh-hant/core/applications",
+                  {
+                    "group": "滲透測試",
+                    "pages": [
+                      "zh-hant/core/pentests/test-scope",
+                      "zh-hant/core/pentests/pentest-statuses",
+                      "zh-hant/core/pentests/test-parameters",
+                      "zh-hant/core/pentests/testing-accounts",
+                      "zh-hant/core/pentests/cancel-pause-stop"
+                    ]
+                  },
+                  {
+                    "group": "報告",
+                    "pages": [
+                      "zh-hant/core/reports/reading-a-report",
+                      "zh-hant/core/reports/report-access",
+                      "zh-hant/core/reports/retests"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "所有權驗證",
+                "pages": [
+                  "zh-hant/verification/index",
+                  {
+                    "group": "驗證方法",
+                    "pages": [
+                      "zh-hant/verification/dns-txt",
+                      "zh-hant/verification/verification-file",
+                      "zh-hant/verification/html-meta"
+                    ]
+                  },
+                  {
+                    "group": "DNS 提供者",
+                    "pages": [
+                      "zh-hant/verification/cloudflare",
+                      "zh-hant/verification/route-53",
+                      "zh-hant/verification/godaddy",
+                      "zh-hant/verification/namecheap"
+                    ]
+                  },
+                  {
+                    "group": "託管和網頁伺服器",
+                    "pages": [
+                      "zh-hant/verification/vercel",
+                      "zh-hant/verification/netlify",
+                      "zh-hant/verification/nginx",
+                      "zh-hant/verification/wordpress"
+                    ]
+                  },
+                  "zh-hant/verification/troubleshooting",
+                  "zh-hant/verification/unsupported-targets"
+                ]
+              },
+              {
+                "group": "帳戶和帳單",
+                "pages": [
+                  {
+                    "group": "計劃和定價",
+                    "pages": [
+                      "zh-hant/account-billing/plans/plan-overview",
+                      "zh-hant/account-billing/plans/free-pentest",
+                      "zh-hant/account-billing/plans/usage"
+                    ]
+                  },
+                  {
+                    "group": "計費和訂閱",
+                    "pages": [
+                      "zh-hant/account-billing/billing/payments",
+                      "zh-hant/account-billing/billing/change-plan",
+                      "zh-hant/account-billing/billing/cancel-and-refunds",
+                      "zh-hant/account-billing/billing/invoices"
+                    ]
+                  },
+                  {
+                    "group": "安全和資料保護",
+                    "pages": [
+                      "zh-hant/account-billing/security/account-security",
+                      "zh-hant/account-billing/security/data-security",
+                      "zh-hant/account-billing/security/data-retention",
+                      "zh-hant/account-billing/security/where-to-find-policies"
+                    ]
+                  }
+                ]
+              }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "聯絡支援",
+              "href": "mailto:support@redround.com"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "免費開始",
+            "href": "https://redround.com"
+          }
+        }
       }
     ]
   },

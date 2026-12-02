@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "Vérifiez un site WordPress auto-hébergé avec la balise méta RedRound ou le fichier de vérification."
+---
+
+Ce guide concerne les WordPress auto-hébergés. Les sites hébergés sur WordPress.com ne sont pas acceptés ; voir [Cibles non prises en charge](/fr/verification/unsupported-targets) .
+
+<Tabs>
+  <Tab title="Balise méta HTML">
+    <Steps>
+      <Step title="Copiez la balise">
+        Dans **Actifs** , ouvrez le domaine, sélectionnez **Vérifier le domaine** , choisissez **HTML meta** et copiez la balise.
+      </Step>
+      <Step title="Ajoutez-le à la tête du site">
+        Utilisez un plugin qui insère du code dans l'en-tête du site, tel que WPCode, et collez la balise dans la section d'en-tête. Vous pouvez également l’ajouter à l’intérieur de `<head>` dans le `header.php` de votre thème enfant.
+      </Step>
+      <Step title="Vider les caches">
+        Effacez votre plugin de mise en cache et tout cache CDN afin que la page d'accueil renvoie le nouveau HTML .
+      </Step>
+      <Step title="Vérifier">
+        Sélectionnez **Vérifier la preuve** dans RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Fichier de vérification">
+    <Steps>
+      <Step title="Téléchargez le fichier">
+        À l'aide de SFTP ou du gestionnaire de fichiers de votre hôte, créez un dossier `.well-known` dans le répertoire racine WordPress (le dossier qui contient `wp-config.php` ) et téléchargez-y `redround-verification.txt`.
+      </Step>
+      <Step title="Vérifier">
+        Ouvrez `https://<domain>/.well-known/redround-verification.txt` pour confirmer, puis sélectionnez **Vérifier la preuve** dans RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Remarques
+
+- Les champs de vérification dans les plugins SEO n'acceptent généralement que des moteurs de recherche spécifiques et n'affichent pas la balise RedRound. Utilisez plutôt un plugin de code d’en-tête ou le thème.
+- La modification du `header.php` d’un thème parent est écrasée par les mises à jour du thème. Utilisez un thème enfant.
+- Si un plugin de sécurité bloque les dossiers cachés, autorisez `/.well-known/redround-verification.txt` .

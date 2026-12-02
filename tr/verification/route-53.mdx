@@ -1,0 +1,35 @@
+---
+title: "Amazon Rotası 53"
+description: "RedRound doğrulama TXT kaydını Amazon Route 53 genel barındırılan bölgesinde barındırılan bir etki alanına ekleyin."
+---
+
+Alan adınızın DNS'si Amazon Route 53'de genel olarak barındırılan bir bölge ise bu kılavuzu kullanın.
+
+<Steps>
+  <Step title="Kaydı RedRound'dan kopyalayın">
+    **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi seçin ve **DNS TXT**'yi seçin. Kayıt değerini kopyalayın.
+  </Step>
+  <Step title="Barındırılan bölgeyi aç">
+    AWS konsolunda **Rota 53** › **Barındırılan bölgeler** seçeneğine gidin ve alan adınız için genel olarak barındırılan bölgeyi seçin.
+  </Step>
+  <Step title="Kaydı oluştur">
+    **Kayıt oluştur**'yi seçin ve şunu girin:
+
+    | Alan | Değer |
+    | --- | --- |
+    | Kayıt adı | Kök alan adı için boş bırakın veya alt alan adı etiketini girin |
+    | Kayıt türü | `TXT` |
+    | Değer | `"redround-verification=<value>"` |
+    | TTL | `300` |
+
+    **Kayıt oluştur**'yi seçin.
+  </Step>
+  <Step title="Doğrulamak">
+    RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin.
+  </Step>
+</Steps>
+
+## Notlar
+
+- Route 53, çift tırnak içinde TXT değerleri gerektirir.
+- Aynı ad için bir TXT kaydı zaten mevcutsa, ikinci bir kayıt oluşturmak yerine onu düzenleyin ve RedRound değerini yeni bir satıra ekleyin. Route 53, ad ve tür başına yalnızca bir kayıt kümesine izin verir.

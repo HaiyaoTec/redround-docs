@@ -1,0 +1,69 @@
+---
+title: "Asset e obiettivi"
+description: "Registra i domini e gli URL che vuoi testare, comprendi come i Target sono raggruppati in Assets e gestiscili nel tempo."
+---
+
+Uno **Target** è un dominio o URL specifico che registri. RedRound raggruppa i target che condividono un host in uno **Asset**. Aggiungi target; Le risorse vengono create per te.
+
+## Indirizzi supportati
+
+| Indirizzo | Accettato | Esempio |
+| --- | --- | --- |
+| Dominio o sottodominio | Sì, come destinazione del nome host | `example.com`, `app.example.com` |
+| URL HTTP o HTTPS su un dominio | Sì, come target URL | `https://example.com/admin`, `https://api.example.com/v1/` |
+| Indirizzo IPv4 o IPv6, intervallo IP o URL con un indirizzo IP | NO | `203.0.113.10`, `https://203.0.113.10/` |
+| URL contenente un nome utente o una password | NO | `https://user:pass@example.com/` |
+| Sito su una piattaforma ospitata | NO | Vedi [Obiettivi non supportati](/it/verification/unsupported-targets) |
+
+Una destinazione URL mantiene il protocollo, la porta, il percorso, la query e il frammento immessi. La registrazione di un URL non registra altri percorsi o servizi sullo stesso host.
+
+## Come i target vengono raggruppati in asset
+
+- `example.com` e `www.example.com` appartengono allo stesso Asset. Entrambi gli indirizzi vengono conservati e ciascuno deve essere coperto da un documento di proprietà valido. Una prova del dominio root può coprire entrambi.
+- Ogni altro sottodominio è un asset separato. `api.example.com` e `app.example.com` sono due Asset.
+- Protocolli, porte e percorsi diversi sullo stesso host rappresentano target diversi nella stessa risorsa.
+- Gli host non sono raggruppati per indirizzo IP. Due domini che si risolvono nello stesso IP rimangono in asset separati.
+
+Le seguenti registrazioni producono 2 Asset e 6 Target:
+
+| Bersaglio | Tipo | Risorsa |
+| --- | --- | --- |
+| `example.com` | Nome host | `example.com` |
+| `https://example.com/` | URL | `example.com` |
+| `https://www.example.com/admin` | URL | `example.com` |
+| `https://example.com:8443/` | URL | `example.com` |
+| `https://api.example.com/v1/` | URL | `api.example.com` |
+| `https://api.example.com/v2/` | URL | `api.example.com` |
+
+## Aggiungi obiettivi
+
+<Steps>
+  <Step title="Apri risorse">
+    Nella console, vai su **Asset** e seleziona **Aggiungi target** .
+  </Step>
+  <Step title="Inserisci l'indirizzo">
+    Inserisci un dominio o un URL. Per aggiungerne molti contemporaneamente, importa un file di testo con un indirizzo per riga.
+  </Step>
+  <Step title="Verifica la proprietà">
+    Se il dominio non è ancora verificato, vai a [verifica della proprietà](/it/verification) . Un dominio già coperto da una prova esistente viene riutilizzato.
+  </Step>
+</Steps>
+
+Se inserisci un indirizzo già registrato nell'area di lavoro, RedRound mostra il Target esistente invece di crearne un duplicato.
+
+## Viste
+
+**Asset** ha due visualizzazioni:
+
+- **Gruppi di asset** mostra ciascuna risorsa con i suoi obiettivi sottostanti. Usalo per vedere cosa possiedi su ciascun host.
+- **Tutti i target** elenca tutti i target. Usalo per trovare una voce specifica.
+
+Ogni riga mostra l'indirizzo, il tipo, la risorsa, lo stato di proprietà, le applicazioni collegate e un menu con dettagli, verifica, modifica, collegamento a un'applicazione e archivio.
+
+## Modifica e archivia
+
+- **Modificare una descrizione** non modifica alcun ambito.
+- **Modifica di un indirizzo** conserva l'indirizzo precedente negli ambiti e nei report accettati. Verificare la proprietà dell'indirizzo aggiornato ed esaminare tutti i collegamenti dell'applicazione interessati.
+- **Archiviazione** un Target o un Asset ne impediscono l'utilizzo in nuovi pentest. Non annulla i pentest accettati, ripristina i crediti utilizzati o elimina i report. È possibile ripristinare gli elementi archiviati.
+
+I pentest accettati e i rapporti pubblicati mantengono sempre gli indirizzi e l'ambito con cui sono stati accettati.

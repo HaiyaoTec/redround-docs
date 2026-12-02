@@ -1,0 +1,79 @@
+---
+title: "leyendo un informe"
+description: "Cómo se organiza un informe de RedRound, qué contiene cada hallazgo y cómo leer la cobertura, la gravedad y las versiones."
+---
+
+Cada informe es revisado por un investigador de seguridad antes de su publicación. El informe web y PDF utilizan el idioma del informe seleccionado cuando se envió el pentest. Las revisiones y los resultados de las nuevas pruebas utilizan el mismo lenguaje, incluso si otro Propietario o Administrador solicita la Nueva Prueba. Cambiar el idioma de la consola no traduce un informe. Las pruebas y el texto proporcionado por el cliente mantienen su idioma original.
+
+## Pestañas de informes
+
+| Pestaña | Contenido |
+| --- | --- |
+| **Resumen** | Resumen de entrega, hallazgos por gravedad, correcciones prioritarias y límites de cobertura. |
+| **Hallazgos** | Todos los hallazgos, ordenados por gravedad. Abra uno para conocer todos los detalles. |
+| **Alcance y cobertura** | La instantánea del alcance aceptado y la cobertura para cada objetivo. |
+| **Repruebas** | Volver a probar la elegibilidad, la fecha límite de solicitud y los resultados publicados. |
+| **Versiones** | Correcciones y revisiones del informe. |
+
+## Secciones del informe
+
+El PDF sigue este orden:
+
+1. **Detalles de cobertura y entrega.**: número de informe, número de pentest, versión, fecha de publicación y fechas reales de la prueba.
+2. **Resumen ejecutivo**: resultados confirmados, impacto comercial, distribución de gravedad, acciones prioritarias y límites de cobertura.
+3. **Alcance, método y límites**: destinos y URL seleccionados, rutas y exclusiones, la ventana planificada y el tiempo de prueba real, y cobertura por destino.
+4. **Hallazgos**: una entrada por hallazgo.
+5. **Prioridades de corrección**: corrige acciones, cada una vinculada a uno o más hallazgos, en orden de prioridad.
+6. **Encontrar relaciones** (cuando corresponda): cómo se combinan los hallazgos confirmados.
+7. **Observaciones técnicas** (cuando corresponda): componentes y versiones observadas que no son hallazgos.
+8. **Historial de revisiones y declaraciones.**.
+
+## Gravedad
+
+RedRound utiliza cuatro niveles de gravedad de los hallazgos: crítico, alto, medio y bajo. Las observaciones técnicas y las notas contextuales no tienen una gravedad de hallazgos separada y no aumentan el recuento de hallazgos.
+
+| Gravedad | Significado |
+| --- | --- |
+| **Crítica** | Impacto directo y severo que necesita acción inmediata. |
+| **Alta** | Impacto significativo que debe solucionarse con prontitud. |
+| **Media** | Impacto significativo bajo condiciones específicas. |
+| **Baja** | Impacto limitado. |
+
+La gravedad siempre se muestra como texto, no sólo como un color. Una puntuación CVSS, cuando se proporciona, es una referencia. El revisor de RedRound confirma la gravedad final y cualquier motivo de ajuste.
+
+## Qué contiene cada hallazgo
+
+- **Identificación**: un ID de hallazgo que permanece estable dentro del informe, título y tipo.
+- **Clasificación**: gravedad, motivo, versión opcional de CVSS, puntuación y vector, categoría CWE y OWASP.
+- **Lugares afectados**: uno o más Targets, con el dominio o URL, ruta, método y parámetro.
+- **Problema e impacto**: cuál es el problema, su impacto confirmado y su impacto potencial.
+- **Evidencia**: capturas de pantalla numeradas, texto y solicitudes y respuestas. Las cookies, los encabezados de autorización y los tokens están enmascarados.
+- **Reproducción**: los pasos y resultados esperados y reales.
+- **Remediación**: qué cambiar y cómo confirmar la solución.
+- **Referencias**.
+
+Un hallazgo puede afectar a varios lugares. Todavía cuenta como un hallazgo en el total del informe.
+
+## Cobertura
+
+La pestaña **Alcance y cobertura** enumera cada objetivo en el alcance con su resultado: cubierto, parcialmente cubierto o no cubierto, y el motivo de cualquier brecha. En lugar de un porcentaje, se muestra un recuento como "4 objetivos: 3 cubiertos, 1 parcialmente cubierto".
+
+## Cuando no se confirmaron hallazgos
+
+Un informe sin hallazgos confirmados dice:
+
+> Dentro del alcance acordado y las condiciones de prueba de este pentest, no se confirmó ninguna vulnerabilidad.
+
+Los límites de cobertura se enumeran junto a esta declaración. La declaración se aplica únicamente al alcance y las condiciones de prueba de este pentest, y no es una certificación de la aplicación.
+
+## Gestionar los hallazgos y reportar comentarios
+
+Utilice la pestaña **Hallazgos** para buscar por ID, título o ubicación afectada y filtrar por gravedad. Un propietario o administrador puede actualizar el estado del tratamiento. El estado del tratamiento registra su corrección por separado del resultado verificado mediante una nueva prueba.
+
+Utilice **Comentarios del informe** en el menú de informes para marcar un error factual, solicitar una revisión de gravedad o enviar otros comentarios. Si RedRound confirma una corrección, publica una nueva versión del informe.
+
+## Versiones
+
+Una versión publicada nunca se sobrescribe. Si RedRound corrige un informe, publica una nueva versión con el motivo y los hallazgos afectados. Las correcciones que realice se registran a través de [Repruebas](/es/core/reports/retests), no editando el informe.
+
+Si el informe muestra **Generando PDF**, el informe web permanece disponible. Si muestra **PDF no disponible**, comuníquese con el soporte con el ID y la versión del informe.

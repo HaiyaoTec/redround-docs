@@ -1,0 +1,45 @@
+---
+title: "Doğrulama sorunlarını giderme"
+description: "Sahiplik kontrolünün neden geçemediği ve her hata mesajının nasıl düzeltileceği."
+---
+
+Bir kontrol başarılı olmadığında, sahiplik iletişim kutusu bunun nedenini ve mevcut olduğunda bulduğu değeri gösterir.
+
+## Hata mesajları
+
+| Mesaj | Neden | Düzeltmek |
+| --- | --- | --- |
+| Kanıt bulunamadı veya eşleşmiyor. | Kayıt, dosya veya etiket mevcut ancak tam değerinizi içermiyor veya bulunamadı. | Değeri konsoldan tekrar kopyalayın. Fazladan boşlukları veya tırnak işaretlerini kaldırın. |
+| DNS kayıtlarına bakamadık. | Geçici bir DNS arama hatası. | Bir dakika sonra tekrar deneyin. |
+| Alan adını DNS'de bulamadık. | Etki alanı çözümlenmiyor. | Alanın A, AAAA veya CNAME kaydına sahip olup olmadığını kontrol edin. |
+| Alan adı bağlanmadığımız bir adresi işaret ediyor. | Etki alanı özel, yerel veya ayrılmış bir adrese çözümlenir. | Bunun yerine DNS TXT kaydıyla doğrulayın. |
+| Sayfa takip etmediğimiz bir adrese yönlendiriyor. | Bir yönlendirme başka bir kök etki alanına, varsayılan olmayan bir bağlantı noktasına veya dörtten fazla kez gider. | Dosyayı veya etiketi başka bir alana yönlendirmeden yayınlayın. |
+| Alan adı zamanında yanıt vermedi. | Sunucu yanıt vermedi. | Sitenin çevrimiçi olup olmadığını kontrol edin ve tekrar deneyin. |
+| Etki alanına bağlanamadık. | Bağlantı başarısız oldu. | RedRound'nin kontrollerini engelleyebilecek güvenlik duvarı kurallarını kontrol edin. |
+| Sayfa okunamayacak kadar büyük. | Dosya 4 KB'ın üzerinde veya ana sayfa 256 KB'ın üzerinde. | DNS TXT yöntemini kullanın veya yanıt boyutunu azaltın. |
+| Sayfa *kod* durumuyla yanıt verdi. | Sunucu `200` dışında bir durum döndürdü. | Oturum açmadan adresin `200` döndürdüğünden emin olun. |
+| Dosya henüz orada değil: yol 404'ü yanıtlıyor. | Dosya `/.well-known/redround-verification.txt` konumunda değil. | Baştaki nokta da dahil olmak üzere klasör adını kontrol edin. |
+| Çok fazla doğrulama denemesi yapıldı. | 10 dakika içinde alan adı için 10'dan fazla kontrol. | 10 dakika bekleyin. |
+
+## DNS değişiklikleri henüz görünmüyor
+
+DNS sağlayıcılarının değişiklikleri yayınlaması birkaç dakikadan birkaç saate kadar sürebilir. Şununla kontrol edin:
+
+```bash
+dig +short TXT example.com @1.1.1.1
+```
+
+RedRound, HTTPS ( 1.1.1.1 ) üzerinden Cloudflare DNS kullanır, dolayısıyla bu komut RedRound'nin gördüklerini gösterir.
+
+## Yeniden kontrol edilmesi gerekiyor
+
+**Yeniden kontrol gerekli**, daha önce geçerli olan bir kanıtın aynı yöntemle yapılan son kontrolü geçemediği anlamına gelir. Yaygın nedenler:
+
+- Kayıt, dosya veya etiket bir site veya DNS değişikliği sırasında kaldırıldı.
+- Alan adı başka bir DNS sağlayıcısına taşındı ve kayıt kopyalanmadı.
+
+Provayı yeniden yayınlayın ve **Sahipliği yeniden kontrol et** öğesini seçin. Farklı bir yöntemle yapılan ispat hâlâ geçerli ise geçerliliğini korur.
+
+## Bir kontrol kesintiye uğradı
+
+İletişim kutusu son kontrolün kesintiye uğradığını gösteriyorsa yeniden deneyin. Kesintiye uğrayan bir kontrol, mevcut kanıtların yerini almaz.

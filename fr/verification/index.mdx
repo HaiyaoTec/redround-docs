@@ -1,32 +1,87 @@
 ---
-title: "Vérification de propriété"
-sidebarTitle: "Vérification de propriété"
-description: "Choisir une méthode de vérification du domaine."
+title: "Aperçu de la vérification de la propriété"
+sidebarTitle: "Aperçu"
+description: "Prouvez que vous possédez un domaine avant que RedRound ne le teste. Choisissez une méthode de vérification et suivez le guide de votre fournisseur DNS ou hébergeur."
 ---
 
-RedRound vérifie la propriété du domaine avant d’accepter un Pentest. Une preuve publiée sur le domaine racine peut couvrir ses sous-domaines.
+RedRound teste uniquement les domaines dont vous avez prouvé que vous possédez. Vous publiez une valeur de vérification sur le domaine et RedRound la vérifie. Rien n'est testé tant que la propriété n'est pas vérifiée, et la propriété est à nouveau vérifiée avant que chaque pentest ne soit accepté.
 
-## Méthodes
+## Méthodes de vérification
 
-- [Enregistrement DNS TXT (anglais)](/verification/dns-txt)
-- [Fichier de vérification (anglais)](/verification/verification-file)
-- [Balise HTML meta (anglais)](/verification/html-meta)
+<CardGroup cols={3}>
+  <Card title="Enregistrement DNS TXT" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z" /></svg>} href="/fr/verification/dns-txt">
+    Ajoutez un enregistrement TXT auprès de votre fournisseur DNS. Fonctionne pour n’importe quel domaine.
+  </Card>
+  <Card title="Fichier de vérification" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z" /></svg>} href="/fr/verification/verification-file">
+    Téléchargez un fichier texte sur votre site Web.
+  </Card>
+  <Card title="Balise méta HTML" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" /></svg>} href="/fr/verification/html-meta">
+    Ajoutez une balise méta à votre page d'accueil.
+  </Card>
+</CardGroup>
+
+| Méthode | Où vous publiez | Meilleur quand |
+| --- | --- | --- |
+| [Enregistrement DNS TXT](/fr/verification/dns-txt) | Un enregistrement TXT sur le domaine | Vous pouvez modifier le DNS. Un enregistrement sur le domaine racine couvre ses sous-domaines. |
+| [Fichier de vérification](/fr/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | Vous pouvez télécharger des fichiers sur le serveur Web. |
+| [Balise méta HTML](/fr/verification/html-meta) | `<head>` ou `https://<domain>/` | Vous pouvez modifier le modèle de page d'accueil. |
+
+## Guides par fournisseur
+
+### Fournisseurs DNS
+
+| Fournisseur | Méthode |
+| --- | --- |
+| [Flare nuageuse](/fr/verification/cloudflare) | Enregistrement DNS TXT |
+| [Amazonie Route 53](/fr/verification/route-53) | Enregistrement DNS TXT |
+| [Bon papa](/fr/verification/godaddy) | Enregistrement DNS TXT |
+| [Nom pas cher](/fr/verification/namecheap) | Enregistrement DNS TXT |
+
+### Hébergement et serveurs web
+
+| Plate-forme | Méthode |
+| --- | --- |
+| [Vercel](/fr/verification/vercel) | Enregistrement DNS TXT ou fichier de vérification |
+| [Netlifier](/fr/verification/netlify) | Enregistrement DNS TXT ou fichier de vérification |
+| [Nginx](/fr/verification/nginx) | Fichier de vérification |
+| [WordPress (auto-hébergé)](/fr/verification/wordpress) | Balise méta HTML ou fichier de vérification |
+
+## La valeur de vérification
+
+Chaque espace de travail a une valeur de vérification, sous cette forme :
+
+```text
+redround-verification=<value>
+```
+
+Recherchez votre valeur dans la console, dans **Actifs** , dans la boîte de dialogue de propriété de n'importe quel domaine. Toutes les méthodes utilisent la même valeur. La balise méta utilise uniquement la partie après `=` .
+
+## Domaine racine et sous-domaines
+
+Lorsque vous vérifiez, choisissez où publier la preuve :
+
+- **Domaine racine (recommandé)** : une preuve sur `example.com` couvre `example.com` et tous ses sous-domaines, tels que `www.example.com` et `api.example.com` , dans cet espace de travail.
+- **Ce domaine uniquement** : une épreuve sur `app.example.com` ne couvre que `app.example.com` . Il ne couvre pas le domaine racine ni les autres sous-domaines.
+
+RedRound recherche d'abord la preuve sur le domaine lui-même. Si ce n'est pas le cas, il vérifie le domaine racine. Le domaine racine est déterminé avec la liste des suffixes publics, donc pour un domaine tel que `myname.github.io` , `github.io` est traité comme un suffixe.
 
 ## Statuts
 
 | Statut | Signification |
 | --- | --- |
 | **Vérifié directement** | Une preuve valide est publiée sur ce domaine. |
-| **Couvert par le domaine racine** | Une preuve valide du domaine racine couvre ce domaine. |
-| **Non vérifié** | Aucune preuve valide n’a été trouvée. |
-| **Nouvelle vérification requise** | La preuve précédente n’a pas réussi le dernier contrôle. |
+| **Couvert par le domaine racine** | Une preuve valide sur le domaine racine couvre ce domaine. |
+| **Non vérifié** | Aucune preuve valable n'a été trouvée. |
+| **Nouvelle vérification requise** | Une preuve était valable auparavant mais la dernière vérification de la même méthode n'a pas réussi. |
+
+## Ce que la vérification ne fait pas
+
+<Warning>
+  La vérification d'un domaine ne l'ajoute à aucun pentest. Chaque pentest teste uniquement les cibles que vous sélectionnez et vérifie à nouveau la propriété de leurs domaines lors de la soumission.
+</Warning>
 
 ## Limites
 
-- Jusqu’à 10 contrôles par domaine sur 10 minutes.
-- Les contrôles DNS utilisent Cloudflare DNS over HTTPS.
-- Les contrôles fichier et meta suivent au maximum quatre redirections dans le même domaine racine.
-
-La vérification ne sélectionne aucun Target pour un Pentest. Sélectionnez toujours la portée séparément.
-
-[Lire la référence complète en anglais](/verification)
+- Jusqu'à 10 contrôles de vérification par domaine en 10 minutes.
+- Les enregistrements DNS sont lus via le DNS Cloudflare sur HTTPS .
+- Les vérifications de fichiers et de méta-vérifications suivent jusqu'à quatre redirections, uniquement vers des adresses sous le même domaine racine et uniquement sur les ports HTTP et HTTPS par défaut.

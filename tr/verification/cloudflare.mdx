@@ -1,0 +1,35 @@
+---
+title: "Bulut parlaması"
+description: "RedRound doğrulama TXT kaydını Cloudflare DNS kullanan bir etki alanına ekleyin."
+---
+
+Alan adınızın ad sunucuları Cloudflare'yi işaret ediyorsa bu kılavuzu kullanın.
+
+<Steps>
+  <Step title="Kaydı RedRound'dan kopyalayın">
+    **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi seçin ve **DNS TXT**'yi seçin. Kayıt adını ve değerini kopyalayın.
+  </Step>
+  <Step title="DNS kayıtlarını aç">
+    Cloudflare kontrol panelinde hesabınızı ve alan adınızı seçin, ardından **DNS** › **Kayıtlar** seçeneğine gidin.
+  </Step>
+  <Step title="Kaydı ekle">
+    **Kayıt ekle**'yi seçin ve şunu girin:
+
+    | Alan | Değer |
+    | --- | --- |
+    | Tip | `TXT` |
+    | İsim | Kök etki alanı veya alt etki alanı etiketi için `@` |
+    | TTL | `Auto` |
+    | İçerik | `redround-verification=<value>` |
+
+    **Kaydet**'yi seçin.
+  </Step>
+  <Step title="Doğrulamak">
+    RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin. Cloudflare genellikle kaydı bir dakika içinde yayınlar.
+  </Step>
+</Steps>
+
+## Notlar
+
+- TXT kayıtları proxy'ye tabi tutulmadığından turuncu bulut ayarı geçerli değildir.
+- Siteyi İşçiler veya Sayfalar ile barındırmak için Cloudflare'yi de kullanıyorsanız [doğrulama dosyası](/tr/verification/verification-file) yöntemi de çalışır.

@@ -1,0 +1,40 @@
+---
+title: "Veri güvenliği"
+description: "RedRound'un verilerinizi nerede sakladığı, raporların, kanıtların ve test hesaplarının nasıl korunduğu ve bunlara kimlerin erişebileceği."
+---
+
+## Verilerin saklandığı yer
+
+RedRound, Cloudflare üzerinde çalışır. Veritabanları ve dosya depolama, Cloudflare'nin Amerika Birleşik Devletleri yetki alanında oluşturulur. Kişisel verilerin işlenmesi [Gizlilik Politikası](https://redround.com/privacy-policy)'de açıklanmaktadır.
+
+| Veri | Depolandı |
+| --- | --- |
+| Hesaplar, çalışma alanları, Hedefler, sızma testleri ve rapor meta verileri | Cloudflare D1 , ABD yargı yetkisi |
+| İçeriği, kanıtları ve PDF'leri bildirin | Cloudflare R2 , ABD yetki alanı, özel depolama |
+
+## Raporlar ve kanıtlar
+
+- Raporlar, raporun erişim düzeyine göre yalnızca çalışma alanının üyeleri tarafından kullanılabilir.
+- Rapor indirmeleri ve kanıtlara erişim, uygun rapor erişimine sahip, oturum açmış bir çalışma alanı üyesi gerektirir.
+- Rapor sayfaları hiçbir zaman önbelleğe alınmaz ve arama motorları tarafından dizine eklenmez.
+- Kanıtlardaki çerezler, yetkilendirme başlıkları ve belirteçler yayınlanmadan önce maskelenir.
+- E-posta bildirimleri yalnızca kısa bir özet ve oturum açmayı gerektiren bir bağlantı içerir. Ayrıntıları bulma ve PDF'ler e-postayla gönderilmez.
+
+## Hesapları test etme
+
+Test için sağladığınız giriş bilgileri, saklanmadan önce şifrelenir. Yalnızca o sızma testinde Hedefi test etmek için kullanılırlar ve destek personeline gösterilmezler. Taslağı düzenlerken bunları değiştirebilir veya kaldırabilirsiniz. Gönderildikten sonra ayrıntılar salt okunurdur.
+
+## Ödemeler
+
+Ödeme ayrıntıları Stripe tarafından gerçekleştirilir. RedRound kart numaralarını almaz veya saklamaz.
+
+## Servis sağlayıcılar
+
+| sağlayıcı | Amaç |
+| --- | --- |
+| Cloudflare | Barındırma, veritabanı, dosya depolama ve DNS |
+| Stripe | Ödemeler, abonelikler ve faturalar |
+| Resend | İşlemsel e-posta |
+| Google | Yalnızca Google oturum açmayı seçerseniz oturum açın |
+
+Herkese açık web sitesindeki analizler, gerektiğinde yalnızca sizin izninizle yüklenir. Konsol ve oturum açma sayfaları analizleri veya reklam etiketlerini yüklemez.

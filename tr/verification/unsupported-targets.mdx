@@ -1,0 +1,43 @@
+---
+title: "Desteklenmeyen hedefler"
+description: "RedRound'un kabul etmediği adres türleri ve barındırılan platformlar ve nedenleri."
+---
+
+RedRound yalnızca sahip olduğunuz ve doğrulayabileceğiniz alan adlarındaki alan adlarını ve HTTP veya HTTPS URL'lerini kabul eder.
+
+## Adres türleri kabul edilmiyor
+
+| Adres | Örnek |
+| --- | --- |
+| IPv4 veya IPv6 adresi | `203.0.113.10`, `2001:db8::1` |
+| IP aralığı | `203.0.113.0/24` |
+| IP adresi içeren URL | `https://203.0.113.10/login` |
+| Kullanıcı adı veya şifre içeren URL | `https://user:pass@example.com/` |
+| Geçerli bir genel son eki olmayan alan adı | `intranet.local` |
+
+Devam etmek için uygun bir alan adını veya alan adı tabanlı URL'yi kaydedin.
+
+## Barındırılan platformlar
+
+Aşağıdaki platformlarda barındırılan siteler kabul edilmez çünkü sunucular platform tarafından çalıştırılır ve yalnızca platform bunların test edilmesine izin verebilir:
+
+| platformu | Tanınan adres örnekleri |
+| --- | --- |
+| Shopify | `*.myshopify.com` , Shopify'deki özel alanlar |
+| Wix | `*.wixsite.com` , Wix'deki özel alanlar |
+| Squarespace | Squarespace'deki özel alanlar |
+| WordPress.com | `*.wordpress.com` , WordPress.com'deki özel alanlar |
+| Webflow | `*.webflow.io` , Webflow'deki özel alanlar |
+| Framer | `*.framer.app`, `*.framer.website` |
+| GitHub Pages | `*.github.io` |
+| Notion | `*.notion.site` |
+| Carrd | `*.carrd.co` |
+| Weebly | `*.weebly.com`, `*.weeblysite.com` |
+
+RedRound, bu platformları alan adı, CNAME kayıtları ve yanıt başlıklarına göre, bir Hedef eklediğinizde ve bir sızma testi gönderdiğinizde tanır. Bir Hedef tanınırsa mesaj platformu adlandırır.
+
+<Note>
+  Şirket içinde barındırılan WordPress desteklenir. Yalnızca WordPress.com'de barındırılan siteler değildir.
+</Note>
+
+Bir Hedefin yanlışlıkla tanındığını düşünüyorsanız [support@redround.com](mailto:support@redround.com)'ye adresiyle birlikte e-posta gönderin.

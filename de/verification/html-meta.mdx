@@ -1,0 +1,41 @@
+---
+title: "HTML-Meta-Tag"
+description: "Überprüfen Sie den Domain-Inhaber, indem Sie im Kopf Ihrer Homepage ein RedRound-Meta-Tag hinzufügen."
+---
+
+Fügen Sie dem `<head>` der Homepage der Domain ein Meta-Tag hinzu.
+
+## Etikett
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>` ist der Verifizierungswert Ihres Arbeitsbereichs ohne das Präfix `redround-verification=`. Die Konsole zeigt das vollständige Tag mit einer Schaltfläche zum Kopieren an.
+
+## Schritte
+
+<Steps>
+  <Step title="Kopieren Sie das Tag">
+    Öffnen Sie in **Assets** die Domäne, wählen Sie **Domain verifizieren** und dann **HTML-Meta** aus.
+  </Step>
+  <Step title="Fügen Sie es zur Startseite hinzu">
+    Fügen Sie das Tag in `<head>` der Seite ein, die unter `https://<domain>/` bereitgestellt wird.
+  </Step>
+  <Step title="Verifizieren">
+    Veröffentlichen Sie die Änderung und wählen Sie dann **Beweis prüfen** in RedRound aus.
+  </Step>
+</Steps>
+
+## Anforderungen
+
+- Das Tag muss sich im `<head>`-Element des vom Server zurückgegebenen HTML befinden. Später von JavaScript hinzugefügte Tags werden nicht angezeigt.
+- Tags in Kommentaren, Skripten oder im `<body>` werden ignoriert.
+- Die Homepage muss mit dem HTTP-Status `200` antworten, nach höchstens vier Weiterleitungen innerhalb derselben Stammdomäne.
+- Die Seite darf maximal 256 KB groß sein.
+
+## Überprüfen Sie das Etikett selbst
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

@@ -1,0 +1,38 @@
+---
+title: "Nuevas pruebas"
+description: "Solicite una nueva prueba de las correcciones de los hallazgos de un informe y lea los resultados de la verificación."
+---
+
+Una nueva prueba verifica las correcciones implementadas para los hallazgos seleccionados y las ubicaciones afectadas del informe original. Cree un nuevo Pentest si necesita evaluar nuevas direcciones, rutas o características.
+
+## Elegibilidad para informes estándar
+
+- El espacio de trabajo tiene acceso completo estándar al informe. Un informe completo gratuito no incluye rondas de repetición de pruebas.
+- La última versión del informe ha confirmado los hallazgos, una ronda de repetición de pruebas disponible y una ventana de solicitud abierta.
+- Cualquier repetición de prueba anterior para el mismo informe ha finalizado.
+- Un propietario o administrador envía la solicitud.
+
+Un informe completo estándar incluye dos rondas de repetición de la prueba. Ambas se pueden solicitar dentro del mismo plazo de 30 días desde que se habilita el acceso completo estándar por primera vez. Consulte la **Fecha límite para solicitar la reprueba** en el informe. Las solicitudes aceptadas antes del vencimiento pueden continuar después.
+
+## Solicitar una nueva prueba
+
+1. Abra el informe más reciente y seleccione **Solicitar reprueba**. También puede comenzar desde los hallazgos que seleccione en **Hallazgos**.
+2. Seleccione los hallazgos y las ubicaciones afectadas. Puede buscar encontrando ID, título o ubicación. Revise los resultados ya seleccionados porque los marcó como **Listo para reprueba**.
+3. Ingrese el **Detalles de corrección** requerido. Agregue una versión de implementación o una ventana de prueba aprobada si es necesario. Mantenga las contraseñas, tokens y claves fuera de las notas.
+4. Confirme la autorización y seleccione **Enviar solicitud**. RedRound vuelve a verificar la titularidad de los dominios. Para un informe estándar, la solicitud reserva una de las rondas incluidas.
+
+## Uso redondo estándar
+
+Una solicitud aceptada reserva una ronda. La ronda se utiliza cuando se publican los resultados o cuando se detiene una vez iniciadas las pruebas. Si se cancela o rechaza antes de que comiencen las pruebas, la ronda vuelve a estar disponible, sujeto a la fecha límite de solicitud. Para conocer la disponibilidad actual, consulte **Repruebas** en el informe.
+
+## Leer los resultados de la nueva prueba
+
+| Resultado | Significado |
+| --- | --- |
+| **Corrección verificada** | Se confirmó que el hallazgo original estaba fijo en el lugar seleccionado bajo las condiciones de esta ronda. |
+| **No corregido** | El hallazgo original todavía está presente en el lugar seleccionado. |
+| **No verificado** | El resultado indica por qué RedRound no pudo verificar la ubicación. |
+
+Un hallazgo es **Corrección verificada** solo si la solución se verifica en todas las ubicaciones afectadas. Los hallazgos originales y la distribución de gravedad permanecen en el informe. Los resultados de la nueva prueba publicados tienen su propia versión y PDF.
+
+En la pestaña **Hallazgos**, los propietarios y administradores pueden configurar **Sin tratar**, **Corrección en curso**, **Listo para reprueba** o **Riesgo aceptado**. Utilice **Listo para reprueba** cuando se implemente la solución. El resultado verificado proviene del resultado de la nueva prueba publicado.

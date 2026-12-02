@@ -1,11 +1,87 @@
 ---
-title: "Sahiplik doğrulaması"
-sidebarTitle: "Sahiplik doğrulaması"
-description: "Alan adı sahipliği için bir doğrulama yöntemi seçin."
+title: "Sahiplik doğrulamaya genel bakış"
+sidebarTitle: "Genel Bakış"
+description: "RedRound test etmeden önce bir alan adına sahip olduğunuzu kanıtlayın. Bir doğrulama yöntemi seçin ve DNS sağlayıcınıza veya barındırıcınıza yönelik kılavuzu izleyin."
 ---
 
-RedRound her Pentest’i kabul etmeden önce alan adı sahipliğini doğrular. DNS TXT, dosya veya HTML meta etiketi kullanabilirsiniz. Kök alan adındaki kanıt alt alan adlarını kapsayabilir.
+RedRound yalnızca sahibi olduğunuzu kanıtladığınız alan adlarını test eder. Etki alanında bir doğrulama değeri yayınlarsınız ve RedRound bunu kontrol eder. Sahiplik doğrulanana kadar hiçbir şey test edilmez ve her sızma testi kabul edilmeden önce sahiplik yeniden kontrol edilir.
 
-Bir alan adı için 10 dakikada en fazla 10 doğrulama yapılabilir. Doğrulama Target’ı otomatik olarak Pentest kapsamına eklemez.
+## Doğrulama yöntemleri
 
-[İngilizce ayrıntılı belgelere bakın](/verification)
+<CardGroup cols={3}>
+  <Card title="DNS TXT kaydı" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z" /></svg>} href="/tr/verification/dns-txt">
+    DNS sağlayıcınıza bir TXT kaydı ekleyin. Her alan adı için çalışır.
+  </Card>
+  <Card title="Doğrulama dosyası" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z" /></svg>} href="/tr/verification/verification-file">
+    Web sitenize bir metin dosyası yükleyin.
+  </Card>
+  <Card title="HTML meta etiketi" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" /></svg>} href="/tr/verification/html-meta">
+    Ana sayfanıza bir meta etiket ekleyin.
+  </Card>
+</CardGroup>
+
+| Yöntem | Nerede yayınlıyorsunuz? | En iyi zaman |
+| --- | --- | --- |
+| [DNS TXT kaydı](/tr/verification/dns-txt) | Alan adındaki bir TXT kaydı | DNS'yi düzenleyebilirsiniz. Kök etki alanındaki bir kayıt, alt etki alanlarını kapsar. |
+| [Doğrulama dosyası](/tr/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | Dosyaları web sunucusuna yükleyebilirsiniz. |
+| [HTML meta etiketi](/tr/verification/html-meta) | `https://<domain>/`'nin `<head>`'si | Ana sayfa şablonunu düzenleyebilirsiniz. |
+
+## Sağlayıcıya göre kılavuzlar
+
+### DNS sağlayıcıları
+
+| sağlayıcı | Yöntem |
+| --- | --- |
+| [Bulut parlaması](/tr/verification/cloudflare) | DNS TXT kaydı |
+| [Amazon Rotası 53](/tr/verification/route-53) | DNS TXT kaydı |
+| [GoDaddy](/tr/verification/godaddy) | DNS TXT kaydı |
+| [Namecheap](/tr/verification/namecheap) | DNS TXT kaydı |
+
+### Barındırma ve web sunucuları
+
+| platformu | Yöntem |
+| --- | --- |
+| [Versel](/tr/verification/vercel) | DNS TXT kayıt veya doğrulama dosyası |
+| [Netlify](/tr/verification/netlify) | DNS TXT kayıt veya doğrulama dosyası |
+| [Nginx](/tr/verification/nginx) | Doğrulama dosyası |
+| [WordPress (kendi kendine barındırılan)](/tr/verification/wordpress) | HTML meta etiketi veya doğrulama dosyası |
+
+## Doğrulama değeri
+
+Her çalışma alanının şu biçimde bir doğrulama değeri vardır:
+
+```text
+redround-verification=<value>
+```
+
+Değerinizi konsolda, herhangi bir etki alanının sahiplik iletişim kutusundaki **Varlıklar** içinde bulun. Tüm yöntemler aynı değeri kullanır. Meta etiketi yalnızca `=`'den sonraki kısmı kullanır.
+
+## Kök etki alanı ve alt etki alanları
+
+Doğruladığınızda kanıtın nerede yayınlanacağını seçin:
+
+- **Kök alan adı (önerilir)** : `example.com` ile ilgili bir kanıt, bu çalışma alanındaki `example.com` ve onun `www.example.com` ve `api.example.com` gibi tüm alt alanlarını kapsar.
+- **Yalnızca bu alan adı**: `app.example.com` ile ilgili bir kanıt yalnızca `app.example.com`'yi kapsar. Kök alanı veya diğer alt alanları kapsamaz.
+
+RedRound önce etki alanının kendisindeki kanıtı arar. Eğer orada değilse kök etki alanını kontrol eder. Kök etki alanı Genel Son Ek Listesi ile belirlenir, dolayısıyla `myname.github.io` gibi bir etki alanı için `github.io` bir son ek olarak değerlendirilir.
+
+## Durumlar
+
+| Durum | Anlam |
+| --- | --- |
+| **Doğrudan doğrulandı** | Bu alanda geçerli bir kanıt yayınlandı. |
+| **Kök alan adıyla doğrulandı** | Kök etki alanındaki geçerli bir kanıt bu etki alanını kapsar. |
+| **Doğrulanmadı** | Geçerli bir kanıt bulunamadı. |
+| **Yeniden kontrol gerekli** | Daha önce bir kanıt geçerliydi ancak aynı yöntemin son kontrolü başarısız oldu. |
+
+## Doğrulama neleri yapmaz?
+
+<Warning>
+  Bir alan adının doğrulanması onu herhangi bir sızma testine eklemez. Her bir sızma testi yalnızca seçtiğiniz Hedefleri test eder ve gönderim sırasında alan adlarının sahipliğini tekrar kontrol eder.
+</Warning>
+
+## Sınırlar
+
+- 10 dakika içinde alan adı başına en fazla 10 doğrulama kontrolü.
+- DNS kayıtları HTTPS üzerinden Cloudflare DNS aracılığıyla okunur.
+- Dosya ve meta kontrolleri, yalnızca aynı kök etki alanı altındaki adreslere ve yalnızca varsayılan HTTP ve HTTPS bağlantı noktalarında dört adede kadar yönlendirmeyi takip eder.

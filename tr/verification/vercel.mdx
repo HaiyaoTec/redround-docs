@@ -1,0 +1,42 @@
+---
+title: "Versel"
+description: "Vercel tarafından sunulan bir alan adını Vercel DNS'deki DNS TXT kaydıyla veya projenizdeki bir doğrulama dosyasıyla doğrulayın."
+---
+
+Vercel tarafından sunulan bir alanı iki şekilde doğrulayabilirsiniz.
+
+<Tabs>
+  <Tab title="DNS TXT kaydı">
+    Etki alanı Vercel'nin ad sunucularını kullanıyorsa bunu kullanın. Aksi takdirde kaydı DNS sağlayıcınıza ekleyin; bkz. [DNS TXT kaydı](/tr/verification/dns-txt).
+
+    <Steps>
+      <Step title="Etki alanını aç">
+        Vercel kontrol panelinde ekibinizin **Alanlar**'sini açın ve alanı seçin.
+      </Step>
+      <Step title="Kaydı ekle">
+        `TXT` türüne, `@` adına veya alt etki alanı etiketine ve `redround-verification=<value>` değerine sahip bir DNS kaydı ekleyin.
+      </Step>
+      <Step title="Doğrulamak">
+        RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Doğrulama dosyası">
+    <Steps>
+      <Step title="Dosyayı projenize ekleyin">
+        İndirilen dosyayı `public/.well-known/redround-verification.txt` olarak kaydedin. Next.js de dahil olmak üzere Vercel üzerindeki çoğu çerçeve, site kökündeki `public` klasörüne hizmet eder.
+      </Step>
+      <Step title="Dağıt">
+        Doğruladığınız üretim etki alanına dağıtın.
+      </Step>
+      <Step title="Doğrulamak">
+        Onaylamak için `https://<domain>/.well-known/redround-verification.txt`'yi açın, ardından RedRound'de **Kanıtı doğrula**'yi seçin.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notlar
+
+- Projeniz her yolu yakalayan yeniden yazma veya ara yazılım kullanıyorsa `/.well-known/redround-verification.txt`'nin hala dosyayı döndürdüğünden emin olun.
+- Her alan ayrı ayrı kontrol edilir. Önizleme dağıtımındaki bir dosya, üretim etki alanını doğrulamaz.

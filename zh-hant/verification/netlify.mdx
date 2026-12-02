@@ -1,0 +1,41 @@
+---
+title: "網路化"
+description: "使用 Netlify DNS 中的 DNS TXT 記錄或發布目錄中的驗證檔案驗證 Netlify 提供的網域。"
+---
+
+您可以透過兩種方式驗證Netlify服務的網域。
+
+<Tabs>
+  <Tab title="DNS TXT 記錄">
+    如果網域使用Netlify DNS，請使用此選項。否則，請在您的 DNS 提供者處新增記錄；請參閱[DNS TXT 記錄](/zh-hant/verification/dns-txt)。
+
+    <Steps>
+      <Step title="開啟 DNS 設定">
+        在Netlify中，前往**網域** ，選擇網域，然後開啟其 DNS 設定。
+      </Step>
+      <Step title="新增記錄">
+        選擇**新增記錄**。選擇類型`TXT` ，輸入`@`或子網域標籤作為名稱，並輸入`redround-verification=<value>`作為值。
+      </Step>
+      <Step title="核實">
+        返回RedRound並選擇**驗證證明** 。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="驗證文件">
+    <Steps>
+      <Step title="將文件新增至您的網站">
+        將下載的檔案放在發布目錄中的`.well-known/redround-verification.txt`中。對於具有靜態資料夾的框架，例如`public`或`static` ，請將其放在那裡，以便建立複製它。
+      </Step>
+      <Step title="部署">
+        部署到您正在驗證的生產域。
+      </Step>
+      <Step title="核實">
+        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在RedRound中選擇**驗證證明** 。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 筆記
+
+Netlify在應用重定向規則之前提供現有文件，除非使用`!`強制使用規則。如果您使用強制捕獲所有規則，請為驗證文件新增例外。

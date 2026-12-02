@@ -1,0 +1,58 @@
+---
+title: "Arbeitsbereiche"
+description: "Wie Arbeitsbereiche Ihre Ziele, Pentests, Berichte, Mitglieder und Abrechnungen enthalten und was Eigentümer, Administratoren und Mitglieder tun können."
+---
+
+Ein Arbeitsbereich enthält Assets und Ziele, Eigentumsüberprüfungsdatensätze, Anwendungen, Pentests, Berichte, Abrechnungen und Arbeitsbereichsmitgliedschaften. Ihr Login gehört Ihnen, nicht einem Arbeitsbereich.
+
+## Besitz und Beitritt zu Arbeitsbereichen
+
+- Jeder Benutzer kann einen Arbeitsbereich besitzen. Wenn Sie sich anmelden, wird es erstellt und Sie werden sein Eigentümer.
+- Sie können anderen Arbeitsbereichen auf Einladung beitreten. Wenn Sie mehr als einer angehören, wechseln Sie über das Menü oben links in der Konsole zwischen ihnen.
+- Wenn Sie zuerst auf Einladung beigetreten sind, können Sie später von **Profil** aus immer noch Ihren eigenen Arbeitsbereich erstellen.
+
+## Rollen
+
+Jeder Arbeitsbereich hat genau einen **Eigentümer** und kann mehrere **Administratoren** und **Mitglieder** haben. Mitglieder haben schreibgeschützten Zugriff auf die Geschäftsdaten des Arbeitsbereichs. Für jede Rolle gelten Berichtszugriffs- und Aufbewahrungsbeschränkungen.
+
+| Aktion | Eigentümer | Admin | Mitglied |
+| --- | --- | --- | --- |
+| Sehen Sie sich Assets, Anwendungen, Pentests, erneute Tests, Berichte und Ergebnisse an | Durch Zugriff | Durch Zugriff | Durch Zugriff |
+| Ziele hinzufügen, bearbeiten, archivieren oder wiederherstellen; Anwendungen verwalten; Domänen überprüfen | Ja | Ja | NEIN |
+| Erstellen, bearbeiten, übermitteln oder verwerfen Sie Pentest-Entwürfe | Ja | Ja | NEIN |
+| Einen Pentest oder einen erneuten Test anhalten, fortsetzen, abbrechen oder stoppen | Nach Aufgabenstatus | Nach Aufgabenstatus | NEIN |
+| Fordern Sie einen erneuten Test an, aktualisieren Sie den Behandlungsbefund und senden Sie Feedback zum Bericht | Durch Zugriff | Durch Zugriff | NEIN |
+| Sehen Sie sich das Abonnement und die Nutzung an | Ja | Ja | Ja |
+| Abrechnung, Zahlungsmethoden und Rechnungen verwalten; Zahlungen leisten | Ja | Ja | NEIN |
+| Schalten Sie Berichte mit Abonnement- oder Vergütungsgutschriften oder einer Zahlung frei | Ja | Ja | NEIN |
+| Berichte löschen | Ja | Ja | NEIN |
+| Mitglieder einladen oder entfernen | Ja | Ja | NEIN |
+| Laden Sie Administratoren ein oder entfernen Sie sie, ändern Sie Rollen, übertragen Sie den Besitz | Ja | NEIN | NEIN |
+| Benennen Sie den Arbeitsbereich um | Ja | Ja | NEIN |
+| Löschen Sie den Arbeitsbereich | Ja | NEIN | NEIN |
+| Verlassen Sie den Arbeitsbereich | Übertragen Sie zuerst das Eigentum | Ja | Ja |
+
+Profil-, Anmelde-, Sprach- und Zeitzoneneinstellungen gehören zum persönlichen Konto.
+
+## Mitglieder und Einladungen
+
+Eigentümer und Administratoren laden Personen per E-Mail von **Einstellungen › Mitglieder** ein. Im Einladungsdialog wird jede Rolle beschrieben, bevor Sie sie senden. Mitglied ist standardmäßig ausgewählt; Nur der Besitzer kann Admin wählen.
+
+- Ein Einladungslink ist 7 Tage lang gültig und kann einmalig verwendet werden.
+- Die eingeladene Person muss sich mit der eingeladenen E-Mail-Adresse anmelden oder registrieren, um zu akzeptieren.
+- Ein Arbeitsbereich kann bis zu 20 ausstehende Einladungen gleichzeitig haben.
+- Eigentümer können ausstehende Einladungen zurückziehen und Administrator- und Mitgliedsrollen verwalten. Administratoren können Mitgliedereinladungen zurückziehen und Mitglieder entfernen, aber keine anderen Administratoren verwalten.
+- Die gewährte Rolle wird mit der Einladung gespeichert und bei Annahme übernommen.
+- Eigentümer können die Eigentümerschaft auf einen bestehenden Administrator oder ein Mitglied übertragen, das noch keinen Arbeitsbereich besitzt. Der ehemalige Eigentümer wird zum schreibgeschützten Mitglied.
+- Rollenänderungen werden bei nachfolgenden Serveranfragen wirksam; Eine ältere Seite kann nach einem Downgrade keine Schreibberechtigungen mehr behalten.
+
+Ein Mitglied, das austritt oder entfernt wird, verliert sofort den Zugriff. Von ihnen hinzugefügte Ziele und eingereichte Pentests bleiben im Arbeitsbereich. In Autorisierungsaufzeichnungen wird die E-Mail-Adresse der Person gespeichert, die jeden Pentest autorisiert hat.
+
+## Einen Arbeitsbereich löschen
+
+Nur der Eigentümer kann einen Arbeitsbereich aus **Einstellungen › Arbeitsbereich** löschen. Bevor Sie es löschen können:
+
+1. Brechen Sie die Verlängerung ab und warten Sie, bis ein aktives Abonnement endet.
+2. Warten Sie, bis aktive Pentests und erneute Tests abgeschlossen sind.
+
+Die Löschung wird sofort wirksam und kann nicht rückgängig gemacht werden. Alle Mitglieder verlieren den Zugriff und RedRound plant die Löschung von Berichtsinhalten, Beweisen und PDFs. Siehe [Datenaufbewahrung](/de/account-billing/security/data-retention) für die Aufzeichnungen, die RedRound aufbewahren muss.

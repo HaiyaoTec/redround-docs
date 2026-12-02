@@ -1,0 +1,42 @@
+---
+title: "Vercel"
+description: "Verifique un dominio servido por Vercel con un registro DNS TXT en Vercel DNS o un archivo de verificación en su proyecto."
+---
+
+Puede verificar un dominio servido por Vercel de dos maneras.
+
+<Tabs>
+  <Tab title="Registro DNS TXT">
+    Úselo si el dominio usa los servidores de nombres de Vercel. De lo contrario, agregue el registro en su proveedor de DNS; ver [Registro DNS TXT](/es/verification/dns-txt).
+
+    <Steps>
+      <Step title="Abre el dominio">
+        En el panel Vercel, abra el **Dominios** de su equipo y seleccione el dominio.
+      </Step>
+      <Step title="Agregar el registro">
+        Agregue un registro DNS con tipo `TXT`, nombre `@` o la etiqueta del subdominio y valor `redround-verification=<value>`.
+      </Step>
+      <Step title="Verificar">
+        Regrese a RedRound y seleccione **Verificar prueba**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Archivo de verificación">
+    <Steps>
+      <Step title="Añade el archivo a tu proyecto">
+        Guarde el archivo descargado como `public/.well-known/redround-verification.txt`. La mayoría de los marcos en Vercel, incluido Next.js, sirven la carpeta `public` en la raíz del sitio.
+      </Step>
+      <Step title="Desplegar">
+        Implemente en el dominio de producción que está verificando.
+      </Step>
+      <Step title="Verificar">
+        Abra `https://<domain>/.well-known/redround-verification.txt` para confirmar, luego seleccione **Verificar prueba** en RedRound.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notas
+
+- Si su proyecto utiliza reescrituras o middleware que captura todas las rutas, asegúrese de que `/.well-known/redround-verification.txt` aún devuelva el archivo.
+- Cada dominio se verifica por separado. Un archivo en una implementación de vista previa no verifica el dominio de producción.

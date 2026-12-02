@@ -1,0 +1,33 @@
+---
+title: "名稱廉價"
+description: "將 RedRound 驗證 TXT 記錄新增至使用 Namecheap BasicDNS 或 PremiumDNS 的網域。"
+---
+
+如果您的網域使用Namecheap BasicDNS 或 PremiumDNS，請使用本指南。
+
+<Steps>
+  <Step title="從 RedRound 複製記錄">
+    在**資產**中，開啟網域，選擇**驗證網域名稱** ，然後選擇**DNS TXT** 。複製記錄名稱和值。
+  </Step>
+  <Step title="開啟高級 DNS">
+    登入Namecheap ，開啟**域名列表** ，選擇網域旁的**管理** ，然後開啟**高級DNS**標籤。
+  </Step>
+  <Step title="新增記錄">
+    在**主持人記錄**下，選擇**新增記錄** › **TXT記錄**並輸入：
+
+    | 場地 | 價值 |
+    | --- | --- |
+    | 主持人 | `@`為根域，或子域標籤 |
+    | 價值 | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    選擇複選標記以儲存。
+  </Step>
+  <Step title="核實">
+    返回RedRound並選擇**驗證證明** 。
+  </Step>
+</Steps>
+
+## 筆記
+
+如果**網域名稱**標籤上的**名稱伺服器**設定為**自訂DNS** ，則Namecheap不會為您的 DNS 提供服務。在這些名稱伺服器所屬的提供者處新增記錄。
