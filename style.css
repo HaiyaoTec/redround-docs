@@ -11,3 +11,41 @@
 #footer {
   display: none !important;
 }
+
+/* Preserve Maple's menu positioning and native interaction states. */
+[data-component-part="localization-select-trigger"] {
+  min-block-size: 2.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+[data-component-part="localization-select-content"] {
+  max-inline-size: calc(100vw - 1.5rem);
+  max-block-size: min(29rem, var(--available-height, calc(100dvh - 4rem)));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+[data-component-part="localization-select-item"] {
+  min-block-size: 2.5rem;
+  border-radius: 0.5rem;
+  scroll-margin-block: 0.25rem;
+}
+
+[data-component-part="localization-select-item"][data-selected="true"] {
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+[data-component-part="localization-select-item"][data-highlighted]:not([data-disabled]) {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+[data-component-part="localization-select-item"]:focus-visible {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+@media (pointer: coarse) {
+  [data-component-part="localization-select-trigger"],
+  [data-component-part="localization-select-item"] {
+    min-block-size: 2.75rem;
+  }
+}
