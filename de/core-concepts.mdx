@@ -1,15 +1,15 @@
 ---
-title: "Kernkonzepte"
-description: "Verstehen Sie, wie Arbeitsbereiche, Assets, Ziele, Anwendungen, Pentests, Berichte und erneute Tests zusammenhängen."
+title: "Grundbegriffe"
+description: "Verstehen Sie, wie Arbeitsbereiche, Assets, Ziele, Anwendungen, Pentests, Berichte und Nachtests zusammenhängen."
 ---
 
-Die **Von Ihnen ausgewählte Ziele** definieren den Umfang eines Pentests. Assets-gruppenbezogene Adressen und Anwendungen sind optionale Gruppen für Ziele, die dasselbe Produkt oder System bedienen. Ein Pentest kann Ziele für alle Assets und Anwendungen umfassen.
+Die **ausgewählten Ziele** bestimmen den Umfang eines Pentests. Assets fassen zusammengehörige Adressen zusammen. Anwendungen sind optionale Gruppen von Zielen, die zum selben Produkt oder System gehören. Ein Pentest kann Ziele aus mehreren Assets und Anwendungen umfassen.
 
 | Objekt | Was es ist |
 | --- | --- |
 | **Arbeitsbereich** | Enthält Ihre Mitglieder, Ziele, Pentests, Berichte und Abrechnungen. |
 | **Asset** | Gruppiert Ziele nach Hostnamen. Die Stammdomäne und der entsprechende `www`-Hostname teilen sich ein Asset. Andere Subdomains bilden separate Assets. |
-| **Ziel** | Eine registrierte Domäne oder URL, z. B. `example.com` oder `https://api.example.com/v1/` . Jedes Ziel gehört zu einem Vermögenswert. |
+| **Ziel** | Eine registrierte Domäne oder URL, z. B. `example.com` oder `https://api.example.com/v1/` . Jedes Ziel gehört zu einem Asset. |
 | **Anwendung** | Eine optionale Gruppe von Zielen, die ein Produkt oder System bedienen. Ein Ziel kann zu mehreren Anwendungen gehören. |
 | **Testumfang** | Die ausgewählten Ziele, ihre tatsächlichen Adressen, eine Beschreibung für jedes Ziel, Ausschlüsse und Autorisierung. |
 | **Pentest** | Eine Bewertungsanfrage mit eigenem Umfang und eigenen Parametern. Bei der Annahme erstellt RedRound eine Momentaufnahme des genehmigten Umfangs. |
@@ -22,4 +22,4 @@ Die **Von Ihnen ausgewählte Ziele** definieren den Umfang eines Pentests. Asset
 - RedRound bewertet nur die Ziele, die Sie innerhalb Ihres Testfensters und Ihrer Ausschlüsse auswählen und autorisieren.
 - Bei späteren Änderungen an einem Asset, Ziel oder einer Anwendung bleiben der akzeptierte Umfang und der veröffentlichte Bericht unverändert.
 
-Die Übermittlungsschritte finden Sie unter [Erstellen Sie einen Pentest](/de/core/pentests/test-scope).
+Die Übermittlungsschritte finden Sie unter [Pentest erstellen](/de/core/pentests/test-scope).

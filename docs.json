@@ -175,7 +175,7 @@
                 ]
               },
               {
-                "group": "Cœur",
+                "group": "Concepts fondamentaux",
                 "pages": [
                   "fr/core/workspaces",
                   "fr/core/assets-and-targets",
@@ -201,7 +201,7 @@
                 ]
               },
               {
-                "group": "Vérification de la propriété",
+                "group": "Vérification de propriété",
                 "pages": [
                   "fr/verification/index",
                   {
@@ -238,7 +238,7 @@
                 "group": "Compte et facturation",
                 "pages": [
                   {
-                    "group": "Forfaits et tarifs",
+                    "group": "Formules et tarifs",
                     "pages": [
                       "fr/account-billing/plans/plan-overview",
                       "fr/account-billing/plans/free-pentest",
@@ -289,20 +289,20 @@
             "tab": "ドキュメント",
             "groups": [
               {
-                "group": "イントロ",
+                "group": "はじめに",
                 "pages": [
                   "ja/index",
                   "ja/core-concepts"
                 ]
               },
               {
-                "group": "コア",
+                "group": "基本概念",
                 "pages": [
                   "ja/core/workspaces",
                   "ja/core/assets-and-targets",
                   "ja/core/applications",
                   {
-                    "group": "侵入テスト",
+                    "group": "ペネトレーションテスト",
                     "pages": [
                       "ja/core/pentests/test-scope",
                       "ja/core/pentests/pentest-statuses",
@@ -322,7 +322,7 @@
                 ]
               },
               {
-                "group": "所有権の確認",
+                "group": "ドメイン所有権の検証",
                 "pages": [
                   "ja/verification/index",
                   {
@@ -334,7 +334,7 @@
                     ]
                   },
                   {
-                    "group": "DNSプロバイダー",
+                    "group": "DNS プロバイダー",
                     "pages": [
                       "ja/verification/cloudflare",
                       "ja/verification/route-53",
@@ -343,7 +343,7 @@
                     ]
                   },
                   {
-                    "group": "ホスティングおよびウェブサーバー",
+                    "group": "ホスティングと Web サーバー",
                     "pages": [
                       "ja/verification/vercel",
                       "ja/verification/netlify",
@@ -417,7 +417,7 @@
                 ]
               },
               {
-                "group": "Kern",
+                "group": "Grundbegriffe",
                 "pages": [
                   "de/core/workspaces",
                   "de/core/assets-and-targets",
@@ -443,11 +443,11 @@
                 ]
               },
               {
-                "group": "Eigentumsüberprüfung",
+                "group": "Domain-Inhaberschaft",
                 "pages": [
                   "de/verification/index",
                   {
-                    "group": "Überprüfungsmethoden",
+                    "group": "Verifizierungsmethoden",
                     "pages": [
                       "de/verification/dns-txt",
                       "de/verification/verification-file",
@@ -480,7 +480,7 @@
                 "group": "Konto und Abrechnung",
                 "pages": [
                   {
-                    "group": "Pläne und Preise",
+                    "group": "Tarife und Preise",
                     "pages": [
                       "de/account-billing/plans/plan-overview",
                       "de/account-billing/plans/free-pentest",
@@ -497,7 +497,7 @@
                     ]
                   },
                   {
-                    "group": "Sicherheit & Datenschutz",
+                    "group": "Sicherheit und Datenschutz",
                     "pages": [
                       "de/account-billing/security/account-security",
                       "de/account-billing/security/data-security",
@@ -538,13 +538,13 @@
                 ]
               },
               {
-                "group": "Núcleo",
+                "group": "Conceitos fundamentais",
                 "pages": [
                   "pt/core/workspaces",
                   "pt/core/assets-and-targets",
                   "pt/core/applications",
                   {
-                    "group": "Testes de intrusão",
+                    "group": "Pentests",
                     "pages": [
                       "pt/core/pentests/test-scope",
                       "pt/core/pentests/pentest-statuses",
@@ -564,7 +564,7 @@
                 ]
               },
               {
-                "group": "Verificação de propriedade",
+                "group": "Verificação de titularidade",
                 "pages": [
                   "pt/verification/index",
                   {
@@ -576,7 +576,7 @@
                     ]
                   },
                   {
-                    "group": "Fornecedores de DNS",
+                    "group": "Fornecedores DNS",
                     "pages": [
                       "pt/verification/cloudflare",
                       "pt/verification/route-53",
@@ -585,7 +585,7 @@
                     ]
                   },
                   {
-                    "group": "Alojamento e servidores web",
+                    "group": "Alojamento e servidores Web",
                     "pages": [
                       "pt/verification/vercel",
                       "pt/verification/netlify",
@@ -609,7 +609,7 @@
                     ]
                   },
                   {
-                    "group": "Faturação e assinatura",
+                    "group": "Faturação e subscrição",
                     "pages": [
                       "pt/account-billing/billing/payments",
                       "pt/account-billing/billing/change-plan",
@@ -659,13 +659,13 @@
                 ]
               },
               {
-                "group": "Centro",
+                "group": "Conceptos básicos",
                 "pages": [
                   "es/core/workspaces",
                   "es/core/assets-and-targets",
                   "es/core/applications",
                   {
-                    "group": "pentests",
+                    "group": "Pentests",
                     "pages": [
                       "es/core/pentests/test-scope",
                       "es/core/pentests/pentest-statuses",
@@ -685,7 +685,7 @@
                 ]
               },
               {
-                "group": "Verificación de propiedad",
+                "group": "Verificación de titularidad",
                 "pages": [
                   "es/verification/index",
                   {
@@ -697,7 +697,7 @@
                     ]
                   },
                   {
-                    "group": "Proveedores de DNS",
+                    "group": "Proveedores DNS",
                     "pages": [
                       "es/verification/cloudflare",
                       "es/verification/route-53",
@@ -706,7 +706,7 @@
                     ]
                   },
                   {
-                    "group": "Hosting y servidores web",
+                    "group": "Alojamiento y servidores web",
                     "pages": [
                       "es/verification/vercel",
                       "es/verification/netlify",
@@ -780,7 +780,7 @@
                 ]
               },
               {
-                "group": "Nucleo",
+                "group": "Concetti fondamentali",
                 "pages": [
                   "it/core/workspaces",
                   "it/core/assets-and-targets",
@@ -796,7 +796,7 @@
                     ]
                   },
                   {
-                    "group": "Rapporti",
+                    "group": "Report",
                     "pages": [
                       "it/core/reports/reading-a-report",
                       "it/core/reports/report-access",
@@ -806,7 +806,7 @@
                 ]
               },
               {
-                "group": "Verifica della proprietà",
+                "group": "Verifica della titolarità",
                 "pages": [
                   "it/verification/index",
                   {
@@ -840,7 +840,7 @@
                 ]
               },
               {
-                "group": "Conto e fatturazione",
+                "group": "Account e fatturazione",
                 "pages": [
                   {
                     "group": "Piani e prezzi",
@@ -901,7 +901,7 @@
                 ]
               },
               {
-                "group": "Çekirdek",
+                "group": "Temel kavramlar",
                 "pages": [
                   "tr/core/workspaces",
                   "tr/core/assets-and-targets",
@@ -927,7 +927,7 @@
                 ]
               },
               {
-                "group": "Sahiplik doğrulaması",
+                "group": "Alan adı sahipliği doğrulaması",
                 "pages": [
                   "tr/verification/index",
                   {
@@ -961,10 +961,10 @@
                 ]
               },
               {
-                "group": "Hesap ve faturalandırma",
+                "group": "Hesap ve faturalama",
                 "pages": [
                   {
-                    "group": "Planlar ve fiyatlandırma",
+                    "group": "Planlar ve fiyatlar",
                     "pages": [
                       "tr/account-billing/plans/plan-overview",
                       "tr/account-billing/plans/free-pentest",
@@ -972,7 +972,7 @@
                     ]
                   },
                   {
-                    "group": "Faturalandırma ve abonelik",
+                    "group": "Faturalama ve abonelik",
                     "pages": [
                       "tr/account-billing/billing/payments",
                       "tr/account-billing/billing/change-plan",
@@ -1015,14 +1015,14 @@
             "tab": "文档",
             "groups": [
               {
-                "group": "简介",
+                "group": "介绍",
                 "pages": [
                   "zh/index",
                   "zh/core-concepts"
                 ]
               },
               {
-                "group": "核",
+                "group": "核心概念",
                 "pages": [
                   "zh/core/workspaces",
                   "zh/core/assets-and-targets",
@@ -1048,11 +1048,11 @@
                 ]
               },
               {
-                "group": "所有权验证",
+                "group": "域名所有权验证",
                 "pages": [
                   "zh/verification/index",
                   {
-                    "group": "验证方法",
+                    "group": "验证方式",
                     "pages": [
                       "zh/verification/dns-txt",
                       "zh/verification/verification-file",
@@ -1060,7 +1060,7 @@
                     ]
                   },
                   {
-                    "group": "DNS 提供商",
+                    "group": "DNS 服务商",
                     "pages": [
                       "zh/verification/cloudflare",
                       "zh/verification/route-53",
@@ -1069,7 +1069,7 @@
                     ]
                   },
                   {
-                    "group": "托管和网络服务器",
+                    "group": "托管与 Web 服务器",
                     "pages": [
                       "zh/verification/vercel",
                       "zh/verification/netlify",
@@ -1082,10 +1082,10 @@
                 ]
               },
               {
-                "group": "账户和账单",
+                "group": "账户与账单",
                 "pages": [
                   {
-                    "group": "计划和定价",
+                    "group": "套餐与价格",
                     "pages": [
                       "zh/account-billing/plans/plan-overview",
                       "zh/account-billing/plans/free-pentest",
@@ -1093,7 +1093,7 @@
                     ]
                   },
                   {
-                    "group": "计费和订阅",
+                    "group": "账单与订阅",
                     "pages": [
                       "zh/account-billing/billing/payments",
                       "zh/account-billing/billing/change-plan",
@@ -1102,7 +1102,7 @@
                     ]
                   },
                   {
-                    "group": "安全和数据保护",
+                    "group": "安全与数据保护",
                     "pages": [
                       "zh/account-billing/security/account-security",
                       "zh/account-billing/security/data-security",
@@ -1136,14 +1136,14 @@
             "tab": "文件",
             "groups": [
               {
-                "group": "簡介",
+                "group": "介紹",
                 "pages": [
                   "zh-hant/index",
                   "zh-hant/core-concepts"
                 ]
               },
               {
-                "group": "核",
+                "group": "核心概念",
                 "pages": [
                   "zh-hant/core/workspaces",
                   "zh-hant/core/assets-and-targets",
@@ -1169,11 +1169,11 @@
                 ]
               },
               {
-                "group": "所有權驗證",
+                "group": "網域所有權驗證",
                 "pages": [
                   "zh-hant/verification/index",
                   {
-                    "group": "驗證方法",
+                    "group": "驗證方式",
                     "pages": [
                       "zh-hant/verification/dns-txt",
                       "zh-hant/verification/verification-file",
@@ -1181,7 +1181,7 @@
                     ]
                   },
                   {
-                    "group": "DNS 提供者",
+                    "group": "DNS 服務商",
                     "pages": [
                       "zh-hant/verification/cloudflare",
                       "zh-hant/verification/route-53",
@@ -1190,7 +1190,7 @@
                     ]
                   },
                   {
-                    "group": "託管和網頁伺服器",
+                    "group": "託管與 Web 伺服器",
                     "pages": [
                       "zh-hant/verification/vercel",
                       "zh-hant/verification/netlify",
@@ -1203,10 +1203,10 @@
                 ]
               },
               {
-                "group": "帳戶和帳單",
+                "group": "帳戶與帳單",
                 "pages": [
                   {
-                    "group": "計劃和定價",
+                    "group": "方案與價格",
                     "pages": [
                       "zh-hant/account-billing/plans/plan-overview",
                       "zh-hant/account-billing/plans/free-pentest",
@@ -1214,7 +1214,7 @@
                     ]
                   },
                   {
-                    "group": "計費和訂閱",
+                    "group": "帳單與訂閱",
                     "pages": [
                       "zh-hant/account-billing/billing/payments",
                       "zh-hant/account-billing/billing/change-plan",
@@ -1223,7 +1223,7 @@
                     ]
                   },
                   {
-                    "group": "安全和資料保護",
+                    "group": "安全與資料保護",
                     "pages": [
                       "zh-hant/account-billing/security/account-security",
                       "zh-hant/account-billing/security/data-security",

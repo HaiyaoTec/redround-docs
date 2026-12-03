@@ -1,5 +1,5 @@
 ---
-title: "nginx"
+title: "Nginx"
 description: "從 Nginx Web 伺服器提供 RedRound 驗證檔案。"
 ---
 
@@ -35,15 +35,15 @@ sudo cp redround-verification.txt /etc/nginx/redround/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-## 核實
+## 驗證
 
 ```bash
 curl -i https://example.com/.well-known/redround-verification.txt
 ```
 
-回應必須是`200`，並且您的值位於第一行。然後在RedRound中選擇**驗證證明**。
+回應必須是`200`，並且您的值位於第一行。然後在 RedRound 中選擇**驗證證明**。
 
-## 筆記
+## 備註
 
 - 將位置新增至您以此方式驗證的每個網域的`server`區塊，包括HTTPS伺服器區塊。
 - 如果規則拒絕以點開頭的路徑（例如`location ~ /\. { deny all; }` ），請將完全匹配位置放在其上方或排除`.well-known` 。

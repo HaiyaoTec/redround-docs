@@ -1,5 +1,5 @@
 ---
-title: "ワードプレス"
+title: "WordPress"
 description: "RedRound メタタグまたは検証ファイルを使用して、自己ホスト型 WordPress サイトを検証します。"
 ---
 
@@ -18,7 +18,7 @@ description: "RedRound メタタグまたは検証ファイルを使用して、
         キャッシュ プラグインと CDN キャッシュをクリアして、ホームページが新しいHTMLを返すようにします。
       </Step>
       <Step title="確認する">
-        RedRoundで**証拠を検証する**を選択します。
+        RedRound で**証拠を検証する**を選択します。
       </Step>
     </Steps>
   </Tab>
@@ -28,7 +28,7 @@ description: "RedRound メタタグまたは検証ファイルを使用して、
         SFTP またはホストのファイル マネージャーを使用して、 WordPressルート ディレクトリ ( `wp-config.php`を含むフォルダー) に`.well-known`フォルダーを作成し、そこに`redround-verification.txt`をアップロードします。
       </Step>
       <Step title="確認する">
-        `https://<domain>/.well-known/redround-verification.txt`を開いて確認し、 RedRoundで**証拠を検証する**を選択します。
+        `https://<domain>/.well-known/redround-verification.txt`を開いて確認し、 RedRound で**証拠を検証する**を選択します。
       </Step>
     </Steps>
   </Tab>
@@ -36,6 +36,6 @@ description: "RedRound メタタグまたは検証ファイルを使用して、
 
 ## 注意事項
 
-- SEO プラグインの検証フィールドは通常、特定の検索エンジンのみを受け入れ、RedRoundタグを出力しません。代わりにヘッダー コード プラグインまたはテーマを使用してください。
+- SEO プラグインの検証フィールドは通常、特定の検索エンジンのみを受け入れ、RedRound タグを出力しません。代わりにヘッダー コード プラグインまたはテーマを使用してください。
 - 親テーマの`header.php`を編集すると、テーマの更新によって上書きされます。子テーマを使用します。
 - セキュリティ プラグインが隠しフォルダーをブロックする場合は、 `/.well-known/redround-verification.txt`を許可します。

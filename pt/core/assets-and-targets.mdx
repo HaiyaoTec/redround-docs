@@ -1,19 +1,19 @@
 ---
-title: "Ativos e metas"
+title: "Ativos e alvos"
 description: "Registe os domínios e URLs que pretende testar, compreenda como os Targets são agrupados em Ativos e gerencie-os ao longo do tempo."
 ---
 
-Um **Alvo** é um domínio ou URL específico que regista. Grupos RedRound Destinos que partilham um host num **Ativo** . Você adiciona alvos; Os ativos são criados para si.
+Um **Alvo** é um domínio ou URL específico que regista. Grupos RedRound Alvos que partilham um host num **Ativo** . Você adiciona alvos; Os ativos são criados para si.
 
 ## Endereços suportados
 
 | Morada | Aceito | Exemplo |
 | --- | --- | --- |
-| Domínio ou subdomínio | Sim, como destino de nome de host | `example.com`, `app.example.com` |
-| URL HTTP ou HTTPS num domínio | Sim, como URL de destino | `https://example.com/admin`, `https://api.example.com/v1/` |
+| Domínio ou subdomínio | Sim, como alvo de nome de host | `example.com`, `app.example.com` |
+| URL HTTP ou HTTPS num domínio | Sim, como URL de alvo | `https://example.com/admin`, `https://api.example.com/v1/` |
 | Endereço IPv4 ou IPv6, intervalo de IP ou URL com um endereço IP | Não | `203.0.113.10`, `https://203.0.113.10/` |
 | URL contendo um nome de utilizador ou palavra-passe | Não | `https://user:pass@example.com/` |
-| Site numa plataforma hospedada | Não | Ver [Destinos não suportados](/pt/verification/unsupported-targets) |
+| Site numa plataforma hospedada | Não | Ver [Alvos não suportados](/pt/verification/unsupported-targets) |
 
 Um URL Target mantém o seu protocolo, porta, caminho, consulta e fragmento tal como são introduzidos. O registo de um URL não regista outros caminhos ou serviços no mesmo host.
 
@@ -26,7 +26,7 @@ Um URL Target mantém o seu protocolo, porta, caminho, consulta e fragmento tal 
 
 Os seguintes registos produzem 2 Ativos e 6 Alvos:
 
-| Objetivo | Tipo | Ativo |
+| Alvo | Tipo | Ativo |
 | --- | --- | --- |
 | `example.com` | Nome do host | `example.com` |
 | `https://example.com/` | URL | `example.com` |
@@ -49,7 +49,7 @@ Os seguintes registos produzem 2 Ativos e 6 Alvos:
   </Step>
 </Steps>
 
-Se introduzir um endereço que já esteja registado no espaço de trabalho, o RedRound mostra o Destino existente em vez de criar um duplicado.
+Se introduzir um endereço que já esteja registado no espaço de trabalho, o RedRound mostra o Alvo existente em vez de criar um duplicado.
 
 ## Visualizações
 
@@ -64,6 +64,6 @@ Cada linha mostra o endereço, o tipo, o ativo, o estado da propriedade, as apli
 
 - **Editar uma descrição** não altera nenhum âmbito.
 - **Alterando um endereço** preserva o endereço anterior nos escopos e relatórios aceites. Verifique a propriedade do endereço atualizado e reveja todos os links de aplicações afetados.
-- **Arquivamento** um alvo ou ativo impede que seja utilizado em novos testes de intrusão. Não cancela testes de intrusão aceites, restaura créditos usados ​​ou exclui relatórios. Pode restaurar itens arquivados.
+- **Arquivamento** um alvo ou ativo impede que seja utilizado em novos pentests. Não cancela pentests aceites, restaura créditos usados ​​ou exclui relatórios. Pode restaurar itens arquivados.
 
 Os pentests aceites e os relatórios publicados mantêm sempre os endereços e o âmbito com que foram aceites.

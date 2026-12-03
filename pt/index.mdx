@@ -4,7 +4,7 @@ sidebarTitle: "Centro de documentação"
 description: "Configure alvos, verifique a propriedade do domínio e leia os seus relatórios de pentest. Referência de produto, faturação e tratamento de dados para clientes RedRound."
 ---
 
-RedRound executa testes de intrusão autorizados em sites de que é proprietário. Regista os domínios e URLs a testar, verifica a propriedade do domínio, seleciona os alvos no âmbito e envia um Pentest. Cada descoberta no relatório é revista por um investigador de segurança antes de ser publicada e vem com a sua localização, as provas e os passos para a corrigir.
+RedRound executa pentests autorizados em sites de que é proprietário. Regista os domínios e URLs a testar, verifica a propriedade do domínio, seleciona os alvos no âmbito e envia um Pentest. Cada descoberta no relatório é revista por um investigador de segurança antes de ser publicada e vem com a sua localização, as provas e os passos para a corrigir.
 
 Esta documentação aborda o funcionamento de cada parte do produto: o que configura, o que o RedRound verifica antes do início do teste, o que o relatório contém e como funciona a faturação e o tratamento de dados.
 
@@ -12,7 +12,7 @@ Esta documentação aborda o funcionamento de cada parte do produto: o que confi
 
 <CardGroup cols={2}>
   <Card title="Conceitos centrais" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H9C10.1947 3 11.2671 3.52375 12 4.35418C12.7329 3.52375 13.8053 3 15 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM20 19V5H15C13.8954 5 13 5.89543 13 7V19H20ZM11 19V7C11 5.89543 10.1046 5 9 5H4V19H11Z" /></svg>} href="/pt/core-concepts">
-    Espaços de trabalho, ativos, destinos, aplicações, pentests e relatórios e como se relacionam.
+    Espaços de trabalho, ativos, alvos, aplicações, pentests e relatórios e como se relacionam.
   </Card>
   <Card title="Verificação de propriedade" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z" /></svg>} href="/pt/verification">
     Prove que possui um domínio com um registo DNS TXT, um ficheiro de verificação ou uma metatag HTML.
@@ -29,13 +29,13 @@ Esta documentação aborda o funcionamento de cada parte do produto: o que confi
 
 <Steps>
   <Step title="Adicionar um alvo">
-    Em **Ativos** , adicione um domínio ou URL num domínio. RedRound arquiva-o automaticamente num Ativo. Consulte [Ativos e metas](/pt/core/assets-and-targets).
+    Em **Ativos** , adicione um domínio ou URL num domínio. RedRound arquiva-o automaticamente num Ativo. Consulte [Ativos e alvos](/pt/core/assets-and-targets).
   </Step>
   <Step title="Verifique a propriedade">
     Publique um valor de verificação no domínio. Nada é testado até que a propriedade seja verificada. Consulte [Verificação de propriedade](/pt/verification).
   </Step>
   <Step title="Crie e envie um Pentest">
-    Abra o **Pentests › Novo pentest**. Selecione os alvos verificados, descreva cada um deles e defina os parâmetros de teste. Envie a partir da mesma página ou guarde um rascunho para continuar mais tarde. Consulte [Crie um pentest](/pt/core/pentests/test-scope).
+    Abra o **Pentests › Novo pentest**. Selecione os alvos verificados, descreva cada um deles e defina os parâmetros de teste. Envie a partir da mesma página ou guarde um rascunho para continuar mais tarde. Consulte [Criar um pentest](/pt/core/pentests/test-scope).
   </Step>
 </Steps>
 

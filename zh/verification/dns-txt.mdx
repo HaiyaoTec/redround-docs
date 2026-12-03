@@ -7,7 +7,7 @@ description: "通过在 DNS 提供商处添加 RedRound TXT 记录来验证域�
 
 ## 记录详情
 
-| 场地 | 价值 |
+| 字段 | 价值 |
 | --- | --- |
 | **类型** | `TXT` |
 | **名称** | `@`为根域，或子域标签，如`app`为`app.example.com` |
@@ -25,8 +25,8 @@ description: "通过在 DNS 提供商处添加 RedRound TXT 记录来验证域�
   <Step title="添加记录">
     登录到您的 DNS 提供商并添加包含显示的名称和值的 TXT 记录。保留任何现有的 TXT 记录，例如 SPF。
   </Step>
-  <Step title="核实">
-    返回到RedRound并选择**验证证明** 。大多数提供商会在几分钟内发布记录。有些需要更长的时间。
+  <Step title="验证">
+    返回到 RedRound 并选择**验证证明** 。大多数提供商会在几分钟内发布记录。有些需要更长的时间。
   </Step>
 </Steps>
 
@@ -42,10 +42,10 @@ dig +short TXT example.com
 "redround-verification=<value>"
 ```
 
-## 笔记
+## 备注
 
-- 同一名称可以存在多个 TXT 记录。如果其中任何一个完全匹配，则RedRound接受该证明。
+- 同一名称可以存在多个 TXT 记录。如果其中任何一个完全匹配，则 RedRound 接受该证明。
 - 如果您的提供商自动将域添加到名称中，则仅输入`@`或子域标签，而不是完整域。
-- 将记录保留在适当的位置。 RedRound在每次渗透测试之前再次检查。
+- 将记录保留在适当的位置。 RedRound 在每次渗透测试之前再次检查。
 
-指南：[云耀](/zh/verification/cloudflare)·[亚马逊 53 号公路](/zh/verification/route-53)·[戈达迪](/zh/verification/godaddy)·[名称廉价](/zh/verification/namecheap)
+指南：[Cloudflare](/zh/verification/cloudflare)·[Amazon Route 53](/zh/verification/route-53)·[GoDaddy](/zh/verification/godaddy)·[Namecheap](/zh/verification/namecheap)

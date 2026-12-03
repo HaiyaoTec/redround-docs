@@ -17,8 +17,8 @@ description: "使用 RedRound 元标记或验证文件验证自托管 WordPress 
       <Step title="清除缓存">
         清除缓存插件和任何 CDN 缓存，以便主页返回新的HTML 。
       </Step>
-      <Step title="核实">
-        在RedRound中选择**验证证明**。
+      <Step title="验证">
+        在 RedRound 中选择**验证证明**。
       </Step>
     </Steps>
   </Tab>
@@ -27,15 +27,15 @@ description: "使用 RedRound 元标记或验证文件验证自托管 WordPress 
       <Step title="上传文件">
         使用 SFTP 或主机的文件管理器，在WordPress根目录（包含`wp-config.php`的文件夹）中创建一个`.well-known`文件夹，并将`redround-verification.txt`上传到其中。
       </Step>
-      <Step title="核实">
-        打开`https://<domain>/.well-known/redround-verification.txt`确认，然后在RedRound中选择**验证证明** 。
+      <Step title="验证">
+        打开`https://<domain>/.well-known/redround-verification.txt`确认，然后在 RedRound 中选择**验证证明** 。
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-## 笔记
+## 备注
 
-- SEO插件中的验证字段通常只接受特定的搜索引擎，并且不输出RedRound标签。请改用标头代码插件或主题。
+- SEO插件中的验证字段通常只接受特定的搜索引擎，并且不输出 RedRound 标签。请改用标头代码插件或主题。
 - 编辑父主题的`header.php`会被主题更新覆盖。使用儿童主题。
 - 如果安全插件阻止隐藏文件夹，请允许`/.well-known/redround-verification.txt` 。

@@ -1,10 +1,10 @@
 ---
-title: "所有权验证概述"
-sidebarTitle: "概述"
+title: "域名所有权验证概述"
+sidebarTitle: "概览"
 description: "在 RedRound 测试域名之前证明您拥有该域名。选择一种验证方法并按照您的 DNS 提供商或主机的指南进行操作。"
 ---
 
-RedRound仅测试您已证明拥有的域。您在域上发布验证值，RedRound会检查它。在验证所有权之前不会测试任何内容，并且在接受每次渗透测试之前再次检查所有权。
+RedRound 仅测试您已证明拥有的域。您在域上发布验证值，RedRound 会检查它。在验证所有权之前不会测试任何内容，并且在接受每次渗透测试之前再次检查所有权。
 
 ## 验证方法
 
@@ -24,7 +24,7 @@ RedRound仅测试您已证明拥有的域。您在域上发布验证值，RedRou
 | --- | --- | --- |
 | [DNS TXT 记录](/zh/verification/dns-txt) | 域上的 TXT 记录 | 您可以编辑 DNS。根域上的一条记录涵盖其子域。 |
 | [验证文件](/zh/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | 您可以将文件上传到网络服务器。 |
-| [HTML 元标记](/zh/verification/html-meta) | `<head>`之`https://<domain>/` | 您可以编辑主页模板。 |
+| [HTML meta 标签](/zh/verification/html-meta) | `<head>`之`https://<domain>/` | 您可以编辑主页模板。 |
 
 ## 提供商指南
 
@@ -32,18 +32,18 @@ RedRound仅测试您已证明拥有的域。您在域上发布验证值，RedRou
 
 | 提供者 | 方法 |
 | --- | --- |
-| [云耀](/zh/verification/cloudflare) | DNS TXT记录 |
-| [亚马逊 53 号公路](/zh/verification/route-53) | DNS TXT记录 |
-| [戈达迪](/zh/verification/godaddy) | DNS TXT记录 |
-| [名称廉价](/zh/verification/namecheap) | DNS TXT记录 |
+| [Cloudflare](/zh/verification/cloudflare) | DNS TXT记录 |
+| [Amazon Route 53](/zh/verification/route-53) | DNS TXT记录 |
+| [GoDaddy](/zh/verification/godaddy) | DNS TXT记录 |
+| [Namecheap](/zh/verification/namecheap) | DNS TXT记录 |
 
 ### 托管和网络服务器
 
 | 平台 | 方法 |
 | --- | --- |
-| [韦尔塞尔](/zh/verification/vercel) | DNS TXT记录或验证文件 |
-| [网络化](/zh/verification/netlify) | DNS TXT记录或验证文件 |
-| [nginx](/zh/verification/nginx) | 验证文件 |
+| [Vercel](/zh/verification/vercel) | DNS TXT记录或验证文件 |
+| [Netlify](/zh/verification/netlify) | DNS TXT记录或验证文件 |
+| [Nginx](/zh/verification/nginx) | 验证文件 |
 | [WordPress（自托管）](/zh/verification/wordpress) | HTML元标记或验证文件 |
 
 ## 验证值
@@ -63,7 +63,7 @@ redround-verification=<value>
 - **根域（推荐）** ：`example.com`上的证明涵盖了`example.com`及其所有子域，例如`www.example.com`和`api.example.com` ，在此工作空间中。
 - **仅此域名**：`app.example.com`上的证明仅涵盖`app.example.com`。它不涵盖根域或其他子域。
 
-RedRound首先在域本身上寻找证据。如果不存在，它将检查根域。根域是通过公共后缀列表确定的，因此对于`myname.github.io`等域， `github.io`被视为后缀。
+RedRound 首先在域本身上寻找证据。如果不存在，它将检查根域。根域是通过公共后缀列表确定的，因此对于`myname.github.io`等域， `github.io`被视为后缀。
 
 ## 状态
 

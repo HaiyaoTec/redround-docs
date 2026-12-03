@@ -15,9 +15,9 @@ Ein Arbeitsbereich enthält Assets und Ziele, Eigentumsüberprüfungsdatensätze
 
 Jeder Arbeitsbereich hat genau einen **Eigentümer** und kann mehrere **Administratoren** und **Mitglieder** haben. Mitglieder haben schreibgeschützten Zugriff auf die Geschäftsdaten des Arbeitsbereichs. Für jede Rolle gelten Berichtszugriffs- und Aufbewahrungsbeschränkungen.
 
-| Aktion | Eigentümer | Admin | Mitglied |
+| Aktion | Eigentümer | Administrator | Mitglied |
 | --- | --- | --- | --- |
-| Sehen Sie sich Assets, Anwendungen, Pentests, erneute Tests, Berichte und Ergebnisse an | Durch Zugriff | Durch Zugriff | Durch Zugriff |
+| Sehen Sie sich Assets, Anwendungen, Pentests, Nachtests, Berichte und Ergebnisse an | Durch Zugriff | Durch Zugriff | Durch Zugriff |
 | Ziele hinzufügen, bearbeiten, archivieren oder wiederherstellen; Anwendungen verwalten; Domänen überprüfen | Ja | Ja | NEIN |
 | Erstellen, bearbeiten, übermitteln oder verwerfen Sie Pentest-Entwürfe | Ja | Ja | NEIN |
 | Einen Pentest oder einen erneuten Test anhalten, fortsetzen, abbrechen oder stoppen | Nach Aufgabenstatus | Nach Aufgabenstatus | NEIN |
@@ -53,6 +53,6 @@ Ein Mitglied, das austritt oder entfernt wird, verliert sofort den Zugriff. Von 
 Nur der Eigentümer kann einen Arbeitsbereich aus **Einstellungen › Arbeitsbereich** löschen. Bevor Sie es löschen können:
 
 1. Brechen Sie die Verlängerung ab und warten Sie, bis ein aktives Abonnement endet.
-2. Warten Sie, bis aktive Pentests und erneute Tests abgeschlossen sind.
+2. Warten Sie, bis aktive Pentests und Nachtests abgeschlossen sind.
 
 Die Löschung wird sofort wirksam und kann nicht rückgängig gemacht werden. Alle Mitglieder verlieren den Zugriff und RedRound plant die Löschung von Berichtsinhalten, Beweisen und PDFs. Siehe [Datenaufbewahrung](/de/account-billing/security/data-retention) für die Aufzeichnungen, die RedRound aufbewahren muss.

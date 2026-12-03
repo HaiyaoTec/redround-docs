@@ -1,5 +1,5 @@
 ---
-title: "云耀"
+title: "Cloudflare"
 description: "将 RedRound 验证 TXT 记录添加到使用 Cloudflare DNS 的域。"
 ---
 
@@ -15,7 +15,7 @@ description: "将 RedRound 验证 TXT 记录添加到使用 Cloudflare DNS 的�
   <Step title="添加记录">
     选择**添加记录**并输入：
 
-    | 场地 | 价值 |
+    | 字段 | 价值 |
     | --- | --- |
     | 类型 | `TXT` |
     | 姓名 | `@`为根域，或子域标签 |
@@ -24,12 +24,12 @@ description: "将 RedRound 验证 TXT 记录添加到使用 Cloudflare DNS 的�
 
     选择**保存**。
   </Step>
-  <Step title="核实">
-    返回到RedRound并选择**验证证明** 。 Cloudflare通常在一分钟内发布记录。
+  <Step title="验证">
+    返回到 RedRound 并选择**验证证明** 。 Cloudflare通常在一分钟内发布记录。
   </Step>
 </Steps>
 
-## 笔记
+## 备注
 
 - TXT 记录不会被代理，因此橙色云设置不适用。
 - 如果您还使用Cloudflare来托管带有 Workers 或 Pages 的站点，则[验证文件](/zh/verification/verification-file)方法也适用。

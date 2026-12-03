@@ -1,31 +1,31 @@
 ---
-title: "Retests"
-description: "Demandez un nouveau test des correctifs pour les résultats d'un rapport et lisez les résultats de la vérification."
+title: "Contre-tests"
+description: "Demandez un contre-test des correctifs pour les résultats d'un rapport et lisez les résultats de la vérification."
 ---
 
-Un nouveau test vérifie les correctifs déployés pour les résultats sélectionnés et les emplacements concernés à partir du rapport d'origine. Créez un nouveau Pentest si vous devez évaluer de nouvelles adresses, chemins ou fonctionnalités.
+Un contre-test vérifie les correctifs déployés pour les résultats sélectionnés et les emplacements concernés à partir du rapport d'origine. Créez un nouveau Pentest si vous devez évaluer de nouvelles adresses, chemins ou fonctionnalités.
 
 ## Admissibilité aux rapports standards
 
-- L'espace de travail dispose d'un accès complet standard au rapport. Un rapport complet gratuit ne comprend pas de cycles de retest.
-- La dernière version du rapport a confirmé les résultats, un cycle de retest disponible et une fenêtre de demande ouverte.
-- Tout nouveau test précédent pour le même rapport est terminé.
+- L'espace de travail dispose d'un accès complet standard au rapport. Un rapport complet gratuit ne comprend pas de cycles de contre-test.
+- La dernière version du rapport a confirmé les résultats, un cycle de contre-test disponible et une fenêtre de demande ouverte.
+- Tout contre-test précédent pour le même rapport est terminé.
 - Un propriétaire ou un administrateur soumet la demande.
 
-Un rapport intégral standard inclut deux cycles de retest. Vous pouvez demander les deux retests dans le même délai de 30 jours à compter du premier accès intégral standard. Consultez la **Date limite de demande de retest** dans le rapport. Les demandes acceptées avant cette date peuvent se poursuivre après celle-ci.
+Un rapport intégral standard inclut deux cycles de contre-test. Vous pouvez demander les deux contre-tests dans le même délai de 30 jours à compter du premier accès intégral standard. Consultez la **Date limite de demande de contre-test** dans le rapport. Les demandes acceptées avant cette date peuvent se poursuivre après celle-ci.
 
-## Demander un nouveau test
+## Demander un contre-test
 
 1. Ouvrez le dernier rapport et sélectionnez **Demander un contre-test** . Vous pouvez également partir des résultats que vous sélectionnez dans **Constats** .
 2. Sélectionnez les résultats et les emplacements concernés. Vous pouvez effectuer une recherche en recherchant un identifiant, un titre ou un emplacement. Passez en revue tous les résultats déjà sélectionnés car vous les avez marqués **Prêt pour contre-test** .
 3. Entrez le **Détails des corrections** requis. Ajoutez une version de déploiement ou une fenêtre de test approuvée si nécessaire. Gardez les mots de passe, les jetons et les clés hors des notes.
-4. Confirmez l’autorisation et sélectionnez **Envoyer la demande**. RedRound vérifie à nouveau la propriété des domaines. Pour un rapport standard, la demande réserve l’un des cycles de retest inclus.
+4. Confirmez l’autorisation et sélectionnez **Envoyer la demande**. RedRound vérifie à nouveau la propriété des domaines. Pour un rapport standard, la demande réserve l’un des cycles de contre-test inclus.
 
 ## Utilisation ronde standard
 
 Une demande acceptée réserve un tour. Le cycle est utilisé lorsque les résultats sont publiés ou lorsque vous l'arrêtez après le début des tests. S'il est annulé ou refusé avant le début des tests, le tour redevient disponible, sous réserve de la date limite de demande. Pour connaître la disponibilité actuelle, vérifiez **Contre-tests** sur le rapport.
 
-## Lire les résultats du nouveau test
+## Lire les résultats du contre-test
 
 | Résultat | Signification |
 | --- | --- |
@@ -33,6 +33,6 @@ Une demande acceptée réserve un tour. Le cycle est utilisé lorsque les résul
 | **Non corrigé** | La découverte originale est toujours présente à l'emplacement sélectionné. |
 | **Non vérifié** | Le résultat indique pourquoi RedRound n'a pas pu vérifier l'emplacement. |
 
-Un résultat est **Correction vérifiée** uniquement si le correctif est vérifié à tous ses emplacements concernés. Les résultats originaux et la répartition de la gravité restent dans le rapport. Les résultats du retest publiés ont leur propre version et PDF .
+Un résultat est **Correction vérifiée** uniquement si le correctif est vérifié à tous ses emplacements concernés. Les résultats originaux et la répartition de la gravité restent dans le rapport. Les résultats du contre-test publiés ont leur propre version et PDF .
 
-Dans l'onglet **Constats**, les propriétaires et les administrateurs peuvent définir **Non traité** , **Correction en cours** , **Prêt pour contre-test** ou **Risque accepté** . Utilisez **Prêt pour contre-test** lorsque le correctif est déployé. Le résultat vérifié provient du résultat du nouveau test publié.
+Dans l'onglet **Constats**, les propriétaires et les administrateurs peuvent définir **Non traité** , **Correction en cours** , **Prêt pour contre-test** ou **Risque accepté** . Utilisez **Prêt pour contre-test** lorsque le correctif est déployé. Le résultat vérifié provient du résultat du contre-test publié.

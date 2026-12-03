@@ -1,5 +1,5 @@
 ---
-title: "韋爾塞爾"
+title: "Vercel"
 description: "使用 Vercel DNS 中的 DNS TXT 記錄或專案中的驗證檔案驗證 Vercel 提供服務的網域。"
 ---
 
@@ -16,8 +16,8 @@ description: "使用 Vercel DNS 中的 DNS TXT 記錄或專案中的驗證檔案
       <Step title="新增記錄">
         新增類型為`TXT` 、名稱為`@`或子網域標籤以及值`redround-verification=<value>`的 DNS 記錄。
       </Step>
-      <Step title="核實">
-        返回RedRound並選擇**驗證證明** 。
+      <Step title="驗證">
+        返回 RedRound 並選擇**驗證證明** 。
       </Step>
     </Steps>
   </Tab>
@@ -29,14 +29,14 @@ description: "使用 Vercel DNS 中的 DNS TXT 記錄或專案中的驗證檔案
       <Step title="部署">
         部署到您正在驗證的生產域。
       </Step>
-      <Step title="核實">
-        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在RedRound中選擇**驗證證明** 。
+      <Step title="驗證">
+        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在 RedRound 中選擇**驗證證明** 。
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-## 筆記
+## 備註
 
 - 如果您的專案使用捕獲每個路徑的重寫或中間件，請確保`/.well-known/redround-verification.txt`仍傳回該檔案。
 - 每個網域都單獨檢查。預覽部署上的文件不會驗證生產域。

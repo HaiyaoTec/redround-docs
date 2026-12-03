@@ -7,7 +7,7 @@ description: "透過在 DNS 提供者處新增 RedRound TXT 記錄來驗證網�
 
 ## 記錄詳情
 
-| 場地 | 價值 |
+| 欄位 | 價值 |
 | --- | --- |
 | **型別** | `TXT` |
 | **名稱** | `@`為根域，或子域標籤，如`app`為`app.example.com` |
@@ -25,8 +25,8 @@ description: "透過在 DNS 提供者處新增 RedRound TXT 記錄來驗證網�
   <Step title="新增記錄">
     登入您的 DNS 提供者並新增包含顯示的名稱和值的 TXT 記錄。保留任何現有的 TXT 記錄，例如 SPF。
   </Step>
-  <Step title="核實">
-    返回RedRound並選擇**驗證證明** 。大多數提供者會在幾分鐘內發布記錄。有些需要更長的時間。
+  <Step title="驗證">
+    返回 RedRound 並選擇**驗證證明** 。大多數提供者會在幾分鐘內發布記錄。有些需要更長的時間。
   </Step>
 </Steps>
 
@@ -42,10 +42,10 @@ dig +short TXT example.com
 "redround-verification=<value>"
 ```
 
-## 筆記
+## 備註
 
-- 同一名稱可以存在多個 TXT 記錄。如果其中任何一個完全匹配，則RedRound接受該證明。
+- 同一名稱可以存在多個 TXT 記錄。如果其中任何一個完全匹配，則 RedRound 接受該證明。
 - 如果您的提供者自動將網域新增至名稱中，則僅輸入`@`或子網域標籤，而不是完整網域。
-- 將記錄保留在適當的位置。 RedRound在每次滲透測試之前再次檢查。
+- 將記錄保留在適當的位置。 RedRound 在每次滲透測試之前再次檢查。
 
-指引：[雲耀](/zh-hant/verification/cloudflare)·[亞馬遜 53 號公路](/zh-hant/verification/route-53)·[戈達迪](/zh-hant/verification/godaddy)·[名稱廉價](/zh-hant/verification/namecheap)
+指引：[Cloudflare](/zh-hant/verification/cloudflare)·[Amazon Route 53](/zh-hant/verification/route-53)·[GoDaddy](/zh-hant/verification/godaddy)·[Namecheap](/zh-hant/verification/namecheap)

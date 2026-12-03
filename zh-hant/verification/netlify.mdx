@@ -1,5 +1,5 @@
 ---
-title: "網路化"
+title: "Netlify"
 description: "使用 Netlify DNS 中的 DNS TXT 記錄或發布目錄中的驗證檔案驗證 Netlify 提供的網域。"
 ---
 
@@ -16,8 +16,8 @@ description: "使用 Netlify DNS 中的 DNS TXT 記錄或發布目錄中的驗�
       <Step title="新增記錄">
         選擇**新增記錄**。選擇類型`TXT` ，輸入`@`或子網域標籤作為名稱，並輸入`redround-verification=<value>`作為值。
       </Step>
-      <Step title="核實">
-        返回RedRound並選擇**驗證證明** 。
+      <Step title="驗證">
+        返回 RedRound 並選擇**驗證證明** 。
       </Step>
     </Steps>
   </Tab>
@@ -29,13 +29,13 @@ description: "使用 Netlify DNS 中的 DNS TXT 記錄或發布目錄中的驗�
       <Step title="部署">
         部署到您正在驗證的生產域。
       </Step>
-      <Step title="核實">
-        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在RedRound中選擇**驗證證明** 。
+      <Step title="驗證">
+        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在 RedRound 中選擇**驗證證明** 。
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-## 筆記
+## 備註
 
 Netlify在應用重定向規則之前提供現有文件，除非使用`!`強制使用規則。如果您使用強制捕獲所有規則，請為驗證文件新增例外。

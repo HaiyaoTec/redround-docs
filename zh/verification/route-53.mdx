@@ -1,5 +1,5 @@
 ---
-title: "亚马逊 53 号公路"
+title: "Amazon Route 53"
 description: "将 RedRound 验证 TXT 记录添加到 Amazon Route 53 公共托管区域中托管的域。"
 ---
 
@@ -15,7 +15,7 @@ description: "将 RedRound 验证 TXT 记录添加到 Amazon Route 53 公共托�
   <Step title="创建记录">
     选择**创建记录**并输入：
 
-    | 场地 | 价值 |
+    | 字段 | 价值 |
     | --- | --- |
     | 记录名称 | 对于根域留空，或输入子域标签 |
     | 记录类型 | `TXT` |
@@ -24,12 +24,12 @@ description: "将 RedRound 验证 TXT 记录添加到 Amazon Route 53 公共托�
 
     选择**创建记录**。
   </Step>
-  <Step title="核实">
-    返回到RedRound并选择**验证证明** 。
+  <Step title="验证">
+    返回到 RedRound 并选择**验证证明** 。
   </Step>
 </Steps>
 
-## 笔记
+## 备注
 
 - Route 53需要双引号中的 TXT 值。
-- 如果同名的 TXT 记录已存在，请对其进行编辑并在新行中添加RedRound值，而不是创建第二条记录。 Route 53每个名称和类型仅允许一个记录集。
+- 如果同名的 TXT 记录已存在，请对其进行编辑并在新行中添加 RedRound 值，而不是创建第二条记录。 Route 53每个名称和类型仅允许一个记录集。

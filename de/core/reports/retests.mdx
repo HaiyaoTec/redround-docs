@@ -1,5 +1,5 @@
 ---
-title: "Erneute Tests"
+title: "Nachtests"
 description: "Fordern Sie einen erneuten Test der Korrekturen für Ergebnisse in einem Bericht an und lesen Sie die Überprüfungsergebnisse."
 ---
 
@@ -8,24 +8,24 @@ Ein erneuter Test überprüft bereitgestellte Fixes für ausgewählte Ergebnisse
 ## Berechtigung für Standardberichte
 
 - Der Arbeitsbereich verfügt standardmäßig über vollständigen Zugriff auf den Bericht. Ein kostenloser vollständiger Bericht beinhaltet keine Wiederholungstestrunden.
-- Die neueste Berichtsversion enthält bestätigte Ergebnisse, eine verfügbare Retest-Runde und ein offenes Anfragefenster.
+- Die neueste Berichtsversion enthält bestätigte Ergebnisse, eine verfügbare Nachtest-Runde und ein offenes Anfragefenster.
 - Alle vorherigen Wiederholungstests für denselben Bericht sind abgeschlossen.
 - Ein Eigentümer oder Administrator sendet die Anfrage.
 
-Ein vollständiger Standardbericht umfasst zwei Retest-Runden. Für beide Anfragen gilt dieselbe Frist von 30 Tagen ab dem erstmaligen Standardvollzugriff. Das genaue Datum finden Sie im Bericht unter **Frist für die Retest-Anfrage**. Vor Ablauf der Frist angenommene Anfragen können auch danach weiterbearbeitet werden.
+Ein vollständiger Standardbericht umfasst zwei Nachtest-Runden. Für beide Anfragen gilt dieselbe Frist von 30 Tagen ab dem erstmaligen Standardvollzugriff. Das genaue Datum finden Sie im Bericht unter **Frist für die Nachtest-Anfrage**. Vor Ablauf der Frist angenommene Anfragen können auch danach weiterbearbeitet werden.
 
 ## Fordern Sie einen erneuten Test an
 
 1. Öffnen Sie den neuesten Bericht und wählen Sie **Nachtest beantragen** aus. Sie können auch mit den Ergebnissen beginnen, die Sie in **Feststellungen** auswählen.
 2. Wählen Sie die Befunde und betroffenen Orte aus. Sie können nach ID, Titel oder Ort suchen. Überprüfen Sie alle bereits ausgewählten Ergebnisse, weil Sie sie als **Bereit für Nachtest** markiert haben.
 3. Geben Sie den erforderlichen **Details zur Behebung** ein. Fügen Sie bei Bedarf eine Bereitstellungsversion oder ein genehmigtes Testfenster hinzu. Halten Sie Passwörter, Token und Schlüssel von den Notizen fern.
-4. Bestätigen Sie die Zustimmung und wählen Sie **Anfrage senden**. RedRound prüft die Domain-Inhaberschaft erneut. Bei einem Standardbericht reserviert die Anfrage eine der enthaltenen Retest-Runden.
+4. Bestätigen Sie die Zustimmung und wählen Sie **Anfrage senden**. RedRound prüft die Domain-Inhaberschaft erneut. Bei einem Standardbericht reserviert die Anfrage eine der enthaltenen Nachtest-Runden.
 
 ## Standard-Rundverwendung
 
 Eine angenommene Anfrage reserviert eine Runde. Die Runde wird verwendet, wenn Ergebnisse veröffentlicht werden oder wenn Sie sie stoppen, nachdem der Test begonnen hat. Bei einer Absage oder Ablehnung vor Testbeginn ist die Runde vorbehaltlich der Antragsfrist wieder verfügbar. Die aktuelle Verfügbarkeit finden Sie im Bericht unter **Nachtests**.
 
-## Lesen Sie die Ergebnisse des erneuten Tests
+## Lesen Sie die Ergebnisse des Nachtests
 
 | Ergebnis | Bedeutung |
 | --- | --- |
@@ -33,6 +33,6 @@ Eine angenommene Anfrage reserviert eine Runde. Die Runde wird verwendet, wenn E
 | **Nicht behoben** | Der Originalbefund ist am ausgewählten Ort noch vorhanden. |
 | **Nicht verifiziert** | Das Ergebnis gibt an, warum RedRound den Standort nicht überprüfen konnte. |
 
-Ein Befund ist nur dann **Behebung bestätigt**, wenn der Fix an allen betroffenen Standorten überprüft wird. Die ursprünglichen Befunde und Schweregradverteilung bleiben im Bericht erhalten. Veröffentlichte Retest-Ergebnisse haben ihre eigene Version und PDF.
+Ein Befund ist nur dann **Behebung bestätigt**, wenn der Fix an allen betroffenen Standorten überprüft wird. Die ursprünglichen Befunde und Schweregradverteilung bleiben im Bericht erhalten. Veröffentlichte Nachtest-Ergebnisse haben ihre eigene Version und PDF.
 
-Auf der Registerkarte **Feststellungen** können Besitzer und Administratoren **Unbearbeitet**, **Behebung läuft**, **Bereit für Nachtest** oder **Risiko akzeptiert** festlegen. Verwenden Sie **Bereit für Nachtest**, wenn der Fix bereitgestellt wird. Das verifizierte Ergebnis ergibt sich aus dem veröffentlichten Retest-Ergebnis.
+Auf der Registerkarte **Feststellungen** können Besitzer und Administratoren **Unbearbeitet**, **Behebung läuft**, **Bereit für Nachtest** oder **Risiko akzeptiert** festlegen. Verwenden Sie **Bereit für Nachtest**, wenn der Fix bereitgestellt wird. Das verifizierte Ergebnis ergibt sich aus dem veröffentlichten Nachtest-Ergebnis.

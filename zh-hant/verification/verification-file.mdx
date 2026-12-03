@@ -3,7 +3,7 @@ title: "驗證文件"
 description: "透過在網站上的固定路徑發布 RedRound 文字檔案來驗證網域所有權。"
 ---
 
-將文字檔案上傳到您的網站。 RedRound讀取檔案的第一行。
+將文字檔案上傳到您的網站。 RedRound 讀取檔案的第一行。
 
 ## 文件詳情
 
@@ -23,8 +23,8 @@ description: "透過在網站上的固定路徑發布 RedRound 文字檔案來�
   <Step title="上傳">
     將`redround-verification.txt`放在網站根目錄的`.well-known`資料夾中，以便在上面的位址提供服務。
   </Step>
-  <Step title="核實">
-    在瀏覽器中開啟位址以確認顯示值，然後在RedRound中選擇**驗證證明** 。
+  <Step title="驗證">
+    在瀏覽器中開啟位址以確認顯示值，然後在 RedRound 中選擇**驗證證明** 。
   </Step>
 </Steps>
 
@@ -41,4 +41,4 @@ curl -i https://example.com/.well-known/redround-verification.txt
 - `404`回應意味著檔案尚未就位。
 - 文件最大可為 4 KB。
 
-指引：[韋爾塞爾](/zh-hant/verification/vercel)·[網路化](/zh-hant/verification/netlify)·[nginx](/zh-hant/verification/nginx)·[WordPress](/zh-hant/verification/wordpress)
+指引：[Vercel](/zh-hant/verification/vercel)·[Netlify](/zh-hant/verification/netlify)·[Nginx](/zh-hant/verification/nginx)·[WordPress](/zh-hant/verification/wordpress)
