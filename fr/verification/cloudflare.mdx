@@ -1,0 +1,35 @@
+---
+title: "Cloudflare"
+description: "Ajoutez l'enregistrement TXT de vérification RedRound à un domaine qui utilise Cloudflare DNS."
+---
+
+Utilisez ce guide si les serveurs de noms de votre domaine pointent vers Cloudflare .
+
+<Steps>
+  <Step title="Copiez l'enregistrement de RedRound">
+    Dans **Actifs** , ouvrez le domaine, sélectionnez **Vérifier le domaine** et choisissez **DNS TXT** . Copiez le nom et la valeur de l'enregistrement.
+  </Step>
+  <Step title="Ouvrir les enregistrements DNS">
+    Dans le tableau de bord Cloudflare, sélectionnez votre compte et votre domaine, puis accédez à **DNS** › **Enregistrements** .
+  </Step>
+  <Step title="Ajouter l'enregistrement">
+    Sélectionnez **Ajouter un enregistrement** et saisissez :
+
+    | Champ | Valeur |
+    | --- | --- |
+    | Taper | `TXT` |
+    | Nom | `@` pour le domaine racine ou l'étiquette du sous-domaine |
+    | TTL | `Auto` |
+    | Contenu | `redround-verification=<value>` |
+
+    Sélectionnez **Enregistrer** .
+  </Step>
+  <Step title="Vérifier">
+    Revenez à RedRound et sélectionnez **Vérifier la preuve** . Cloudflare publie généralement l'enregistrement dans la minute.
+  </Step>
+</Steps>
+
+## Remarques
+
+- Les enregistrements TXT ne sont pas proxy, donc le paramètre de nuage orange ne s'applique pas.
+- Si vous utilisez également Cloudflare pour héberger le site avec Workers ou Pages, la méthode [Fichier de vérification](/fr/verification/verification-file) fonctionne également.

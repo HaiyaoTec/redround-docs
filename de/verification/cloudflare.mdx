@@ -1,0 +1,35 @@
+---
+title: "Cloudflare"
+description: "Fügen Sie den RedRound-Verifizierungs-TXT-Eintrag einer Domäne hinzu, die Cloudflare DNS verwendet."
+---
+
+Verwenden Sie diese Anleitung, wenn die Nameserver Ihrer Domain auf Cloudflare verweisen.
+
+<Steps>
+  <Step title="Kopieren Sie den Datensatz von RedRound">
+    Öffnen Sie in **Assets** die Domäne, wählen Sie **Domain verifizieren** und dann **DNS TXT** aus. Kopieren Sie den Datensatznamen und -wert.
+  </Step>
+  <Step title="Öffnen Sie DNS-Einträge">
+    Wählen Sie im Cloudflare-Dashboard Ihr Konto und Ihre Domäne aus und gehen Sie dann zu **DNS** › **Aufzeichnungen**.
+  </Step>
+  <Step title="Fügen Sie den Datensatz hinzu">
+    Wählen Sie **Datensatz hinzufügen** und geben Sie Folgendes ein:
+
+    | Feld | Wert |
+    | --- | --- |
+    | Typ | `TXT` |
+    | Name | `@` für die Stammdomäne oder die Unterdomänenbezeichnung |
+    | TTL | `Auto` |
+    | Inhalt | `redround-verification=<value>` |
+
+    Wählen Sie **Speichern** aus.
+  </Step>
+  <Step title="Verifizieren">
+    Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus. Cloudflare veröffentlicht den Datensatz normalerweise innerhalb einer Minute.
+  </Step>
+</Steps>
+
+## Notizen
+
+- TXT-Einträge werden nicht per Proxy weitergeleitet, daher gilt die Einstellung für die orangefarbene Wolke nicht.
+- Wenn Sie Cloudflare auch zum Hosten der Site mit Workern oder Pages verwenden, funktioniert auch die [Verifizierungsdatei](/de/verification/verification-file)-Methode.

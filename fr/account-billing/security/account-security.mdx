@@ -1,25 +1,51 @@
 ---
 title: "Sécurité du compte"
-sidebarTitle: "Sécurité du compte"
-description: "Se connecter et gérer les paramètres du compte."
+description: "Connectez-vous par code e-mail, mot de passe ou Google. Gérez votre profil, vos sessions et les paramètres de votre compte."
 ---
 
-Vous pouvez vous connecter avec un code envoyé par e-mail, un mot de passe ou Google.
+Gérez votre compte personnel dans **Profil** . Ces paramètres s'appliquent à vous dans chaque espace de travail auquel vous appartenez.
 
-## Code e-mail
+## Méthodes de connexion
 
-Sélectionnez **Continue with email**, puis saisissez le code à six chiffres envoyé à votre adresse. Le code expire après 10 minutes. Utilisez **Resend code** si nécessaire.
+Vous pouvez vous connecter avec :
 
-## Mot de passe et Google
+- **Code de courrier électronique** . Sélectionnez **Continuer avec l’e-mail** , puis saisissez le code à six chiffres envoyé à votre adresse. Le code expire après 10 minutes. Si nécessaire, sélectionnez **Renvoyer le code** .
+- **E-mail et mot de passe** . Si vous avez défini un mot de passe, sélectionnez **Utiliser un mot de passe** . Utilisez **Mot de passe oublié ?** pour demander un lien de réinitialisation.
+- **Google** . Sélectionnez l’option de connexion Google.
 
-Dans **Profile › Authentication**, vous pouvez définir ou modifier votre mot de passe, connecter Google et fermer les autres sessions. Conservez au moins une méthode de connexion.
+Pour déconnecter Google dans **Profil › Authentification**, définissez d'abord un mot de passe.
 
-## E-mail, langue et fuseau horaire
+### Connectez Google
 
-Dans **Profile › General**, modifiez votre adresse e-mail, votre langue et votre fuseau horaire. Le fuseau horaire est utilisé pour les fenêtres de test. La langue du Report se choisit séparément dans un nouveau Pentest.
+Dans **Profil › Authentification** , sélectionnez **Associer** en regard de Google . L'e-mail du compte Google doit être vérifié et doit correspondre à votre adresse e-mail RedRound. RedRound ne stocke pas votre photo de profil Google.
 
-## Supprimer le compte
+## Mot de passe
 
-Dans **Profile › General**, sélectionnez **Delete account** et confirmez depuis le lien envoyé par e-mail. La suppression retire l’accès au compte et aux Workspaces selon la politique de conservation.
+Définissez ou modifiez votre mot de passe depuis **Profil › Authentification**. RedRound envoie un lien vers votre adresse e-mail pour confirmer le changement.
 
-[Lire la référence complète en anglais](/account-billing/security/account-security)
+## Séances
+
+Sélectionnez **Fermer les autres sessions** dans **Profil › Authentification** pour mettre fin à chaque session sauf celle en cours. Les sessions déconnectées de cette manière se terminent dans les 5 minutes. La déconnexion sur l’appareil actuel prend effet immédiatement.
+
+## Langue et fuseau horaire
+
+Dans **Profil › Général** , définissez votre langue et votre fuseau horaire préférés. Le fuseau horaire est utilisé lors de la saisie et de la visualisation des fenêtres de test. Vous pouvez choisir une langue de rapport distincte pour un nouveau Pentest.
+
+## Changez votre email
+
+Dans **Profil › Général** , saisissez une nouvelle adresse e-mail et sélectionnez **Modifier l’e-mail** . RedRound envoie des e-mails de confirmation distincts à vos adresses actuelle et nouvelle, puis vous déconnecte.
+
+Ouvrez chaque e-mail et confirmez la modification sur la page à laquelle il renvoie. Vous pouvez confirmer les adresses dans n'importe quel ordre. Le changement ne prend effet qu'après confirmation des deux adresses. Connectez-vous ensuite à nouveau avec votre nouvelle adresse e-mail.
+
+Les liens de confirmation sont valables 24 heures. Si un lien a expiré ou qu'une demande ultérieure l'a remplacé, connectez-vous avec votre adresse e-mail actuelle et demandez à nouveau le changement à **Profil › Général** .
+
+## Supprimez votre compte
+
+Dans **Profil › Général** , sélectionnez **Supprimer le compte** . RedRound envoie un lien de confirmation, valable une heure.
+
+Avant de pouvoir supprimer votre compte :
+
+- Si vous possédez un espace de travail avec d’autres membres, transférez d’abord la propriété.
+- Si vous êtes l’unique membre de votre espace de travail, la suppression du compte entraîne aussi celle de l’espace de travail. Vous devez attendre la fin de l’abonnement actif et de tout pentest en cours avant de supprimer le compte.
+
+Confirmez la suppression sur la page ouverte depuis le lien reçu par e-mail. RedRound supprime votre accès de connexion et vos adhésions aux espaces de travail, puis programme la suppression de tout espace de travail dont vous êtes l’unique propriétaire. Consultez la [Conservation des données](/fr/account-billing/security/data-retention).

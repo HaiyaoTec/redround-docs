@@ -1,0 +1,44 @@
+---
+title: "验证文件"
+description: "通过在网站上的固定路径发布 RedRound 文本文件来验证域所有权。"
+---
+
+将文本文件上传到您的网站。 RedRound 读取文件的第一行。
+
+## 文件详情
+
+| 物品 | 价值 |
+| --- | --- |
+| **地址** | `https://<domain>/.well-known/redround-verification.txt` |
+| **编码** | UTF-8纯文本 |
+| **第一行** | `redround-verification=<value>` |
+| **回复** | HTTP状态`200` |
+
+## 步骤
+
+<Steps>
+  <Step title="下载文件">
+    在**资产**中，打开域，选择**验证域名** ，选择**文件** ，然后选择**下载验证文件** 。
+  </Step>
+  <Step title="上传">
+    将`redround-verification.txt`放在网站根目录的`.well-known`文件夹中，以便在上面的地址提供服务。
+  </Step>
+  <Step title="验证">
+    在浏览器中打开地址以确认显示值，然后在 RedRound 中选择**验证证明** 。
+  </Step>
+</Steps>
+
+## 自己查一下文件
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+## 要求
+
+- 该文件必须可通过默认端口上的HTTP或HTTPS访问。
+- 重定向最多可跟踪四次，且仅限于同一根域内。
+- `404`响应意味着文件尚未就位。
+- 文件最大可为 4 KB。
+
+指南：[Vercel](/zh/verification/vercel)·[Netlify](/zh/verification/netlify)·[Nginx](/zh/verification/nginx)·[WordPress](/zh/verification/wordpress)

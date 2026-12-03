@@ -1,0 +1,69 @@
+---
+title: "Varlıklar ve Hedefler"
+description: "Test edilmesini istediğiniz alan adlarını ve URL'leri kaydedin, Hedeflerin Varlıklar halinde nasıl gruplandırıldığını anlayın ve bunları zaman içinde yönetin."
+---
+
+**Hedef**, kaydettiğiniz belirli bir alan adı veya URL'dir. RedRound, bir ana bilgisayarı paylaşan Hedefleri bir **Varlık** içinde gruplandırır. Hedefler eklersiniz; Varlıklar sizin için yaratılır.
+
+## Desteklenen adresler
+
+| Adres | Kabul edildi | Örnek |
+| --- | --- | --- |
+| Alan adı veya alt alan adı | Evet, Ana Bilgisayar Adı Hedefi olarak | `example.com`, `app.example.com` |
+| Bir etki alanındaki HTTP veya HTTPS URL'si | Evet, URL Hedefi olarak | `https://example.com/admin`, `https://api.example.com/v1/` |
+| IPv4 veya IPv6 adresi, IP aralığı veya IP adresli URL | HAYIR | `203.0.113.10`, `https://203.0.113.10/` |
+| Kullanıcı adı veya şifre içeren URL | HAYIR | `https://user:pass@example.com/` |
+| Barındırılan bir platformdaki site | HAYIR | Bkz. [Desteklenmeyen hedefler](/tr/verification/unsupported-targets) |
+
+Bir URL Hedefi, protokolünü, bağlantı noktasını, yolunu, sorgusunu ve parçasını girildiği şekliyle korur. Bir URL'nin kaydedilmesi aynı ana makinedeki diğer yolları veya hizmetleri kaydetmez.
+
+## Hedefler Varlıklar halinde nasıl gruplandırılır?
+
+- `example.com` ve `www.example.com` aynı Varlığa aittir. Her iki adres de saklanır ve her biri geçerli bir sahiplik kanıtıyla korunmalıdır. Kök etki alanı kanıtı her ikisini de kapsayabilir.
+- Diğer her alt alan adı ayrı bir Varlıktır. `api.example.com` ve `app.example.com` iki Varlıktır.
+- Aynı ana bilgisayardaki farklı protokoller, bağlantı noktaları ve yollar, aynı Varlıktaki farklı Hedeflerdir.
+- Ana bilgisayarlar IP adresine göre gruplandırılmaz. Aynı IP'ye çözümlenen iki alan adı, ayrı Varlıklarda kalır.
+
+Aşağıdaki kayıtlar 2 Varlık ve 6 Hedef üretir:
+
+| Hedef | Tip | Varlık |
+| --- | --- | --- |
+| `example.com` | Ana makine adı | `example.com` |
+| `https://example.com/` | URL'si | `example.com` |
+| `https://www.example.com/admin` | URL'si | `example.com` |
+| `https://example.com:8443/` | URL'si | `example.com` |
+| `https://api.example.com/v1/` | URL'si | `api.example.com` |
+| `https://api.example.com/v2/` | URL'si | `api.example.com` |
+
+## Hedef Ekle
+
+<Steps>
+  <Step title="Açık Varlıklar">
+    Konsolda **Varlıklar**'ye gidin ve **Hedef ekle**'yi seçin.
+  </Step>
+  <Step title="Adresi girin">
+    Bir etki alanı veya URL girin. Aynı anda çok sayıda eklemek için her satırında bir adres bulunan bir metin dosyasını içe aktarın.
+  </Step>
+  <Step title="Sahipliği doğrula">
+    Alan adı henüz doğrulanmadıysa [sahiplik doğrulaması](/tr/verification) ile devam edin. Mevcut bir kanıtın zaten kapsadığı bir alan yeniden kullanılır.
+  </Step>
+</Steps>
+
+Çalışma alanına zaten kayıtlı bir adres girerseniz RedRound, bir kopya oluşturmak yerine mevcut Hedefi gösterir.
+
+## Görünümler
+
+**Varlıklar**'nin iki görünümü vardır:
+
+- **Varlık grupları**, her bir Varlığı, altındaki Hedefleriyle birlikte gösterir. Her ana bilgisayarda neye sahip olduğunuzu görmek için bunu kullanın.
+- **Tüm hedefler** her Hedefi listeler. Belirli bir girişi bulmak için bunu kullanın.
+
+Her satırda adres, tür, Varlık, sahiplik durumu, bağlantılı Uygulamalar ve ayrıntıların, doğrulamanın, düzenlemenin, Uygulamaya bağlantının ve arşivin yer aldığı bir menü gösterilir.
+
+## Düzenleme ve arşivleme
+
+- **Bir açıklamayı düzenleme** herhangi bir kapsamı değiştirmez.
+- **Adres değiştirme**, kabul edilen kapsamlar ve raporlardaki önceki adresi korur. Güncellenen adresin size ait olduğunu doğrulayın ve etkilenen Uygulama bağlantılarını inceleyin.
+- **Arşivleme** Bir Hedef veya Varlık, onun yeni sızma testlerinde kullanılmasını engeller. Kabul edilen pentestleri iptal etmez, kullanılan kredileri geri yüklemez veya raporları silmez. Arşivlenen öğeleri geri yükleyebilirsiniz.
+
+Kabul edilen pentestler ve yayınlanan raporlar her zaman kabul edildikleri adresleri ve kapsamı korur.

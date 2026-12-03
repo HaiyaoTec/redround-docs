@@ -1,0 +1,69 @@
+---
+title: "Assets und Ziele"
+description: "Registrieren Sie die Domänen und URLs, die Sie testen möchten, verstehen Sie, wie Ziele in Assets gruppiert werden, und verwalten Sie sie im Laufe der Zeit."
+---
+
+Ein **Ziel** ist eine bestimmte Domain oder URL, die Sie registrieren. RedRound gruppiert Ziele, die einen Host gemeinsam nutzen, in einem **Asset**. Sie fügen Ziele hinzu; Assets werden für Sie erstellt.
+
+## Unterstützte Adressen
+
+| Adresse | Akzeptiert | Beispiel |
+| --- | --- | --- |
+| Domain oder Subdomain | Ja, als Hostnamen-Ziel | `example.com` , `app.example.com` |
+| HTTP- oder HTTPS-URL auf einer Domäne | Ja, als URL-Ziel | `https://example.com/admin` , `https://api.example.com/v1/` |
+| IPv4- oder IPv6-Adresse, IP-Bereich oder URL mit einer IP-Adresse | NEIN | `203.0.113.10` , `https://203.0.113.10/` |
+| URL, die einen Benutzernamen oder ein Passwort enthält | NEIN | `https://user:pass@example.com/` |
+| Website auf einer gehosteten Plattform | NEIN | Siehe [Nicht unterstützte Ziele](/de/verification/unsupported-targets) |
+
+Ein URL-Ziel behält sein Protokoll, seinen Port, seinen Pfad, seine Abfrage und sein Fragment wie eingegeben bei. Durch die Registrierung einer URL werden keine anderen Pfade oder Dienste auf demselben Host registriert.
+
+## Wie Ziele in Assets gruppiert werden
+
+- `example.com` und `www.example.com` gehören zum selben Asset. Beide Adressen werden aufbewahrt und müssen jeweils durch einen gültigen Eigentumsnachweis belegt werden. Ein Root-Domain-Proof kann beides abdecken.
+- Jede andere Subdomain ist ein separates Asset. `api.example.com` und `app.example.com` sind zwei Assets.
+- Unterschiedliche Protokolle, Ports und Pfade auf demselben Host sind unterschiedliche Ziele im selben Asset.
+- Hosts werden nicht nach IP-Adresse gruppiert. Zwei Domänen, die auf dieselbe IP aufgelöst werden, bleiben in separaten Assets.
+
+Die folgenden Registrierungen erzeugen 2 Assets und 6 Targets:
+
+| Ziel | Typ | Asset |
+| --- | --- | --- |
+| `example.com` | Hostname | `example.com` |
+| `https://example.com/` | URL | `example.com` |
+| `https://www.example.com/admin` | URL | `example.com` |
+| `https://example.com:8443/` | URL | `example.com` |
+| `https://api.example.com/v1/` | URL | `api.example.com` |
+| `https://api.example.com/v2/` | URL | `api.example.com` |
+
+## Ziele hinzufügen
+
+<Steps>
+  <Step title="Offene Assets">
+    Gehen Sie in der Konsole zu **Assets** und wählen Sie **Ziel hinzufügen** aus.
+  </Step>
+  <Step title="Geben Sie die Adresse ein">
+    Geben Sie eine Domain oder eine URL ein. Um mehrere auf einmal hinzuzufügen, importieren Sie eine Textdatei mit einer Adresse pro Zeile.
+  </Step>
+  <Step title="Überprüfen Sie den Besitz">
+    Wenn die Domäne noch nicht verifiziert ist, fahren Sie mit [Eigentumsnachweis](/de/verification) fort. Eine Domain, die bereits durch einen vorhandenen Nachweis abgedeckt ist, wird wiederverwendet.
+  </Step>
+</Steps>
+
+Wenn Sie eine Adresse eingeben, die bereits im Arbeitsbereich registriert ist, zeigt RedRound das vorhandene Ziel an, anstatt ein Duplikat zu erstellen.
+
+## Ansichten
+
+**Assets** hat zwei Ansichten:
+
+- **Asset-Gruppen** zeigt jedes Asset mit seinen Zielen darunter. Verwenden Sie es, um zu sehen, was Sie auf jedem Host besitzen.
+- **Alle Ziele** listet jedes Ziel auf. Verwenden Sie es, um einen bestimmten Eintrag zu finden.
+
+In jeder Zeile werden Adresse, Typ, Asset, Eigentumsstatus, verknüpfte Anwendungen sowie ein Menü mit Details zum Überprüfen, Bearbeiten, Verknüpfen mit einer Anwendung und Archivieren angezeigt.
+
+## Bearbeiten und archivieren
+
+- **Bearbeiten einer Beschreibung** ändert keinen Umfang.
+- **Eine Adresse ändern** behält die vorherige Adresse in akzeptierten Bereichen und Berichten bei. Überprüfen Sie den Besitz der aktualisierten Adresse und überprüfen Sie alle betroffenen Anwendungslinks.
+- **Archivierung** ein Ziel oder ein Asset verhindert, dass es in neuen Pentests verwendet wird. Akzeptierte Pentests werden nicht abgebrochen, verbrauchte Credits werden nicht wiederhergestellt und Berichte werden nicht gelöscht. Sie können archivierte Elemente wiederherstellen.
+
+Akzeptierte Pentests und veröffentlichte Berichte behalten immer die Adressen und den Umfang, mit denen sie akzeptiert wurden.

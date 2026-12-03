@@ -1,0 +1,58 @@
+---
+title: "Spazi di lavoro"
+description: "In che modo le aree di lavoro contengono target, pentest, report, membri e fatturazione e cosa possono fare proprietari, amministratori e membri."
+---
+
+Un'area di lavoro contiene asset e destinazioni, record di verifica della proprietà, applicazioni, pentest, report, fatturazione e appartenenza all'area di lavoro. Il tuo login appartiene a te, non a uno spazio di lavoro.
+
+## Possedere e partecipare agli spazi di lavoro
+
+- Ogni utente può possedere un'area di lavoro. La registrazione lo crea e tu ne diventi il ​​proprietario.
+- Puoi partecipare ad altri spazi di lavoro tramite invito. Se ne appartieni a più di uno, passa dall'uno all'altro dal menu in alto a sinistra della console.
+- Se ti sei iscritto prima tramite invito, puoi comunque creare il tuo spazio di lavoro in un secondo momento da **Profilo** .
+
+## Ruoli
+
+Ogni area di lavoro ha esattamente uno **Proprietario** e può avere più **Amministratori** e **Membri**. I membri hanno accesso di sola lettura ai dati aziendali dell'area di lavoro. I limiti di accesso e conservazione dei report si applicano a ogni ruolo.
+
+| Azione | Proprietario | Amministratore | Membro |
+| --- | --- | --- | --- |
+| Visualizza asset, applicazioni, Pentest, Ripeti, report e risultati | Per accesso | Per accesso | Per accesso |
+| Aggiungi, modifica, archivia o ripristina target; gestire le applicazioni; verificare domini | SÌ | SÌ | NO |
+| Crea, modifica, invia o elimina bozze Pentest | SÌ | SÌ | NO |
+| Mettere in pausa, riprendere, annullare o interrompere un Pentest o un Ripetere | Per stato dell'attività | Per stato dell'attività | NO |
+| Richiedi un nuovo test, aggiorna la ricerca del trattamento, invia feedback sul report | Per accesso | Per accesso | NO |
+| Visualizza l'abbonamento e l'utilizzo | SÌ | SÌ | SÌ |
+| Gestire la fatturazione, i metodi di pagamento e le fatture; effettuare pagamenti | SÌ | SÌ | NO |
+| Sblocca report con crediti di abbonamento o di compensazione o con un pagamento | SÌ | SÌ | NO |
+| Elimina report | SÌ | SÌ | NO |
+| Invita o rimuovi membri | SÌ | SÌ | NO |
+| Invita o rimuovi amministratori, modifica ruoli, trasferisci proprietà | SÌ | NO | NO |
+| Rinominare l'area di lavoro | SÌ | SÌ | NO |
+| Elimina l'area di lavoro | SÌ | NO | NO |
+| Lascia lo spazio di lavoro | Trasferisci prima la proprietà | SÌ | SÌ |
+
+Le impostazioni di profilo, accesso, lingua e fuso orario appartengono all'account personale.
+
+## Membri e inviti
+
+I proprietari e gli amministratori invitano le persone tramite e-mail da **Impostazioni › Membri**. La finestra di dialogo di invito descrive ciascun ruolo prima di inviarlo. Il membro è selezionato per impostazione predefinita; solo il Proprietario può scegliere Admin.
+
+- Un collegamento di invito è valido per 7 giorni e può essere utilizzato una volta.
+- La persona invitata deve accedere o registrarsi con l'indirizzo email invitato per accettare.
+- Uno spazio di lavoro può avere fino a 20 inviti in sospeso alla volta.
+- I proprietari possono ritirare qualsiasi invito in sospeso e gestire i ruoli di amministratore e membro. Gli amministratori possono ritirare gli inviti ai membri e rimuovere membri, ma non possono gestire altri amministratori.
+- Il ruolo concesso viene salvato con l'invito e applicato quando viene accettato.
+- I proprietari possono trasferire la proprietà a un amministratore o membro esistente che non possiede già un'area di lavoro. L'ex Proprietario diventa un Membro di sola lettura.
+- Le modifiche al ruolo hanno effetto sulle successive richieste del server; una pagina precedente non può mantenere le autorizzazioni di scrittura dopo un downgrade.
+
+Un membro che lascia o viene rimosso perde immediatamente l'accesso. I target aggiunti e i pentest inviati rimangono nell'area di lavoro. I record di autorizzazione conservano l'indirizzo email della persona che ha autorizzato ciascun pentest.
+
+## Eliminazione di un'area di lavoro
+
+Solo il proprietario può eliminare un'area di lavoro da **Impostazioni › Spazio di lavoro** . Prima di poterlo eliminare:
+
+1. Annulla il rinnovo e attendi la fine dell'eventuale abbonamento attivo.
+2. Attendere il completamento dei Pentest e dei Ripeti attivi.
+
+L'eliminazione ha effetto immediato e non può essere annullata. Tutti i membri perdono l'accesso e RedRound pianifica l'eliminazione del contenuto del report, delle prove e dei PDF. Vedere [Conservazione dei dati](/it/account-billing/security/data-retention) per i registri che RedRound deve conservare.

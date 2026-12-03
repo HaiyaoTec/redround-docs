@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "Verifizieren Sie eine selbst gehostete WordPress-Site mit dem RedRound-Meta-Tag oder der Verifizierungsdatei."
+---
+
+Dieses Handbuch gilt für selbst gehostete WordPress. Auf WordPress.com gehostete Websites werden nicht akzeptiert. siehe [Nicht unterstützte Ziele](/de/verification/unsupported-targets) .
+
+<Tabs>
+  <Tab title="HTML-Meta-Tag">
+    <Steps>
+      <Step title="Kopieren Sie das Tag">
+        Öffnen Sie in **Assets** die Domäne, wählen Sie **Domain verifizieren** aus, wählen Sie **HTML-Meta** und kopieren Sie das Tag.
+      </Step>
+      <Step title="Fügen Sie es dem Site-Head hinzu">
+        Verwenden Sie ein Plugin, das Code in den Site-Header einfügt, z. B. WPCode, und fügen Sie das Tag in den Header-Abschnitt ein. Alternativ können Sie es in `<head>` im `header.php` Ihres untergeordneten Themas hinzufügen.
+      </Step>
+      <Step title="Caches löschen">
+        Löschen Sie Ihr Caching-Plugin und den gesamten CDN-Cache, damit die Startseite den neuen HTML zurückgibt.
+      </Step>
+      <Step title="Verifizieren">
+        Wählen Sie **Beweis prüfen** in RedRound aus.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Verifizierungsdatei">
+    <Steps>
+      <Step title="Laden Sie die Datei hoch">
+        Erstellen Sie mit SFTP oder dem Dateimanager Ihres Hosts einen `.well-known`-Ordner im WordPress-Stammverzeichnis (dem Ordner, der `wp-config.php` enthält) und laden Sie `redround-verification.txt` hinein.
+      </Step>
+      <Step title="Verifizieren">
+        Öffnen Sie `https://<domain>/.well-known/redround-verification.txt` zur Bestätigung und wählen Sie dann **Beweis prüfen** in RedRound aus.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notizen
+
+- Verifizierungsfelder in SEO-Plugins akzeptieren normalerweise nur bestimmte Suchmaschinen und geben das RedRound-Tag nicht aus. Verwenden Sie stattdessen ein Header-Code-Plugin oder das Theme.
+- Das Bearbeiten des `header.php` eines übergeordneten Themes wird durch Theme-Updates überschrieben. Verwenden Sie ein untergeordnetes Thema.
+- Wenn ein Sicherheits-Plugin versteckte Ordner blockiert, lassen Sie `/.well-known/redround-verification.txt` zu.

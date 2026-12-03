@@ -1,0 +1,41 @@
+---
+title: "Netlify"
+description: "Netlify DNS の DNS TXT レコード、または公開ディレクトリ内の検証ファイルを使用して、Netlify によって提供されるドメインを検証します。"
+---
+
+Netlifyが提供するドメインは 2 つの方法で検証できます。
+
+<Tabs>
+  <Tab title="DNS TXT レコード">
+    ドメインがNetlify DNS を使用する場合は、これを使用します。それ以外の場合は、DNS プロバイダーでレコードを追加します。 [DNS TXT レコード](/ja/verification/dns-txt)を参照してください。
+
+    <Steps>
+      <Step title="DNS設定を開く">
+        Netlifyで、 **ドメイン**に移動し、ドメインを選択して、その DNS 設定を開きます。
+      </Step>
+      <Step title="レコードを追加する">
+        **新しいレコードを追加**を選択します。タイプ`TXT`を選択し、名前として`@`またはサブドメイン ラベルを入力し、値として`redround-verification=<value>`を入力します。
+      </Step>
+      <Step title="確認する">
+        RedRound に戻り、 **証拠を検証する**を選択します。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="検証ファイル">
+    <Steps>
+      <Step title="ファイルをサイトに追加します">
+        ダウンロードしたファイルをパブリッシュ ディレクトリ内の`.well-known/redround-verification.txt`に配置します。 `public`や`static`などの静的フォルダーを持つフレームワークの場合は、ビルドでコピーされるように静的フォルダーをそこに配置します。
+      </Step>
+      <Step title="展開する">
+        検証している運用ドメインにデプロイします。
+      </Step>
+      <Step title="確認する">
+        `https://<domain>/.well-known/redround-verification.txt`を開いて確認し、 RedRound で**証拠を検証する**を選択します。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 注意事項
+
+Netlifyは、ルールが`!`で強制されない限り、リダイレクト ルールを適用する前に既存のファイルを提供します。強制キャッチオール ルールを使用する場合は、検証ファイルに例外を追加します。

@@ -1,0 +1,51 @@
+---
+title: "Registo DNS TXT"
+description: "Verifique a propriedade do domínio adicionando um registo RedRound TXT ao seu fornecedor DNS."
+---
+
+Adicione um registo TXT que contenha o valor de verificação do seu espaço de trabalho. Este método funciona para qualquer domínio e um registo no domínio raiz cobre todos os seus subdomínios.
+
+## Detalhes do registo
+
+| Campo | Valor |
+| --- | --- |
+| **Tipo** | `TXT` |
+| **Nome** | `@` para o domínio raiz ou o rótulo do subdomínio, como `app` para `app.example.com` |
+| **Valor** | `redround-verification=<value>` |
+| **TTL** | O padrão do seu fornecedor ou 300 segundos |
+
+A consola mostra o nome e o valor exatos com botões de cópia.
+
+## Passos
+
+<Steps>
+  <Step title="Abra a caixa de diálogo da propriedade">
+    Em **Ativos** , abra o domínio e seleccione **Verificar domínio** . Escolha onde publicar a prova e escolha **DNS TXT** .
+  </Step>
+  <Step title="Adicione o registo">
+    Faça login no seu fornecedor DNS e adicione um registo TXT com o nome e o valor apresentados. Mantenha todos os registos TXT existentes, como o SPF.
+  </Step>
+  <Step title="Verificar">
+    Volte a RedRound e seleccione **Verifique a prova** . A maioria dos fornecedores publica registos em poucos minutos. Alguns demoram mais tempo.
+  </Step>
+</Steps>
+
+## Verifique você mesmo o registo
+
+```bash
+dig +short TXT example.com
+```
+
+A saída deve incluir uma linha com o seu valor exato:
+
+```text
+"redround-verification=<value>"
+```
+
+## Notas
+
+- Podem existir vários registos TXT no mesmo nome. RedRound aceita a demonstração se alguma delas corresponder exatamente.
+- Se o seu fornecedor adicionar o domínio ao nome automaticamente, introduza apenas `@` ou o rótulo do subdomínio, e não o domínio completo.
+- Mantenha o registo no lugar. RedRound verifica novamente antes de cada pentest.
+
+Guias: [Cloudflare](/pt/verification/cloudflare) · [Amazon Route 53](/pt/verification/route-53) · [GoDaddy](/pt/verification/godaddy) · [Namecheap](/pt/verification/namecheap)

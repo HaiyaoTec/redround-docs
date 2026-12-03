@@ -1,0 +1,44 @@
+---
+title: "検証ファイル"
+description: "Web サイト上の固定パスに RedRound テキスト ファイルを公開して、ドメインの所有権を確認します。"
+---
+
+テキスト ファイルを Web サイトにアップロードします。 RedRound はファイルの最初の行を読み取ります。
+
+## ファイルの詳細
+
+| アイテム | 価値 |
+| --- | --- |
+| **アドレス** | `https://<domain>/.well-known/redround-verification.txt` |
+| **エンコーディング** | UTF-8プレーンテキスト |
+| **最初の行** | `redround-verification=<value>` |
+| **応答** | HTTPステータス`200` |
+
+## ステップ
+
+<Steps>
+  <Step title="ファイルをダウンロードする">
+    **アセット**でドメインを開き、 **ドメインを検証** 、 **ファイル** 、 **検証ファイルをダウンロード**を選択します。
+  </Step>
+  <Step title="アップロードしてください">
+    `redround-verification.txt`を Web サイトのルートにある`.well-known`フォルダーに配置すると、上記のアドレスで提供されます。
+  </Step>
+  <Step title="確認する">
+    ブラウザでアドレスを開いて値が表示されていることを確認し、 RedRound の**証拠を検証する**を選択します。
+  </Step>
+</Steps>
+
+## 自分でファイルを確認してください
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+## 要件
+
+- ファイルは、デフォルト ポートのHTTPまたはHTTPS経由で到達可能である必要があります。
+- リダイレクトは、同じルート ドメイン内でのみ、最大 4 回追跡されます。
+- `404`応答は、ファイルがまだ配置されていないことを意味します。
+- ファイルは最大 4 KB にすることができます。
+
+ガイド: [Vercel](/ja/verification/vercel) · [Netlify](/ja/verification/netlify) · [Nginx](/ja/verification/nginx) · [WordPress](/ja/verification/wordpress)

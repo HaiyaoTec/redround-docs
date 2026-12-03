@@ -1,0 +1,50 @@
+---
+title: "Applicazioni"
+description: "Facoltativamente organizzare i target di un prodotto o sistema in un'applicazione."
+---
+
+Uno **Applicazione** è un prodotto o sistema che serve a uno scopo aziendale, ad esempio un negozio online, un portale clienti o un prodotto SaaS con il suo API . Utilizzare le applicazioni quando il raggruppamento ti aiuta a trovare e gestire target correlati. Puoi creare un Pentest direttamente dai target selezionati su asset o applicazioni.
+
+## Ciò che appartiene a un'unica applicazione
+
+Collega i Target che compongono lo stesso prodotto, ad esempio:
+
+- Il front-end, come `https://shop.example.com/`
+- La sua area di amministrazione, come `https://example.com/admin`
+- Lo API che lo serve, come `https://api.example.com/v1/`
+
+Questi target possono provenire da asset diversi. Per ciascun Target, descriverne lo scopo in questa Applicazione.
+
+Mantieni prodotti separati in applicazioni separate, anche se condividono un'azienda, un dominio principale, un sistema di accesso o un back-end. Seleziona gli esatti target che desideri includere ogni volta che crei un Pentest.
+
+<Tip>
+  Se `/shop/` e `/support/` sullo stesso dominio servono due prodotti diversi, registrali come due URL target e collega ciascuno alla propria applicazione.
+</Tip>
+
+## Crea un'applicazione
+
+<Steps>
+  <Step title="Apri Applicazioni">
+    Vai a **Applicazioni** e seleziona **Aggiungi applicazione** .
+  </Step>
+  <Step title="Descrivilo">
+    Inserisci un nome e una breve descrizione di ciò che fa il prodotto.
+  </Step>
+  <Step title="Collega obiettivi">
+    Seleziona i target registrati e inserisci lo scopo di ciascuno. Facoltativamente, imposta una destinazione primaria e un URL principale.
+  </Step>
+</Steps>
+
+I nuovi target non vengono mai aggiunti automaticamente a un'applicazione. Collegali tu stesso quando ne fanno parte.
+
+## Riutilizzare un Pentest precedente
+
+Apri il Pentest precedente e seleziona **Duplica pentest** quando disponibile. Esaminare i target, le descrizioni e i parametri precompilati prima di inviare la nuova richiesta. Aggiungi nuovi dettagli dell'account di prova, se necessario.
+
+## Quando un obiettivo cambia
+
+Se modifichi l'indirizzo di una destinazione collegata, il collegamento viene contrassegnato per la revisione. Aprire l'applicazione e confermare il collegamento per il nuovo indirizzo. Rivedi l'indirizzo aggiornato e la verifica della sua proprietà prima di includerlo in un nuovo Pentest.
+
+## Ambiti più grandi
+
+Un pentest che seleziona Target da più di 30 Asset unici mostra la richiesta di contattarci. Più target sulla stessa asset vengono conteggiati una volta. Per i dettagli su come viene conteggiato l'ambito, vedere [Crediti e utilizzo](/it/account-billing/plans/usage#ambiti-più-grandi) .

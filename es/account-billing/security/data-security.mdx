@@ -1,0 +1,40 @@
+---
+title: "Seguridad de datos"
+description: "Dónde almacena RedRound sus datos, cómo se protegen los informes, las pruebas y las cuentas de prueba, y quién puede acceder a ellos."
+---
+
+## Donde se almacenan los datos
+
+RedRound se ejecuta en Cloudflare. Las bases de datos y el almacenamiento de archivos se crean en la jurisdicción de los Estados Unidos de Cloudflare. El manejo de datos personales se describe en el [política de privacidad](https://redround.com/privacy-policy).
+
+| Datos | almacenado en |
+| --- | --- |
+| Cuentas, espacios de trabajo, objetivos, pentests y metadatos de informes | Cloudflare D1, jurisdicción de EE. UU. |
+| Informar contenido, evidencia y archivos PDF | Cloudflare R2, jurisdicción de EE. UU., almacenamiento privado |
+
+## Informes y pruebas
+
+- Los informes están disponibles solo para los miembros del espacio de trabajo, según el nivel de acceso al informe.
+- Las descargas de informes y el acceso a las pruebas requieren que un miembro del espacio de trabajo haya iniciado sesión y tenga el acceso adecuado a los informes.
+- Las páginas de informes nunca se almacenan en caché y los motores de búsqueda no las indexan.
+- Las cookies, los encabezados de autorización y los tokens de evidencia se enmascaran antes de su publicación.
+- Las notificaciones por correo electrónico contienen solo un breve resumen y un enlace que requiere iniciar sesión. Los detalles de búsqueda y los archivos PDF no se envían por correo electrónico.
+
+## Cuentas de prueba
+
+Los datos de inicio de sesión que proporciona para las pruebas se cifran antes del almacenamiento. Se utilizan únicamente para probar Target en ese pentest y no se muestran al personal de soporte. Puede reemplazarlos o eliminarlos mientras edita un borrador. Después del envío, los detalles son de solo lectura.
+
+## Pagos
+
+Los detalles de pago son manejados por Stripe. RedRound no recibe ni almacena números de tarjetas.
+
+## Proveedores de servicios
+
+| Proveedor | Objetivo |
+| --- | --- |
+| Cloudflare | Alojamiento, base de datos, almacenamiento de archivos y DNS |
+| Stripe | Pagos, suscripciones y facturas |
+| Resend | Correo electrónico transaccional |
+| Google | Inicia sesión, solo si eliges iniciar sesión Google |
+
+Los análisis en el sitio web público se cargan solo con su consentimiento cuando sea necesario. La consola y las páginas de inicio de sesión no cargan etiquetas de análisis ni publicidad.

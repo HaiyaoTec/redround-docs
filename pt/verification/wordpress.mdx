@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "Verifique um site WordPress auto-hospedado com a meta tag RedRound ou ficheiro de verificação."
+---
+
+Este guia é para WordPress auto-hospedado. Os sites alojados em WordPress.com não são aceites; ver [Alvos não suportados](/pt/verification/unsupported-targets).
+
+<Tabs>
+  <Tab title="Metatag HTML">
+    <Steps>
+      <Step title="Copie a etiqueta">
+        Em **Ativos** , abra o domínio, seleccione **Verificar domínio** , escolha **HTML meta** e copie a etiqueta.
+      </Step>
+      <Step title="Adicione-o ao cabeçalho do site">
+        Utilize um plugin que insira código no cabeçalho do site, como o WPCode, e cole a etiqueta na secção do cabeçalho. Em alternativa, adicione-o dentro de `<head>` no `header.php` do seu tema filho.
+      </Step>
+      <Step title="Limpar caches">
+        Limpe o seu plugin de cache e qualquer cache CDN para que a página inicial devolva o novo HTML .
+      </Step>
+      <Step title="Verificar">
+        Selecione **Verifique a prova** em RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Arquivo de verificação">
+    <Steps>
+      <Step title="Carregar o ficheiro">
+        Utilizando o SFTP ou o gestor de ficheiros do seu host, crie uma pasta `.well-known` no diretório raiz WordPress (a pasta que contém `wp-config.php` ) e carregue `redround-verification.txt` para ela.
+      </Step>
+      <Step title="Verificar">
+        Abra `https://<domain>/.well-known/redround-verification.txt` para confirmar e selecione **Verifique a prova** em RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notas
+
+- Os campos de verificação nos plug-ins SEO geralmente só aceitam motores de pesquisa específicos e não geram a etiqueta RedRound. Utilize um plugin de código de cabeçalho ou o tema.
+- A edição do `header.php` de um tema pai é substituída pelas atualizações do tema. Utilize um tema filho.
+- Se um plugin de segurança bloquear pastas ocultas, permita o `/.well-known/redround-verification.txt` .

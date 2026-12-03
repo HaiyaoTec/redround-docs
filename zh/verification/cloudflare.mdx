@@ -1,0 +1,35 @@
+---
+title: "Cloudflare"
+description: "将 RedRound 验证 TXT 记录添加到使用 Cloudflare DNS 的域。"
+---
+
+如果您的域的名称服务器指向Cloudflare ，请使用本指南。
+
+<Steps>
+  <Step title="从 RedRound 复制记录">
+    在**资产**中，打开域，选择**验证域名** ，然后选择**DNS TXT** 。复制记录名称和值。
+  </Step>
+  <Step title="打开 DNS 记录">
+    在Cloudflare仪表板中，选择您的账户和域，然后转到**域名系统** › **记录** 。
+  </Step>
+  <Step title="添加记录">
+    选择**添加记录**并输入：
+
+    | 字段 | 价值 |
+    | --- | --- |
+    | 类型 | `TXT` |
+    | 姓名 | `@`为根域，或子域标签 |
+    | TTL | `Auto` |
+    | 内容 | `redround-verification=<value>` |
+
+    选择**保存**。
+  </Step>
+  <Step title="验证">
+    返回到 RedRound 并选择**验证证明** 。 Cloudflare通常在一分钟内发布记录。
+  </Step>
+</Steps>
+
+## 备注
+
+- TXT 记录不会被代理，因此橙色云设置不适用。
+- 如果您还使用Cloudflare来托管带有 Workers 或 Pages 的站点，则[验证文件](/zh/verification/verification-file)方法也适用。

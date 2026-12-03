@@ -1,17 +1,48 @@
 ---
-title: "RedRound 文档"
-sidebarTitle: "RedRound 文档"
-description: "了解 Workspace、Asset、Target、Pentest、Report 以及域名所有权验证。"
+title: "RedRound 文档中心"
+sidebarTitle: "文档中心"
+description: "设置目标、验证域所有权并阅读您的渗透测试报告。面向 RedRound 客户的产品、计费和数据处理参考。"
 ---
 
-RedRound 只对已完成所有权验证、并获得明确授权的域名执行 Pentest。登记 Target、验证域名、选择范围，然后提交 Pentest。
+RedRound 在您拥有的网站上运行授权的渗透测试。您注册要测试的域和 URL，验证域所有权，选择范围内的目标，然后提交渗透测试。报告中的每项发现在发布之前都会经过安全研究人员的审查，并附有其位置、证据和修复步骤。
 
-## 已翻译页面
+本文档涵盖了产品每个部分的工作原理：您设置的内容、RedRound 在测试开始前检查的内容、报告包含的内容以及计费和数据处理的工作方式。
 
-- [核心概念](/zh/core-concepts)
-- [所有权验证](/zh/verification)
-- [创建 Pentest](/zh/core/pentests/test-scope)
-- [套餐与价格](/zh/account-billing/plans/plan-overview)
-- [账户安全](/zh/account-billing/security/account-security)
+## 探索文档
 
-完整英文参考请查看[英文文档](/)。
+<CardGroup cols={2}>
+  <Card title="核心概念" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H9C10.1947 3 11.2671 3.52375 12 4.35418C12.7329 3.52375 13.8053 3 15 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM20 19V5H15C13.8954 5 13 5.89543 13 7V19H20ZM11 19V7C11 5.89543 10.1046 5 9 5H4V19H11Z" /></svg>} href="/zh/core-concepts">
+    工作空间、资产、目标、应用、渗透测试和报告，以及它们之间的关系。
+  </Card>
+  <Card title="域名所有权验证" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z" /></svg>} href="/zh/verification">
+    使用DNS TXT记录、验证文件或HTML元标记证明您拥有一个域。
+  </Card>
+  <Card title="报告" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7H13V17H11V7ZM15 11H17V17H15V11ZM7 13H9V17H7V13ZM15 4H5V20H19V8H15V4ZM3 2.9918C3 2.44405 3.44749 2 3.9985 2H16L20.9997 7L21 20.9925C21 21.5489 20.5551 22 20.0066 22H3.9934C3.44476 22 3 21.5447 3 21.0082V2.9918Z" /></svg>} href="/zh/core/reports/reading-a-report">
+    阅读结果、检查覆盖范围、解锁报告并请求复测。
+  </Card>
+  <Card title="套餐与价格" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z" /></svg>} href="/zh/account-billing/plans/plan-overview">
+    比较单份报告、月度和年度套餐，并了解免费渗透测试的工作原理。
+  </Card>
+</CardGroup>
+
+## 开始使用
+
+<Steps>
+  <Step title="添加目标">
+    在**资产**中，添加域或域上的 URL。 RedRound 自动将其归档到资产下。参见[资产与目标](/zh/core/assets-and-targets)。
+  </Step>
+  <Step title="验证所有权">
+    在域上发布验证值。在验证所有权之前不会测试任何内容。参见[所有权验证](/zh/verification)。
+  </Step>
+  <Step title="创建并提交渗透测试">
+    打开**渗透测试 › 新建渗透测试**。选择已验证的目标，描述每个目标，并设置测试参数。从同一页面提交或保存草稿以便稍后继续。参见[创建渗透测试](/zh/core/pentests/test-scope)。
+  </Step>
+</Steps>
+
+## 从网站开始
+
+如果您在[redround.com](https://redround.com)上输入地址，则 RedRound 会在登录后返回到该地址的设置步骤。完成任何缺失的验证并在提交之前查看您的第一次渗透测试。
+
+## 需要帮助吗？
+
+如果您找不到所需内容，请发送电子邮件至[support@redround.com](mailto:support@redround.com) 。

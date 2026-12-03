@@ -1,11 +1,25 @@
 ---
 title: "Temel kavramlar"
-sidebarTitle: "Temel kavramlar"
-description: "Temel nesneleri ve Pentest kapsamını öğrenin."
+description: "Çalışma Alanları, Varlıklar, Hedefler, Uygulamalar, Sızma Testleri, Raporlar ve Yeniden Testlerin nasıl ilişkili olduğunu anlayın."
 ---
 
-Workspace, Asset, Target, Application, Pentest, Report ve Retest temel nesnelerdir. Target kayıtlı bir alan adı veya URL’dir. Asset, ana makine adına göre Target’ları gruplar. Application isteğe bağlı bir gruptur.
+**Seçtiğiniz hedefler**, sızma testinin kapsamını belirler. Varlıklar ilişkili adresleri gruplar. Uygulamalar, aynı ürün veya sisteme ait hedefler için isteğe bağlı gruplardır. Bir sızma testi, birden fazla varlık ve uygulamaya ait hedefleri kapsayabilir.
 
-Pentest kapsamı seçilen Target’lar ve onaylanan koşullarla belirlenir. Sonraki değişiklikler kabul edilmiş kapsamı değiştirmez.
+| Nesne | Bu ne |
+| --- | --- |
+| **Çalışma alanı** | Üyelerinizi, Hedeflerinizi, sızma testlerinizi, raporlarınızı ve faturalandırmanızı tutar. |
+| **Varlık** | Hedefleri ana makine adına göre gruplandırır. Kök etki alanı ve ona karşılık gelen `www` ana bilgisayar adı bir Varlığı paylaşır. Diğer alt alanlar ayrı Varlıklar oluşturur. |
+| **Hedef** | `example.com` veya `https://api.example.com/v1/` gibi kayıtlı bir alan adı veya URL. Her Hedef bir Varlığa aittir. |
+| **Uygulama** | Bir ürüne veya sisteme hizmet eden isteğe bağlı bir Hedef grubu. Bir Hedef birden fazla Uygulamaya ait olabilir. |
+| **Test kapsamı** | Seçilen Hedefler, bunların gerçek adresleri, her Hedef için bir açıklama, hariç tutulanlar ve yetkilendirme. |
+| **Sızma testi** | Kendi kapsamı ve parametreleri olan bir değerlendirme talebi. Kabul üzerine RedRound, onaylanan kapsamın anlık görüntüsünü tutar. |
+| **Rapor** | Bir web raporu ve erişiminizin izin verdiği PDF ile birlikte bir sızma testinin yayınlanmış sonuçları. Revizyonlar yeni versiyonlar oluşturur. |
+| **Yeniden test** | Mevcut bir rapordan seçilen bulgular ve etkilenen konumlar için dağıtılan düzeltmelerin doğrulanması. |
 
-[İngilizce ayrıntılı belgelere bakın](/core-concepts)
+## Kapsam ve yetki
+
+- Bir sızma testi göndermeden önce gerçek alan adlarının sahipliğini doğrulayın. Kök alan kanıtı, alt alan adlarını kapsayabilir. Bkz. [Sahiplik doğrulaması](/tr/verification).
+- RedRound, test pencereniz ve hariç tutmalarınız dahilinde yalnızca seçtiğiniz ve yetkilendirdiğiniz Hedefleri değerlendirir.
+- Bir Varlık, Hedef veya Uygulamada daha sonra yapılan düzenlemeler, kabul edilen kapsamı ve yayınlanan raporu değiştirmeden bırakır.
+
+Gönderim adımları için bkz. [Sızma testi oluştur](/tr/core/pentests/test-scope).

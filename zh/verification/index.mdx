@@ -1,11 +1,87 @@
 ---
-title: "所有权验证"
-sidebarTitle: "所有权验证"
-description: "选择域名所有权验证方式。"
+title: "域名所有权验证概述"
+sidebarTitle: "概览"
+description: "在 RedRound 测试域名之前证明您拥有该域名。选择一种验证方法并按照您的 DNS 提供商或主机的指南进行操作。"
 ---
 
-RedRound 在接受每个 Pentest 前验证域名所有权。可以使用 DNS TXT、验证文件或 HTML meta 标签。根域名上的验证可以覆盖子域名。
+RedRound 仅测试您已证明拥有的域。您在域上发布验证值，RedRound 会检查它。在验证所有权之前不会测试任何内容，并且在接受每次渗透测试之前再次检查所有权。
 
-每个域名 10 分钟内最多验证 10 次。完成验证不会自动把 Target 加入 Pentest。
+## 验证方法
 
-[查看完整英文说明](/verification)
+<CardGroup cols={3}>
+  <Card title="DNS TXT 记录" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z" /></svg>} href="/zh/verification/dns-txt">
+    在您的 DNS 提供商处添加 TXT 记录。适用于任何域。
+  </Card>
+  <Card title="验证文件" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z" /></svg>} href="/zh/verification/verification-file">
+    将文本文件上传到您的网站。
+  </Card>
+  <Card title="HTML 元标记" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" /></svg>} href="/zh/verification/html-meta">
+    将元标记添加到您的主页。
+  </Card>
+</CardGroup>
+
+| 方法 | 您在哪里发布 | 最佳时间 |
+| --- | --- | --- |
+| [DNS TXT 记录](/zh/verification/dns-txt) | 域上的 TXT 记录 | 您可以编辑 DNS。根域上的一条记录涵盖其子域。 |
+| [验证文件](/zh/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | 您可以将文件上传到网络服务器。 |
+| [HTML meta 标签](/zh/verification/html-meta) | `<head>`之`https://<domain>/` | 您可以编辑主页模板。 |
+
+## 提供商指南
+
+### DNS 提供商
+
+| 提供者 | 方法 |
+| --- | --- |
+| [Cloudflare](/zh/verification/cloudflare) | DNS TXT记录 |
+| [Amazon Route 53](/zh/verification/route-53) | DNS TXT记录 |
+| [GoDaddy](/zh/verification/godaddy) | DNS TXT记录 |
+| [Namecheap](/zh/verification/namecheap) | DNS TXT记录 |
+
+### 托管和网络服务器
+
+| 平台 | 方法 |
+| --- | --- |
+| [Vercel](/zh/verification/vercel) | DNS TXT记录或验证文件 |
+| [Netlify](/zh/verification/netlify) | DNS TXT记录或验证文件 |
+| [Nginx](/zh/verification/nginx) | 验证文件 |
+| [WordPress（自托管）](/zh/verification/wordpress) | HTML元标记或验证文件 |
+
+## 验证值
+
+每个工作空间都有一个验证值，其形式如下：
+
+```text
+redround-verification=<value>
+```
+
+在控制台的**资产**中打开任一域名的所有权对话框，即可查看验证值。所有验证方式都使用同一个值。使用 HTML meta 标签时，只需填入 `=` 后面的部分。
+
+## 根域和子域
+
+验证时，选择发布证明的位置：
+
+- **根域（推荐）** ：`example.com`上的证明涵盖了`example.com`及其所有子域，例如`www.example.com`和`api.example.com` ，在此工作空间中。
+- **仅此域名**：`app.example.com`上的证明仅涵盖`app.example.com`。它不涵盖根域或其他子域。
+
+RedRound 首先在域本身上寻找证据。如果不存在，它将检查根域。根域是通过公共后缀列表确定的，因此对于`myname.github.io`等域， `github.io`被视为后缀。
+
+## 状态
+
+| 地位 | 意义 |
+| --- | --- |
+| **直接验证** | 有效证明已发布在此域上。 |
+| **由根域名覆盖** | 根域的有效证明涵盖了该域。 |
+| **未验证** | 没有找到有效证据。 |
+| **需要重新检查** | 之前的证明是有效的，但同一方法的最新检查没有通过。 |
+
+## 验证不做什么
+
+<Warning>
+  验证域不会将其添加到任何渗透测试中。每个渗透测试仅测试您选择的目标，并在提交时再次检查其域的所有权。
+</Warning>
+
+## 限制
+
+- 10 分钟内每个域最多可进行 10 次验证检查。
+- DNS 记录通过Cloudflare DNS 通过HTTPS读取。
+- 文件和元检查最多遵循四个重定向，仅针对同一根域下的地址，并且仅在默认HTTP和HTTPS端口上。

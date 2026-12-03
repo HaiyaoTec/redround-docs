@@ -1,11 +1,87 @@
 ---
-title: "Verifica della proprietà"
-sidebarTitle: "Verifica della proprietà"
-description: "Scegli un metodo per verificare la proprietà del dominio."
+title: "Panoramica sulla verifica della proprietà"
+sidebarTitle: "Panoramica"
+description: "Dimostra di possedere un dominio prima che RedRound lo testi. Scegli un metodo di verifica e segui la guida per il tuo provider o host DNS."
 ---
 
-RedRound verifica la proprietà del dominio prima di accettare ogni Pentest. Puoi usare DNS TXT, un file o un meta tag HTML. Una prova sul dominio radice può coprire i sottodomini.
+RedRound testa solo i domini che hai dimostrato di possedere. Pubblichi un valore di verifica sul dominio e RedRound lo controlla. Nulla viene testato finché la proprietà non viene verificata e la proprietà viene nuovamente controllata prima che ogni pentest venga accettato.
 
-Sono consentite al massimo 10 verifiche per dominio in 10 minuti. La verifica non aggiunge automaticamente il Target a un Pentest.
+## Metodi di verifica
 
-[Consulta la guida completa in inglese](/verification)
+<CardGroup cols={3}>
+  <Card title="Registro TXT DNS" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z" /></svg>} href="/it/verification/dns-txt">
+    Aggiungi un record TXT al tuo provider DNS. Funziona per qualsiasi dominio.
+  </Card>
+  <Card title="File di verifica" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z" /></svg>} href="/it/verification/verification-file">
+    Carica un file di testo sul tuo sito web.
+  </Card>
+  <Card title="Meta tag HTML" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" /></svg>} href="/it/verification/html-meta">
+    Aggiungi un meta tag alla tua home page.
+  </Card>
+</CardGroup>
+
+| Metodo | Dove pubblichi | Meglio quando |
+| --- | --- | --- |
+| [Registro TXT DNS](/it/verification/dns-txt) | Un record TXT sul dominio | Puoi modificare i DNS. Un record sul dominio principale copre i suoi sottodomini. |
+| [File di verifica](/it/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | È possibile caricare file sul server web. |
+| [Meta tag HTML](/it/verification/html-meta) | `<head>` di `https://<domain>/` | È possibile modificare il modello della home page. |
+
+## Guide per fornitore
+
+### Provider DNS
+
+| Fornitore | Metodo |
+| --- | --- |
+| [Cloudflare](/it/verification/cloudflare) | Registrazione DNS TXT |
+| [Amazon Route 53](/it/verification/route-53) | Registrazione DNS TXT |
+| [GoDaddy](/it/verification/godaddy) | Registrazione DNS TXT |
+| [Namecheap](/it/verification/namecheap) | Registrazione DNS TXT |
+
+### Hosting e server web
+
+| Piattaforma | Metodo |
+| --- | --- |
+| [Vercel](/it/verification/vercel) | File di registrazione o verifica DNS TXT |
+| [Netlify](/it/verification/netlify) | File di registrazione o verifica DNS TXT |
+| [Nginx](/it/verification/nginx) | File di verifica |
+| [WordPress (ospitato autonomamente)](/it/verification/wordpress) | Meta tag HTML o file di verifica |
+
+## Il valore di verifica
+
+Ogni area di lavoro ha un valore di verifica, in questo formato:
+
+```text
+redround-verification=<value>
+```
+
+Trova il tuo valore nella console, in **Asset**, nella finestra di dialogo della proprietà di qualsiasi dominio. Tutti i metodi utilizzano lo stesso valore. Il meta tag utilizza solo la parte dopo `=` .
+
+## Dominio root e sottodomini
+
+Una volta effettuata la verifica, scegli dove pubblicare la prova:
+
+- **Dominio principale (consigliato)**: una prova su `example.com` copre `example.com` e tutti i suoi sottodomini, come `www.example.com` e `api.example.com`, in questo spazio di lavoro.
+- **Solo questo dominio**: una prova su `app.example.com` copre solo `app.example.com`. Non copre il dominio principale o altri sottodomini.
+
+RedRound cerca prima la prova sul dominio stesso. Se non è presente, controlla il dominio principale. Il dominio principale viene determinato con l'elenco dei suffissi pubblici, quindi per un dominio come `myname.github.io`, `github.io` viene trattato come un suffisso.
+
+## Stati
+
+| Stato | Senso |
+| --- | --- |
+| **Verificato direttamente** | Una prova valida è pubblicata su questo dominio. |
+| **Coperto dal dominio radice** | Una prova valida sul dominio principale copre questo dominio. |
+| **Non verificato** | Non è stata trovata alcuna prova valida. |
+| **Da riverificare** | Una prova era valida in precedenza ma l'ultimo controllo dello stesso metodo non è stato superato. |
+
+## Cosa la verifica non fa
+
+<Warning>
+  La verifica di un dominio non lo aggiunge ad alcun pentest. Ogni pentest testa solo i target selezionati e verifica nuovamente la proprietà dei relativi domini al momento dell'invio.
+</Warning>
+
+## Limiti
+
+- Fino a 10 controlli di verifica per dominio in 10 minuti.
+- I record DNS vengono letti tramite Cloudflare DNS su HTTPS .
+- I controlli di file e meta seguono fino a quattro reindirizzamenti, solo verso indirizzi sotto lo stesso dominio principale e solo su porte HTTP e HTTPS predefinite.

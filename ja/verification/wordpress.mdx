@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "RedRound メタタグまたは検証ファイルを使用して、自己ホスト型 WordPress サイトを検証します。"
+---
+
+このガイドはセルフホスト型WordPressを対象としています。 WordPress.comでホストされているサイトは受け入れられません。 [サポートされていないターゲット](/ja/verification/unsupported-targets)を参照してください。
+
+<Tabs>
+  <Tab title="HTMLメタタグ">
+    <Steps>
+      <Step title="タグをコピーする">
+        **アセット**でドメインを開き、 **ドメインを検証** 、 **HTML meta**を選択し、タグをコピーします。
+      </Step>
+      <Step title="サイトヘッドに追加します">
+        WPCode などのサイト ヘッダーにコードを挿入するプラグインを使用し、ヘッダー セクションにタグを貼り付けます。または、子テーマの`header.php`の`<head>`内に追加します。
+      </Step>
+      <Step title="キャッシュをクリアする">
+        キャッシュ プラグインと CDN キャッシュをクリアして、ホームページが新しいHTMLを返すようにします。
+      </Step>
+      <Step title="確認する">
+        RedRound で**証拠を検証する**を選択します。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="検証ファイル">
+    <Steps>
+      <Step title="ファイルをアップロードする">
+        SFTP またはホストのファイル マネージャーを使用して、 WordPressルート ディレクトリ ( `wp-config.php`を含むフォルダー) に`.well-known`フォルダーを作成し、そこに`redround-verification.txt`をアップロードします。
+      </Step>
+      <Step title="確認する">
+        `https://<domain>/.well-known/redround-verification.txt`を開いて確認し、 RedRound で**証拠を検証する**を選択します。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 注意事項
+
+- SEO プラグインの検証フィールドは通常、特定の検索エンジンのみを受け入れ、RedRound タグを出力しません。代わりにヘッダー コード プラグインまたはテーマを使用してください。
+- 親テーマの`header.php`を編集すると、テーマの更新によって上書きされます。子テーマを使用します。
+- セキュリティ プラグインが隠しフォルダーをブロックする場合は、 `/.well-known/redround-verification.txt`を許可します。

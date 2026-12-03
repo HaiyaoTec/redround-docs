@@ -1,0 +1,42 @@
+---
+title: "Vercel"
+description: "使用 Vercel DNS 中的 DNS TXT 記錄或專案中的驗證檔案驗證 Vercel 提供服務的網域。"
+---
+
+您可以透過兩種方式驗證Vercel服務的網域。
+
+<Tabs>
+  <Tab title="DNS TXT 記錄">
+    如果網域使用Vercel的名稱伺服器，請使用此選項。否則，請在您的 DNS 提供者處新增記錄；請參閱[DNS TXT 記錄](/zh-hant/verification/dns-txt)。
+
+    <Steps>
+      <Step title="打開域名">
+        在Vercel儀表板中，開啟團隊的**網域**並選擇網域。
+      </Step>
+      <Step title="新增記錄">
+        新增類型為`TXT` 、名稱為`@`或子網域標籤以及值`redround-verification=<value>`的 DNS 記錄。
+      </Step>
+      <Step title="驗證">
+        返回 RedRound 並選擇**驗證證明** 。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="驗證文件">
+    <Steps>
+      <Step title="將文件新增至您的專案中">
+        將下載的檔案儲存為`public/.well-known/redround-verification.txt` 。 Vercel上的大多數框架（包括 Next.js）都提供網站根目錄下的`public`資料夾。
+      </Step>
+      <Step title="部署">
+        部署到您正在驗證的生產域。
+      </Step>
+      <Step title="驗證">
+        開啟`https://<domain>/.well-known/redround-verification.txt`確認，然後在 RedRound 中選擇**驗證證明** 。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 備註
+
+- 如果您的專案使用捕獲每個路徑的重寫或中間件，請確保`/.well-known/redround-verification.txt`仍傳回該檔案。
+- 每個網域都單獨檢查。預覽部署上的文件不會驗證生產域。

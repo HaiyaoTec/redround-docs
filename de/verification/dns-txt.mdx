@@ -1,0 +1,51 @@
+---
+title: "DNS-TXT-Eintrag"
+description: "Überprüfen Sie den Domänenbesitz, indem Sie bei Ihrem DNS-Anbieter einen RedRound TXT-Eintrag hinzufügen."
+---
+
+Fügen Sie einen TXT-Eintrag hinzu, der den Verifizierungswert Ihres Arbeitsbereichs enthält. Diese Methode funktioniert für jede Domäne und ein Eintrag in der Stammdomäne deckt alle ihre Unterdomänen ab.
+
+## Details aufzeichnen
+
+| Feld | Wert |
+| --- | --- |
+| **Typ** | `TXT` |
+| **Name** | `@` für die Stammdomäne oder die Unterdomänenbezeichnung, z. B. `app` für `app.example.com` |
+| **Wert** | `redround-verification=<value>` |
+| **TTL** | Die Standardeinstellung Ihres Anbieters oder 300 Sekunden |
+
+Die Konsole zeigt den genauen Namen und Wert mit Kopierschaltflächen an.
+
+## Schritte
+
+<Steps>
+  <Step title="Öffnen Sie den Eigentümerdialog">
+    Öffnen Sie in **Assets** die Domäne und wählen Sie **Domain verifizieren** aus. Wählen Sie aus, wo der Beweis veröffentlicht werden soll, und wählen Sie dann **DNS TXT** aus.
+  </Step>
+  <Step title="Fügen Sie den Datensatz hinzu">
+    Melden Sie sich bei Ihrem DNS-Anbieter an und fügen Sie einen TXT-Eintrag mit dem angezeigten Namen und Wert hinzu. Behalten Sie alle vorhandenen TXT-Einträge, wie z. B. SPF, bei.
+  </Step>
+  <Step title="Verifizieren">
+    Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus. Die meisten Anbieter veröffentlichen Datensätze innerhalb von Minuten. Manche dauern länger.
+  </Step>
+</Steps>
+
+## Überprüfen Sie die Aufzeichnung selbst
+
+```bash
+dig +short TXT example.com
+```
+
+Die Ausgabe muss eine Zeile mit Ihrem genauen Wert enthalten:
+
+```text
+"redround-verification=<value>"
+```
+
+## Notizen
+
+- Unter demselben Namen können mehrere TXT-Einträge vorhanden sein. RedRound akzeptiert den Beweis, wenn einer von ihnen genau übereinstimmt.
+- Wenn Ihr Anbieter die Domain automatisch zum Namen hinzufügt, geben Sie nur `@` oder die Subdomain-Bezeichnung ein, nicht die vollständige Domain.
+- Bewahren Sie die Aufzeichnung auf. RedRound prüft es vor jedem Pentest erneut.
+
+Anleitungen: [Cloudflare](/de/verification/cloudflare) · [Amazon Route 53](/de/verification/route-53) · [GoDaddy](/de/verification/godaddy) · [Namecheap](/de/verification/namecheap)

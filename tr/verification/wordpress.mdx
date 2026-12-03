@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "Kendi kendine barındırılan bir WordPress sitesini RedRound meta etiketi veya doğrulama dosyasıyla doğrulayın."
+---
+
+Bu kılavuz şirket içinde barındırılan WordPress içindir. WordPress.com'de barındırılan siteler kabul edilmez; bkz. [Desteklenmeyen hedefler](/tr/verification/unsupported-targets).
+
+<Tabs>
+  <Tab title="HTML meta etiketi">
+    <Steps>
+      <Step title="Etiketi kopyalayın">
+        **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi seçin, **HTML meta**'yi seçin ve etiketi kopyalayın.
+      </Step>
+      <Step title="Site başlığına ekleyin">
+        WPCode gibi site başlığına kod ekleyen bir eklenti kullanın ve etiketi başlık bölümüne yapıştırın. Alternatif olarak, onu alt temanızın `header.php` içindeki `<head>` içine ekleyin.
+      </Step>
+      <Step title="Önbellekleri temizle">
+        Ana sayfanın yeni HTML döndürmesi için önbellek eklentinizi ve CDN önbelleğini temizleyin.
+      </Step>
+      <Step title="Doğrulamak">
+        RedRound'de **Kanıtı doğrula**'yi seçin.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Doğrulama dosyası">
+    <Steps>
+      <Step title="Dosyayı yükle">
+        SFTP'yi veya ana makinenizin dosya yöneticisini kullanarak, WordPress kök dizininde (`wp-config.php` içeren klasör) bir `.well-known` klasörü oluşturun ve `redround-verification.txt`'yi bu klasöre yükleyin.
+      </Step>
+      <Step title="Doğrulamak">
+        Onaylamak için `https://<domain>/.well-known/redround-verification.txt`'yi açın, ardından RedRound'de **Kanıtı doğrula**'yi seçin.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notlar
+
+- SEO eklentilerindeki doğrulama alanları genellikle yalnızca belirli arama motorlarını kabul eder ve RedRound etiketinin çıktısını almaz. Bunun yerine bir başlık kodu eklentisi veya tema kullanın.
+- Bir ana temanın `header.php` düzenlemesinin üzerine tema güncellemeleri yazılır. Bir çocuk teması kullanın.
+- Bir güvenlik eklentisi gizli klasörleri engelliyorsa `/.well-known/redround-verification.txt`'ye izin verin.

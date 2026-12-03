@@ -1,0 +1,51 @@
+---
+title: "DNS TXT kaydı"
+description: "DNS sağlayıcınıza bir RedRound TXT kaydı ekleyerek alan adı sahipliğini doğrulayın."
+---
+
+Çalışma alanınızın doğrulama değerini içeren bir TXT kaydı ekleyin. Bu yöntem herhangi bir etki alanı için işe yarar ve kök etki alanındaki bir kayıt, tüm alt etki alanlarını kapsar.
+
+## Ayrıntıları kaydet
+
+| Alan | Değer |
+| --- | --- |
+| **Tür** | `TXT` |
+| **Ad** | Kök etki alanı için `@` veya `app.example.com` için `app` gibi alt etki alanı etiketi |
+| **Değer** | `redround-verification=<value>` |
+| **TTL** | Sağlayıcınızın varsayılan değeri veya 300 saniye |
+
+Konsol, kopyalama düğmeleriyle tam adı ve değeri gösterir.
+
+## Adımlar
+
+<Steps>
+  <Step title="Sahiplik iletişim kutusunu aç">
+    **Varlıklar**'de etki alanını açın ve **Alan adını doğrula**'yi seçin. Kanıtın nerede yayınlanacağını seçin ve ardından **DNS TXT** öğesini seçin.
+  </Step>
+  <Step title="Kaydı ekle">
+    DNS sağlayıcınızda oturum açın ve gösterilen ad ve değere sahip bir TXT kaydı ekleyin. SPF gibi mevcut TXT kayıtlarını saklayın.
+  </Step>
+  <Step title="Doğrulamak">
+    RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin. Çoğu sağlayıcı kayıtları birkaç dakika içinde yayınlar. Bazıları daha uzun sürüyor.
+  </Step>
+</Steps>
+
+## Kaydı kendiniz kontrol edin
+
+```bash
+dig +short TXT example.com
+```
+
+Çıktı, tam değerinizi içeren bir satır içermelidir:
+
+```text
+"redround-verification=<value>"
+```
+
+## Notlar
+
+- Aynı adda birden fazla TXT kaydı bulunabilir. RedRound, bunlardan herhangi birinin tam olarak eşleşmesi durumunda kanıtı kabul eder.
+- Sağlayıcınız alan adını otomatik olarak ada ekliyorsa tam alan adını değil, yalnızca `@` veya alt alan adı etiketini girin.
+- Kaydı yerinde tutun. RedRound her sızma testinden önce tekrar kontrol eder.
+
+Kılavuzlar: [Cloudflare](/tr/verification/cloudflare) · [Amazon Route 53](/tr/verification/route-53) · [GoDaddy](/tr/verification/godaddy) · [Namecheap](/tr/verification/namecheap)

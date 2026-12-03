@@ -1,11 +1,25 @@
 ---
 title: "Concetti fondamentali"
-sidebarTitle: "Concetti fondamentali"
-description: "Scopri gli oggetti principali e l’ambito di un Pentest."
+description: "Comprendere la relazione tra aree di lavoro, asset, target, applicazioni, pentest, report e retest."
 ---
 
-Workspace, Asset, Target, Application, Pentest, Report e Retest sono gli oggetti principali. Un Target è un dominio o URL registrato; un Asset raggruppa i Target per hostname; una Application è un raggruppamento facoltativo.
+I **target selezionati** definiscono l’ambito di un pentest. Gli asset raggruppano indirizzi correlati. Le applicazioni sono gruppi facoltativi di target dello stesso prodotto o sistema. Un pentest può includere target appartenenti a più asset e applicazioni.
 
-L’ambito di un Pentest è definito dai Target selezionati e dalle condizioni confermate. Le modifiche successive non cambiano un ambito accettato.
+| Oggetto | Di cosa si tratta |
+| --- | --- |
+| **Spazio di lavoro** | Contiene membri, target, Pentest, report e fatturazione. |
+| **Asset** | Raggruppa target per nome host. Il dominio root e il nome host `www` corrispondente condividono un asset. Altri sottodomini formano Asset separati. |
+| **Target** | Un dominio o URL registrato, ad esempio `example.com` o `https://api.example.com/v1/` . Ogni Target appartiene a un Asset. |
+| **Applicazione** | Un gruppo facoltativo di target che servono un prodotto o un sistema. Un Target può appartenere a più Applicazioni. |
+| **Ambito del test** | I Target selezionati, i loro indirizzi effettivi, una descrizione per ciascun Target, esclusioni e autorizzazioni. |
+| **Pentest** | Una richiesta di valutazione con ambito e parametri propri. Al momento dell'accettazione, RedRound conserva un'istantanea dell'ambito approvato. |
+| **Report** | I risultati pubblicati di un Pentest, con un report web e PDF dove l'accesso lo consente. Le revisioni creano nuove versioni. |
+| **Retest** | Verifica delle correzioni implementate per i risultati selezionati e le posizioni interessate da un report esistente. |
 
-[Consulta la guida completa in inglese](/core-concepts)
+## Ambito e autorizzazione
+
+- Verifica la proprietà dei domini effettivi prima di inviare un Pentest. Una prova del dominio root può coprire i suoi sottodomini. Vedi [Verifica della proprietà](/it/verification) .
+- RedRound valuta solo i target selezionati e autorizzati, entro la finestra di test e le esclusioni.
+- Le modifiche successive a una asset, a una destinazione o a un'applicazione lasciano invariato l'ambito accettato e il report pubblicato.
+
+Vedi [Crea un pentest](/it/core/pentests/test-scope) per i passaggi di invio.

@@ -1,0 +1,33 @@
+---
+title: "Namecheap"
+description: "Aggiungi il record TXT di verifica RedRound a un dominio che utilizza Namecheap BasicDNS o PremiumDNS."
+---
+
+Utilizza questa guida se il tuo dominio utilizza Namecheap BasicDNS o PremiumDNS.
+
+<Steps>
+  <Step title="Copia il record da RedRound">
+    In **Asset** , apri il dominio, seleziona **Verifica dominio** e scegli **DNS TXT** . Copia il nome e il valore del record.
+  </Step>
+  <Step title="Apri DNS avanzato">
+    Accedi a Namecheap , apri **Elenco dei domini** , seleziona **Maneggio** accanto al dominio e apri la scheda **DNS avanzato**.
+  </Step>
+  <Step title="Aggiungi il record">
+    Sotto **Record dell'ospite** , seleziona **Aggiungi nuovo record** › **Registrazione TXT** e inserisci:
+
+    | Campo | Valore |
+    | --- | --- |
+    | Ospite | `@` per il dominio principale o l'etichetta del sottodominio |
+    | Valore | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    Seleziona il segno di spunta per salvare.
+  </Step>
+  <Step title="Verificare">
+    Ritorna a RedRound e seleziona **Verifica la prova** .
+  </Step>
+</Steps>
+
+## Note
+
+Se **Server dei nomi** nella scheda **Dominio** è impostato su **DNS personalizzato**, Namecheap non fornisce il tuo DNS. Aggiungi il record presso il provider a cui appartengono tali server dei nomi.

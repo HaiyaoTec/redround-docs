@@ -1,0 +1,40 @@
+---
+title: "Hizmet hakları ve kullanım"
+description: "sızma testi kredilerinin nasıl rezerve edildiği, kullanıldığı ve serbest bırakıldığı ve mevcut kredilerinizi nerede göreceğiniz."
+---
+
+Standart planlar için **Ayarlar › Kullanım**, bu hizmet ayında kullanılabilen kredileri kaynağa göre, son kullanma tarihleriyle ve ayrılmış kredilerle birlikte gösterir. Sahipler, Yöneticiler ve Üyeler bunu görüntüleyebilir.
+
+## Kredi kaynakları
+
+| Kaynak | İmtiyazlı | Süresi doluyor |
+| --- | --- | --- |
+| **Abonelik** | Ödeme başarılı olduktan sonra hizmet ayı başına 2 | Hizmet ayının sonu |
+| **Özgür** | Etkinleştirmeden sonraki hizmet ayı başına 1 | Hizmet ayının sonu |
+| **Telafi** | Onaylanmış bir tazminat talebinden sonra | Onaylandıktan 30 gün sonra |
+
+## Bir kredi rezerve edildiğinde, kullanıldığında veya serbest bırakıldığında
+
+| Etkinlik | Krediye etkisi |
+| --- | --- |
+| Taslağı kaydetme veya düzenleme | Hiçbiri |
+| sızma testi kabul edildi | Rezerve |
+| Test başlıyor | Kullanılmış |
+| Test başlamadan önce iptal edildi, reddedildi veya başarısız oldu | Piyasaya sürülmüş |
+| Test başladıktan sonra durduruldu | Kullanılmış halde kalır |
+| Krediyle raporun kilidi açıldı | Kilit açma tamamlandığında kullanılır |
+
+Serbest bırakılan bir kredi orijinal son kullanma tarihini korur. İptal edip yeniden göndermek süreyi uzatmaz.
+
+## Kredi ne işe yaramaz?
+
+- Hedefleri Kaydetme veya Doğrulama
+- Uygulama Oluşturma
+- Tekrar Test İsteme
+- Halihazırda tam erişime sahip olan bir raporu okuma
+
+Bir pentest, ne kadar çok Hedef veya Varlık içerse de, bir kredi kullanır. Halihazırda kredi kapsamında olan bir raporun kilidinin açılması, ikinci bir raporun kullanılmasını gerektirmez.
+
+## Daha büyük kapsamlar
+
+Standart planlar kayıtlı Varlık veya Hedef sayısına göre fiyatlandırma yapmaz. Bir sızma testi 30'dan fazla benzersiz Varlıktan Hedefler içerdiğinde, RedRound bizimle iletişime geçmeniz için bir istem gösterir. Aynı Varlık üzerindeki birden fazla Hedef bir olarak sayılır ve bu sızma testinde yer almayan Varlıklar sayılmaz.

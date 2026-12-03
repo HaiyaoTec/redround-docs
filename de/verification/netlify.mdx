@@ -1,0 +1,41 @@
+---
+title: "Netlify"
+description: "Überprüfen Sie eine von Netlify bereitgestellte Domäne mit einem DNS-TXT-Eintrag in Netlify DNS oder einer Verifizierungsdatei in Ihrem Veröffentlichungsverzeichnis."
+---
+
+Sie können eine von Netlify bereitgestellte Domäne auf zwei Arten überprüfen.
+
+<Tabs>
+  <Tab title="DNS-TXT-Eintrag">
+    Verwenden Sie dies, wenn die Domäne Netlify DNS verwendet. Andernfalls fügen Sie den Eintrag bei Ihrem DNS-Anbieter hinzu; siehe [DNS-TXT-Eintrag](/de/verification/dns-txt) .
+
+    <Steps>
+      <Step title="Öffnen Sie die DNS-Einstellungen">
+        Gehen Sie in Netlify zu **Domänen**, wählen Sie die Domäne aus und öffnen Sie deren DNS-Einstellungen.
+      </Step>
+      <Step title="Fügen Sie den Datensatz hinzu">
+        Wählen Sie **Neuen Datensatz hinzufügen** aus. Wählen Sie den Typ `TXT`, geben Sie `@` oder die Bezeichnung der Subdomain als Namen und `redround-verification=<value>` als Wert ein.
+      </Step>
+      <Step title="Verifizieren">
+        Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Verifizierungsdatei">
+    <Steps>
+      <Step title="Fügen Sie die Datei Ihrer Site hinzu">
+        Platzieren Sie die heruntergeladene Datei unter `.well-known/redround-verification.txt` in Ihrem Veröffentlichungsverzeichnis. Legen Sie Frameworks mit einem statischen Ordner wie `public` oder `static` dort ab, damit der Build es kopiert.
+      </Step>
+      <Step title="Einsetzen">
+        Stellen Sie es in der Produktionsdomäne bereit, die Sie überprüfen.
+      </Step>
+      <Step title="Verifizieren">
+        Öffnen Sie `https://<domain>/.well-known/redround-verification.txt` zur Bestätigung und wählen Sie dann **Beweis prüfen** in RedRound aus.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notizen
+
+Netlify stellt eine vorhandene Datei bereit, bevor Umleitungsregeln angewendet werden, es sei denn, eine Regel wird mit `!` erzwungen. Wenn Sie eine erzwungene Catch-All-Regel verwenden, fügen Sie eine Ausnahme für die Verifizierungsdatei hinzu.

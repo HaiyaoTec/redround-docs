@@ -1,0 +1,40 @@
+---
+title: "Sécurité des données"
+description: "Où RedRound stocke vos données, comment les rapports, les preuves et les comptes de test sont protégés et qui peut y accéder."
+---
+
+## Où les données sont stockées
+
+RedRound s'exécute sur Cloudflare . Les bases de données et le stockage de fichiers sont créés dans la juridiction de Cloudflare aux États-Unis. Le traitement des données personnelles est décrit dans le [politique de confidentialité](https://redround.com/privacy-policy) .
+
+| Données | Stocké dans |
+| --- | --- |
+| Comptes, espaces de travail, cibles, pentests et métadonnées de rapport | Cloudflare D1 , juridiction américaine |
+| Contenu du rapport, preuves et fichiers PDF | Cloudflare R2 , juridiction américaine, stockage privé |
+
+## Rapports et preuves
+
+- Les rapports sont disponibles uniquement pour les membres de l'espace de travail, selon le niveau d'accès au rapport.
+- Les téléchargements de rapports et l'accès aux preuves nécessitent un membre de l'espace de travail connecté et disposant de l'accès au rapport approprié.
+- Les pages de rapport ne sont jamais mises en cache et ne sont pas indexées par les moteurs de recherche.
+- Les cookies, en-têtes d'autorisation et jetons en preuve sont masqués avant publication.
+- Les notifications par e-mail contiennent uniquement un bref résumé et un lien qui nécessite une connexion. Les détails de recherche et les fichiers PDF ne sont pas envoyés par e-mail.
+
+## Comptes de test
+
+Les informations de connexion que vous fournissez pour les tests sont cryptées avant le stockage. Ils sont utilisés uniquement pour tester la cible dans ce pentest et ne sont pas présentés au personnel d'assistance. Vous pouvez les remplacer ou les supprimer lors de la modification d'un brouillon. Après soumission, les détails sont en lecture seule.
+
+## Paiements
+
+Les détails du paiement sont traités par Stripe. RedRound ne reçoit ni ne stocke les numéros de carte.
+
+## Fournisseurs de services
+
+| Fournisseur | But |
+| --- | --- |
+| Cloudflare | Hébergement, base de données, stockage de fichiers et DNS |
+| Stripe | Paiements, abonnements et factures |
+| Resend | E-mail transactionnel |
+| Google | Connectez-vous, uniquement si vous choisissez la connexion Google |
+
+Les analyses sur le site Web public ne se chargent qu'avec votre consentement, si nécessaire. La console et les pages de connexion ne chargent pas de balises analytiques ou publicitaires.

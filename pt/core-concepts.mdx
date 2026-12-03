@@ -1,11 +1,25 @@
 ---
-title: "Conceitos principais"
-sidebarTitle: "Conceitos principais"
-description: "Conheça os objetos principais e o âmbito de um Pentest."
+title: "Conceitos fundamentais"
+description: "Perceba como os espaços de trabalho, assets, alvos, aplicações, pentests, relatórios e retestes se relacionam."
 ---
 
-Workspace, Asset, Target, Application, Pentest, Report e Retest são os objetos principais. Um Target é um domínio ou URL registado; um Asset agrupa Targets pelo nome de anfitrião; uma Application é um agrupamento opcional.
+Os **alvos que seleciona** definem o âmbito de um pentest. Os ativos agrupam endereços relacionados. As aplicações são grupos opcionais de alvos que pertencem ao mesmo produto ou sistema. Um pentest pode incluir alvos de vários ativos e aplicações.
 
-O âmbito de um Pentest é definido pelos Targets selecionados e pelas condições confirmadas. Alterações posteriores não alteram um âmbito aceite.
+| Objeto | O que é |
+| --- | --- |
+| **Espaço de trabalho** | Mantém os seus membros, alvos, pentests, relatórios e faturação. |
+| **Ativo** | Grupos de alvos por nome de host. O domínio raiz e o seu nome de host `www` correspondente partilham um Ativo. Outros subdomínios formam ativos separados. |
+| **Alvo** | Um domínio ou URL registado, como `example.com` ou `https://api.example.com/v1/` . Cada Alvo pertence a um Ativo. |
+| **Aplicação** | Um grupo opcional de alvos que servem um produto ou sistema. Um Alvo pode pertencer a várias Aplicações. |
+| **Âmbito do teste** | Os alvos selecionados, os seus endereços reais, uma descrição para cada alvo, exclusões e autorização. |
+| **Pentest** | Um pedido de avaliação com âmbito e parâmetros próprios. Na aceitação, RedRound mantém um instantâneo do âmbito aprovado. |
+| **Relatório** | Os resultados publicados de um Pentest, com relatório web e PDF onde o seu acesso o permitir. As revisões criam novas versões. |
+| **Reteste** | Verificação de correções implantadas para descobertas selecionadas e locais afetados de um relatório existente. |
 
-[Consultar a referência completa em inglês](/core-concepts)
+## Âmbito e autorização
+
+- Verifique a propriedade dos domínios reais antes de enviar um Pentest. Uma prova de domínio raiz pode cobrir os seus subdomínios. Consulte [Verificação de propriedade](/pt/verification).
+- O RedRound avalia apenas os alvos que selecciona e autoriza, dentro da sua janela de teste e exclusões.
+- As edições posteriores num Ativo, Alvo ou Aplicação deixam o âmbito aceite e o relatório publicado inalterados.
+
+Consulte [Criar um pentest](/pt/core/pentests/test-scope) para obter os passos de envio.

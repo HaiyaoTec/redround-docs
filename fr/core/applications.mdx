@@ -1,0 +1,50 @@
+---
+title: "Applications"
+description: "Organisez éventuellement les cibles d'un produit ou d'un système dans une application."
+---
+
+Un **Application** est un produit ou un système qui répond à un objectif commercial, tel qu'une boutique en ligne, un portail client ou un produit SaaS avec son API . Utilisez des applications lorsque le regroupement vous aide à trouver et à gérer des cibles associées. Vous pouvez créer un Pentest directement à partir de cibles sélectionnées sur des actifs ou des applications.
+
+## Ce qui appartient à une seule application
+
+Liez les Cibles qui composent un même produit, par exemple :
+
+- L'avant, tel que `https://shop.example.com/`
+- Sa zone d'administration, telle que `https://example.com/admin`
+- Le API qui le sert, comme le `https://api.example.com/v1/`
+
+Ces cibles peuvent provenir de différents actifs. Pour chaque cible, décrivez son objectif dans cette application.
+
+Conservez des produits séparés dans des applications distinctes, même s'ils partagent une entreprise, un domaine racine, un système de connexion ou un back-end. Sélectionnez les cibles exactes que vous souhaitez inclure chaque fois que vous créez un Pentest.
+
+<Tip>
+  Si `/shop/` et `/support/` sur le même domaine servent deux produits différents, enregistrez-les en tant que deux cibles URL et associez chacune à sa propre application.
+</Tip>
+
+## Créer une application
+
+<Steps>
+  <Step title="Candidatures ouvertes">
+    Accédez à **Applications** et sélectionnez **Ajouter une application** .
+  </Step>
+  <Step title="Décrivez-le">
+    Entrez un nom et une brève description de ce que fait le produit.
+  </Step>
+  <Step title="Cibles de lien">
+    Sélectionnez les cibles enregistrées et entrez le but de chacune. Définissez éventuellement une cible principale et une URL principale.
+  </Step>
+</Steps>
+
+Les nouvelles cibles ne sont jamais ajoutées automatiquement à une application. Liez-les vous-même lorsqu'ils en font partie.
+
+## Réutiliser un Pentest antérieur
+
+Ouvrez le Pentest précédent et sélectionnez **Dupliquer le pentest** lorsqu'il est disponible. Examinez les cibles, les descriptions et les paramètres préremplis avant de soumettre la nouvelle demande. Ajoutez de nouveaux détails sur le compte de test si nécessaire.
+
+## Lorsqu'une cible change
+
+Si vous modifiez l'adresse d'une cible liée, le lien est marqué pour révision. Ouvrez l'application et confirmez le lien vers la nouvelle adresse. Vérifiez l'adresse mise à jour et sa vérification de propriété avant de l'inclure dans un nouveau Pentest.
+
+## Des portées plus grandes
+
+Un pentest qui sélectionne des cibles parmi plus de 30 actifs uniques affiche une invite pour nous contacter. Plusieurs cibles sur le même actif comptent une fois. Pour plus de détails sur la façon dont la portée est comptabilisée, voir [Crédits et utilisation](/fr/account-billing/plans/usage#des-portées-plus-grandes) .

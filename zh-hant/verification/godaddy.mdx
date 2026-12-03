@@ -1,0 +1,34 @@
+---
+title: "GoDaddy"
+description: "將 RedRound 驗證 TXT 記錄新增至使用 GoDaddy DNS 的網域。"
+---
+
+如果您的網域使用GoDaddy的名稱伺服器，請使用本指南。
+
+<Steps>
+  <Step title="從 RedRound 複製記錄">
+    在**資產**中，開啟網域，選擇**驗證網域名稱** ，然後選擇**DNS TXT** 。複製記錄名稱和值。
+  </Step>
+  <Step title="開放DNS管理">
+    登入GoDaddy ，開啟**網域組合** ，選擇網域，然後開啟**域名系統** 。
+  </Step>
+  <Step title="新增記錄">
+    選擇**新增記錄**並輸入：
+
+    | 欄位 | 價值 |
+    | --- | --- |
+    | 類型 | `TXT` |
+    | 姓名 | `@`為根域，或子域標籤 |
+    | 價值 | `redround-verification=<value>` |
+    | TTL | 預設 |
+
+    選擇**儲存**。
+  </Step>
+  <Step title="驗證">
+    返回 RedRound 並選擇**驗證證明** 。 GoDaddy變更可能需要長達一個小時才會出現。
+  </Step>
+</Steps>
+
+## 備註
+
+如果您的網域是透過GoDaddy註冊的，但使用其他 DNS 提供者（例如Cloudflare ），請改為在該提供者處新增記錄。

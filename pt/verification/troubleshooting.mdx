@@ -1,0 +1,45 @@
+---
+title: "Verificação de resolução de problemas"
+description: "Porque é que uma verificação de propriedade não foi aprovada e como corrigir cada mensagem de erro."
+---
+
+Quando uma verificação não é aprovada, a caixa de diálogo de propriedade mostra o motivo e, quando disponível, o valor encontrado.
+
+## Mensagens de erro
+
+| Mensagem | Causa | Corrigir |
+| --- | --- | --- |
+| A prova não foi encontrada ou não corresponde. | O registo, ficheiro ou etiqueta existe, mas não contém o valor exato ou não foi encontrado. | Copie o valor novamente da consola. Remova espaços ou aspas extra. |
+| Não foi possível pesquisar os registos DNS. | Um erro temporário de pesquisa DNS. | Tente novamente num minuto. |
+| Não foi possível encontrar o domínio no DNS. | O domínio não resolve. | Verifique se o domínio tem um registo A, AAAA ou CNAME. |
+| O domínio aponta para um endereço ao qual não nos ligamos. | O domínio é resolvido para um endereço privado, local ou reservado. | Verifique com um registo DNS TXT. |
+| A página redireciona para um endereço que não seguimos. | Um redireccionamento vai para outro domínio raiz, uma porta não padrão ou mais de quatro vezes. | Veicule o ficheiro ou tag sem redirecionar para outro domínio. |
+| O domínio não respondeu a tempo. | O servidor não respondeu. | Verifique se o site está online e tente novamente. |
+| Não foi possível ligar ao domínio. | A ligação falhou. | Verifique as regras de firewall que podem bloquear as verificações RedRound. |
+| A página é demasiado grande para ser lida. | O ficheiro tem mais de 4 KB ou a página inicial tem mais de 256 KB. | Utilize o método DNS TXT ou reduza o tamanho da resposta. |
+| A página respondeu com o estado *código* . | O servidor retornou um estado diferente de `200` . | Certifique-se de que o endereço devolve `200` sem login. |
+| O ficheiro ainda não está lá: o caminho responde 404. | O ficheiro não está em `/.well-known/redround-verification.txt` . | Verifique o nome da pasta, incluindo o ponto de partida. |
+| Muitas tentativas de verificação. | Mais de 10 verificações de domínio em 10 minutos. | Aguarde 10 minutos. |
+
+## Alterações de DNS ainda não visíveis
+
+Os fornecedores de DNS podem demorar entre alguns minutos a algumas horas para publicar as alterações. Verifique com:
+
+```bash
+dig +short TXT example.com @1.1.1.1
+```
+
+RedRound utiliza DNS Cloudflare sobre HTTPS ( 1.1.1.1 ), pelo que este comando mostra o que RedRound vê.
+
+## É necessário verificar novamente
+
+**Nova verificação necessária** significa que uma prova que era válida anteriormente não passou a última verificação com o mesmo método. Causas comuns:
+
+- O registo, ficheiro ou etiqueta foi removido durante uma alteração de site ou DNS.
+- O domínio foi movido para outro fornecedor de DNS e o registo não foi copiado.
+
+Publique novamente a prova e seleccione **Voltar a verificar propriedade** . Se uma prova feita com um método diferente ainda for válida, continuará em vigor.
+
+## Uma verificação foi interrompida
+
+Se a caixa de diálogo mostrar que a última verificação foi interrompida, tente novamente. Uma verificação interrompida não substitui as provas existentes.

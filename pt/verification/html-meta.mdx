@@ -1,0 +1,41 @@
+---
+title: "Metatag HTML"
+description: "Verifique a propriedade do domínio adicionando uma meta tag RedRound ao cabeçalho da sua página inicial."
+---
+
+Adicione uma meta tag ao `<head>` da página inicial do domínio.
+
+## Etiqueta
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>` é o valor de verificação do seu espaço de trabalho sem o prefixo `redround-verification=`. A consola mostra a etiqueta completa com um botão de cópia.
+
+## Passos
+
+<Steps>
+  <Step title="Copie a etiqueta">
+    Em **Ativos** , abra o domínio, seleccione **Verificar domínio** e escolha **HTML meta** .
+  </Step>
+  <Step title="Adicione-o à página inicial">
+    Cole a etiqueta dentro de `<head>` da página veiculada em `https://<domain>/` .
+  </Step>
+  <Step title="Verificar">
+    Publique a alteração e selecione **Verifique a prova** em RedRound .
+  </Step>
+</Steps>
+
+## Requisitos
+
+- A etiqueta deve estar no elemento `<head>` do HTML devolvido pelo servidor. As tags adicionadas posteriormente por JavaScript não são vistas.
+- As tags dentro de comentários, scripts ou `<body>` são ignoradas.
+- A página inicial deve responder com o estado HTTP `200` , após um máximo de quatro redireccionamentos dentro do mesmo domínio raiz.
+- A página pode ter um máximo de 256 KB.
+
+## Verifique você mesmo a etiqueta
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

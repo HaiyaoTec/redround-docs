@@ -1,0 +1,79 @@
+---
+title: "Bir raporu okumak"
+description: "RedRound raporunun nasıl düzenlendiği, her bulgunun ne içerdiği ve kapsam, önem derecesi ve versiyonların nasıl okunacağı."
+---
+
+Her rapor yayınlanmadan önce bir güvenlik araştırmacısı tarafından incelenir. Web raporu ve PDF, sızma testi gönderildiğinde seçilen rapor dilini kullanır. Başka bir Sahip veya Yönetici Yeniden Test talep etse bile, revizyonlar ve yeniden test sonuçları aynı dili kullanır. Konsol dilini değiştirmek bir raporu çevirmez. Kanıtlar ve müşteri tarafından sağlanan metinler orijinal dillerini korur.
+
+## Rapor sekmeleri
+
+| Sekme | İçindekiler |
+| --- | --- |
+| **Genel bakış** | Teslimat özeti, önem derecesine göre bulgular, öncelikli düzeltmeler ve kapsam sınırları. |
+| **Bulgular** | Tüm bulgular önem derecesine göre sıralanmıştır. Tüm ayrıntıları için bir tanesini açın. |
+| **Kapsam ve kapsam durumu** | Her Hedef için kabul edilen kapsam anlık görüntüsü ve kapsamı. |
+| **Yeniden testler** | Uygunluğu, talebin son tarihini ve yayınlanan sonuçları yeniden test edin. |
+| **Sürümler** | Rapordaki düzeltmeler ve revizyonlar. |
+
+## Rapor bölümleri
+
+PDF şu sırayı takip eder:
+
+1. **Kapak ve teslimat ayrıntıları** : rapor numarası, sızma testi numarası, sürüm, yayın tarihi ve gerçek test tarihleri.
+2. **Yönetici özeti** : onaylanmış sonuçlar, iş etkisi, önem dağılımı, öncelikli eylemler ve kapsam sınırları.
+3. **Kapsam, yöntem ve sınırlar** : seçilen Hedefler ve URL'ler, yollar ve hariç tutulanlar, planlanan pencere ve gerçek test süresi ve Hedef başına kapsam.
+4. **Bulgular** : bulgu başına bir giriş.
+5. **Düzeltme öncelikleri** : öncelik sırasına göre her biri bir veya daha fazla bulguyla bağlantılı eylemleri düzeltin.
+6. **İlişkileri bulma** (varsa): doğrulanan bulguların nasıl bir araya geldiği.
+7. **Teknik gözlemler** (varsa): bulgu olmayan, gözlemlenen bileşenler ve versiyonlar.
+8. **Revizyon geçmişi ve bildirimler** .
+
+## Şiddet
+
+RedRound dört bulgu önem düzeyi kullanır: Kritik, Yüksek, Orta ve Düşük. Teknik gözlemler ve bağlamsal notların ayrı bir bulgu ciddiyeti yoktur ve bulgu sayısını artırmaz.
+
+| Şiddet | Anlam |
+| --- | --- |
+| **Kritik** | Derhal müdahale edilmesi gereken doğrudan, ciddi etki. |
+| **Yüksek** | Derhal düzeltilmesi gereken önemli etki. |
+| **Orta** | Belirli koşullar altında anlamlı etki. |
+| **Düşük** | Sınırlı etki. |
+
+Önem derecesi yalnızca renk olarak değil, her zaman metin olarak gösterilir. CVSS puanı verildiğinde bir referanstır. Nihai önem derecesi ve herhangi bir ayarlama nedeni, RedRound'yi inceleyen kişi tarafından onaylanır.
+
+## Her bulgunun içeriği
+
+- **Tanılama** : rapor, başlık ve tür içerisinde sabit kalan bir bulgu kimliği.
+- **Derecelendirme** : önem derecesi, bunun nedeni, isteğe bağlı CVSS sürümü, puan ve vektör, CWE ve OWASP kategorisi.
+- **Etkilenen yerler** : etki alanı veya URL, yol, yöntem ve parametreyle birlikte bir veya daha fazla Hedef.
+- **Sorun ve etki** : Sorunun ne olduğu, onaylanmış etkisi ve potansiyel etkisi.
+- **Kanıt** : numaralandırılmış ekran görüntüleri, metinler, istekler ve yanıtlar. Çerezler, yetkilendirme başlıkları ve belirteçler maskelenir.
+- **Üreme** : adımlar ve beklenen ve gerçek sonuçlar.
+- **İyileştirme** : neyin değiştirileceği ve düzeltmenin nasıl onaylanacağı.
+- **Referanslar** .
+
+Bir bulgu birden fazla konumu etkileyebilir. Hala rapor toplamında bir bulgu olarak sayılıyor.
+
+## Kapsam
+
+**Kapsam ve kapsam durumu** sekmesi kapsamdaki her Hedefi sonucuyla birlikte listeler: kapsanan, kısmen kapsanan veya kapsanmayan ve herhangi bir boşluğun nedeni. Yüzde yerine "4 Hedef: 3'ü kapsandı, 1'i kısmen kapsandı" gibi bir sayım gösterilir.
+
+## Hiçbir bulgu doğrulanmadığında
+
+Doğrulanmış bulguların yer almadığı bir raporda şunlar belirtiliyor:
+
+> Bu sızma testinin kararlaştırılan kapsamı ve test koşulları kapsamında hiçbir güvenlik açığı doğrulanmadı.
+
+Kapsam sınırları bu bildirimin yanında listelenmiştir. Bu beyan yalnızca bu sızma testinin kapsamı ve test koşulları için geçerlidir ve uygulamanın sertifikasyonu değildir.
+
+## Bulguları yönetin ve geri bildirimleri bildirin
+
+Kimliğe, başlığa veya etkilenen konuma göre arama yapmak ve önem derecesine göre filtrelemek için **Bulgular** sekmesini kullanın. Bir Sahip veya Yönetici tedavi durumunu güncelleyebilir. Tedavi durumu, iyileştirmenizi Yeniden Test ile doğrulanan sonuçtan ayrı olarak kaydeder.
+
+Gerçek bir hatayı işaretlemek, önem derecesi incelemesi istemek veya başka geri bildirimler göndermek için rapor menüsündeki **Rapor geri bildirimi**'yi kullanın. RedRound bir düzeltmeyi onaylarsa yeni bir rapor sürümü yayınlar.
+
+## Sürümler
+
+Yayınlanan bir sürümün üzerine hiçbir zaman yazılmaz. RedRound bir raporu düzeltirse, bunun nedeni ve etkilenen bulgularla birlikte yeni bir sürüm yayınlar. Yaptığınız düzeltmeler, rapor düzenlenerek değil, [Yeniden testler](/tr/core/reports/retests) aracılığıyla kaydedilir.
+
+Raporda **PDF oluşturuluyor** gösteriliyorsa web raporu kullanılabilir durumda kalır. **PDF kullanılamıyor** görünüyorsa rapor kimliği ve sürümüyle birlikte destek ekibiyle iletişime geçin.

@@ -1,0 +1,33 @@
+---
+title: "Namecheap"
+description: "RedRound 検証 TXT レコードを、Namecheap BasicDNS または PremiumDNS を使用するドメインに追加します。"
+---
+
+ドメインでNamecheap BasicDNS または PremiumDNS を使用している場合は、このガイドを使用してください。
+
+<Steps>
+  <Step title="RedRound からレコードをコピーします">
+    **アセット**でドメインを開き、 **ドメインを検証**を選択し、 **DNS TXT**を選択します。レコード名と値をコピーします。
+  </Step>
+  <Step title="アドバンスト DNS を開く">
+    Namecheapにサインインし、 **ドメインリスト**を開き、ドメインの横にある**管理**を選択して、 **高度なDNS**タブを開きます。
+  </Step>
+  <Step title="レコードを追加する">
+    **ホストレコード**で、 **新しいレコードの追加** › **TXTレコード**を選択し、次のように入力します。
+
+    | 分野 | 価値 |
+    | --- | --- |
+    | ホスト | ルート ドメインまたはサブドメイン ラベルの場合は`@` |
+    | 価値 | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    チェックマークを選択して保存します。
+  </Step>
+  <Step title="確認する">
+    RedRound に戻り、 **証拠を検証する**を選択します。
+  </Step>
+</Steps>
+
+## 注意事項
+
+[**ドメイン**] タブの**ネームサーバー**が**カスタムDNS**に設定されている場合、Namecheapは DNS にサービスを提供しません。ネームサーバーが属するプロバイダーにレコードを追加します。

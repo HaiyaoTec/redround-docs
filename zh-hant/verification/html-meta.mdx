@@ -1,0 +1,41 @@
+---
+title: "HTML meta 標籤"
+description: "透過將 RedRound 元標記新增至主頁的標題來驗證網域所有權。"
+---
+
+將元標記新增至網域首頁的`<head>`中。
+
+## 標籤
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>`是您工作空間的驗證值，不含`redround-verification=`前綴。控制台顯示帶有複製按鈕的完整標籤。
+
+## 步驟
+
+<Steps>
+  <Step title="複製標籤">
+    在**資產**中，開啟網域，選擇**驗證網域名稱** ，然後選擇**HTML meta** 。
+  </Step>
+  <Step title="將其新增至主頁">
+    將標籤貼到`https://<domain>/`所服務的頁面的`<head>`內。
+  </Step>
+  <Step title="驗證">
+    發布更改，然後在 RedRound 中選擇**驗證證明** 。
+  </Step>
+</Steps>
+
+## 要求
+
+- 此標記必須位於伺服器傳回的HTML的`<head>`元素中。後面由 JavaScript 新增的標籤不會被看到。
+- 註解、腳本或`<body>`內的標籤將被忽略。
+- 在同一根域內最多進行四次重定向後，主頁必須以HTTP狀態`200`進行回應。
+- 該頁面最多可為 256 KB。
+
+## 自己檢查標籤
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

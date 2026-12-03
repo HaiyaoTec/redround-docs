@@ -1,0 +1,49 @@
+---
+title: "Nginx"
+description: "Servez le fichier de vérification RedRound à partir d'un serveur Web Nginx."
+---
+
+Servez le fichier de vérification à `/.well-known/redround-verification.txt` .
+
+## Option 1 : placer le fichier à la racine Web
+
+Si Nginx sert des fichiers statiques à partir d'un répertoire `root`, créez-y le dossier et le fichier :
+
+```bash
+sudo mkdir -p /var/www/example.com/.well-known
+sudo cp redround-verification.txt /var/www/example.com/.well-known/
+```
+
+Remplacez `/var/www/example.com` par le `root` de votre bloc `server`.
+
+## Option 2 : ajouter un bloc d'emplacement
+
+Si le site est un proxy pour un serveur d'applications, ajoutez un emplacement qui sert directement le fichier. À l'intérieur du bloc `server` pour le domaine :
+
+```nginx
+location = /.well-known/redround-verification.txt {
+    alias /etc/nginx/redround/redround-verification.txt;
+    default_type text/plain;
+}
+```
+
+Copiez ensuite le fichier et rechargez Nginx :
+
+```bash
+sudo mkdir -p /etc/nginx/redround
+sudo cp redround-verification.txt /etc/nginx/redround/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+## Vérifier
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+La réponse doit être `200` avec votre valeur sur la première ligne. Sélectionnez ensuite **Vérifier la preuve** dans RedRound .
+
+## Remarques
+
+- Ajoutez l'emplacement au bloc `server` pour chaque domaine que vous vérifiez de cette manière, y compris le bloc serveur HTTPS.
+- Si une règle refuse les chemins commençant par un point, tels que `location ~ /\. { deny all; }` , placez l'emplacement de correspondance exacte au-dessus ou excluez `.well-known` .

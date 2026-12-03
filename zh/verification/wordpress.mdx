@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "使用 RedRound 元标记或验证文件验证自托管 WordPress 网站。"
+---
+
+本指南适用于自托管WordPress 。不接受WordPress.com上托管的网站；见[不支持的目标](/zh/verification/unsupported-targets)。
+
+<Tabs>
+  <Tab title="HTML 元标记">
+    <Steps>
+      <Step title="复制标签">
+        在**资产**中，打开域，选择**验证域名** ，选择**HTML meta** ，然后复制标签。
+      </Step>
+      <Step title="添加到站点头部">
+        使用将代码插入站点标头的插件（例如 WPCode），并将标签粘贴到标头部分。或者，将其添加到子主题的`header.php`中的`<head>`内。
+      </Step>
+      <Step title="清除缓存">
+        清除缓存插件和任何 CDN 缓存，以便主页返回新的HTML 。
+      </Step>
+      <Step title="验证">
+        在 RedRound 中选择**验证证明**。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="验证文件">
+    <Steps>
+      <Step title="上传文件">
+        使用 SFTP 或主机的文件管理器，在WordPress根目录（包含`wp-config.php`的文件夹）中创建一个`.well-known`文件夹，并将`redround-verification.txt`上传到其中。
+      </Step>
+      <Step title="验证">
+        打开`https://<domain>/.well-known/redround-verification.txt`确认，然后在 RedRound 中选择**验证证明** 。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 备注
+
+- SEO插件中的验证字段通常只接受特定的搜索引擎，并且不输出 RedRound 标签。请改用标头代码插件或主题。
+- 编辑父主题的`header.php`会被主题更新覆盖。使用儿童主题。
+- 如果安全插件阻止隐藏文件夹，请允许`/.well-known/redround-verification.txt` 。

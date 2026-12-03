@@ -1,0 +1,45 @@
+---
+title: "Risoluzione dei problemi di verifica"
+description: "Perché un controllo della proprietà non è stato superato e come correggere ciascun messaggio di errore."
+---
+
+Quando un controllo non viene superato, la finestra di dialogo della proprietà mostra il motivo e, se disponibile, il valore trovato.
+
+## Messaggi di errore
+
+| Messaggio | Causa | Aggiustare |
+| --- | --- | --- |
+| La prova non è stata trovata o non corrisponde. | Il record, file o tag esiste ma non contiene il valore esatto oppure non è stato trovato. | Copia nuovamente il valore dalla console. Rimuovi spazi o virgolette extra. |
+| Non è stato possibile cercare i record DNS. | Un errore temporaneo di ricerca DNS. | Riprova tra un minuto. |
+| Non siamo riusciti a trovare il dominio nel DNS. | Il dominio non si risolve. | Verifica che il dominio abbia un record A, AAAA o CNAME. |
+| Il dominio punta a un indirizzo a cui non ci colleghiamo. | Il dominio si risolve in un indirizzo privato, locale o riservato. | Verificare invece con un record DNS TXT. |
+| La pagina reindirizza a un indirizzo che non seguiamo. | Un reindirizzamento va a un altro dominio root, a una porta non predefinita o più di quattro volte. | Servi il file o il tag senza reindirizzare a un altro dominio. |
+| Il dominio non ha risposto in tempo. | Il server non ha risposto. | Verifica che il sito sia online, quindi riprova. |
+| Non è stato possibile connettersi al dominio. | La connessione non è riuscita. | Controlla le regole del firewall che potrebbero bloccare i controlli di RedRound. |
+| La pagina è troppo grande per essere letta. | Il file supera i 4 KB o la home page supera i 256 KB. | Utilizza il metodo DNS TXT o riduci la dimensione della risposta. |
+| La pagina ha risposto con lo stato *codice* . | Il server ha restituito uno stato diverso da `200` . | Assicurati che l'indirizzo restituisca `200` senza effettuare il login. |
+| Il file non c'è ancora: il percorso risponde 404. | Il file non è in `/.well-known/redround-verification.txt` . | Controlla il nome della cartella, incluso il punto iniziale. |
+| Troppi tentativi di verifica. | Più di 10 controlli del dominio in 10 minuti. | Aspetta 10 minuti. |
+
+## Le modifiche DNS non sono ancora visibili
+
+I provider DNS possono impiegare da pochi minuti ad alcune ore per pubblicare le modifiche. Verificare con:
+
+```bash
+dig +short TXT example.com @1.1.1.1
+```
+
+RedRound utilizza il DNS Cloudflare su HTTPS ( 1.1.1.1 ), quindi questo comando mostra ciò che vede RedRound.
+
+## Necessario ricontrollo
+
+**Da riverificare** significa che una prova valida prima non ha superato l'ultimo controllo con lo stesso metodo. Cause comuni:
+
+- Il record, file o tag è stato rimosso durante una modifica del sito o del DNS.
+- Il dominio è stato spostato su un altro provider DNS e il record non è stato copiato.
+
+Pubblica nuovamente la prova e seleziona **Riverifica proprietà** . Se una prova fatta con un metodo diverso è ancora valida, rimane in vigore.
+
+## Un controllo è stato interrotto
+
+Se la finestra di dialogo mostra che l'ultimo controllo è stato interrotto, riprovare. Un controllo interrotto non sostituisce le prove esistenti.

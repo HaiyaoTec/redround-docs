@@ -1,0 +1,33 @@
+---
+title: "Namecheap"
+description: "将 RedRound 验证 TXT 记录添加到使用 Namecheap BasicDNS 或 PremiumDNS 的域。"
+---
+
+如果您的域使用Namecheap BasicDNS 或 PremiumDNS，请使用本指南。
+
+<Steps>
+  <Step title="从 RedRound 复制记录">
+    在**资产**中，打开域，选择**验证域名** ，然后选择**DNS TXT** 。复制记录名称和值。
+  </Step>
+  <Step title="打开高级 DNS">
+    登录Namecheap ，打开**域名列表** ，选择域旁边的**管理** ，然后打开**高级DNS**选项卡。
+  </Step>
+  <Step title="添加记录">
+    在**主持人记录**下，选择**添加新记录** › **TXT记录**并输入：
+
+    | 字段 | 价值 |
+    | --- | --- |
+    | 主持人 | `@`为根域，或子域标签 |
+    | 价值 | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    选择复选标记以保存。
+  </Step>
+  <Step title="验证">
+    返回到 RedRound 并选择**验证证明** 。
+  </Step>
+</Steps>
+
+## 备注
+
+如果**域名**选项卡上的**名称服务器**设置为**自定义DNS** ，则Namecheap不会为您的 DNS 提供服务。在这些名称服务器所属的提供商处添加记录。

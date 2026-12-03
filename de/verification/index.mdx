@@ -1,11 +1,87 @@
 ---
-title: "Eigentumsprüfung"
-sidebarTitle: "Eigentumsprüfung"
-description: "Eine Methode zur Prüfung der Domain-Inhaberschaft wählen."
+title: "Übersicht über die Eigentumsüberprüfung"
+sidebarTitle: "Überblick"
+description: "Beweisen Sie, dass Sie eine Domain besitzen, bevor RedRound sie testet. Wählen Sie eine Verifizierungsmethode und folgen Sie der Anleitung Ihres DNS-Anbieters oder Hosts."
 ---
 
-RedRound prüft die Domain-Inhaberschaft vor jeder Annahme eines Pentests. Verwenden Sie DNS-TXT, eine Datei oder ein HTML-Meta-Tag. Eine Root-Domain-Prüfung kann Subdomains abdecken.
+RedRound testet nur Domains, die Sie nachweislich besitzen. Sie veröffentlichen einen Verifizierungswert auf der Domain und RedRound überprüft ihn. Es wird nichts getestet, bis der Besitz verifiziert ist, und der Besitz wird erneut überprüft, bevor jeder Pentest akzeptiert wird.
 
-Pro Domain sind höchstens 10 Prüfungen in 10 Minuten möglich. Die Prüfung fügt kein Target automatisch zu einem Pentest hinzu.
+## Überprüfungsmethoden
 
-[Ausführliche Referenz auf Englisch lesen](/verification)
+<CardGroup cols={3}>
+  <Card title="DNS-TXT-Eintrag" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z" /></svg>} href="/de/verification/dns-txt">
+    Fügen Sie einen TXT-Eintrag bei Ihrem DNS-Anbieter hinzu. Funktioniert für jede Domain.
+  </Card>
+  <Card title="Verifizierungsdatei" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z" /></svg>} href="/de/verification/verification-file">
+    Laden Sie eine Textdatei auf Ihre Website hoch.
+  </Card>
+  <Card title="HTML-Meta-Tag" icon={<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" /></svg>} href="/de/verification/html-meta">
+    Fügen Sie Ihrer Homepage ein Meta-Tag hinzu.
+  </Card>
+</CardGroup>
+
+| Verfahren | Wo Sie veröffentlichen | Am besten, wenn |
+| --- | --- | --- |
+| [DNS-TXT-Eintrag](/de/verification/dns-txt) | Ein TXT-Eintrag in der Domäne | Sie können DNS bearbeiten. Ein Eintrag in der Stammdomäne deckt deren Unterdomänen ab. |
+| [Verifizierungsdatei](/de/verification/verification-file) | `https://<domain>/.well-known/redround-verification.txt` | Sie können Dateien auf den Webserver hochladen. |
+| [HTML-Meta-Tag](/de/verification/html-meta) | `<head>` von `https://<domain>/` | Sie können die Homepage-Vorlage bearbeiten. |
+
+## Anleitungen nach Anbieter
+
+### DNS-Anbieter
+
+| Anbieter | Verfahren |
+| --- | --- |
+| [Cloudflare](/de/verification/cloudflare) | DNS TXT-Datensatz |
+| [Amazon Route 53](/de/verification/route-53) | DNS TXT-Datensatz |
+| [GoDaddy](/de/verification/godaddy) | DNS TXT-Datensatz |
+| [Namecheap](/de/verification/namecheap) | DNS TXT-Datensatz |
+
+### Hosting und Webserver
+
+| Plattform | Verfahren |
+| --- | --- |
+| [Vercel](/de/verification/vercel) | DNS TXT-Datensatz oder Verifizierungsdatei |
+| [Netlify](/de/verification/netlify) | DNS TXT-Datensatz oder Verifizierungsdatei |
+| [Nginx](/de/verification/nginx) | Verifizierungsdatei |
+| [WordPress (selbst gehostet)](/de/verification/wordpress) | HTML-Meta-Tag oder Verifizierungsdatei |
+
+## Der Verifizierungswert
+
+Jeder Arbeitsbereich verfügt über einen Verifizierungswert in dieser Form:
+
+```text
+redround-verification=<value>
+```
+
+Finden Sie Ihren Wert in der Konsole unter **Assets** im Eigentümerdialogfeld einer beliebigen Domäne. Alle Methoden verwenden denselben Wert. Das Meta-Tag verwendet nur den Teil nach `=` .
+
+## Root-Domain und Subdomains
+
+Wählen Sie bei der Überprüfung aus, wo der Nachweis veröffentlicht werden soll:
+
+- **Root-Domain (empfohlen)**: Ein Beweis für `example.com` deckt `example.com` und alle seine Unterdomänen wie `www.example.com` und `api.example.com` in diesem Arbeitsbereich ab.
+- **Nur diese Domain**: Ein Beweis für `app.example.com` deckt nur `app.example.com` ab. Die Root-Domain oder andere Subdomains werden nicht abgedeckt.
+
+RedRound sucht zunächst auf der Domain selbst nach dem Beweis. Wenn es nicht vorhanden ist, überprüft es die Stammdomäne. Die Stammdomäne wird mit der öffentlichen Suffixliste bestimmt, sodass `github.io` für eine Domäne wie `myname.github.io` als Suffix behandelt wird.
+
+## Status
+
+| Status | Bedeutung |
+| --- | --- |
+| **Direkt verifiziert** | Auf dieser Domain ist ein gültiger Nachweis veröffentlicht. |
+| **Durch Hauptdomain abgedeckt** | Ein gültiger Nachweis auf der Stammdomäne deckt diese Domäne ab. |
+| **Nicht verifiziert** | Es wurde kein gültiger Beweis gefunden. |
+| **Erneute Prüfung erforderlich** | Ein Beweis war zuvor gültig, aber die letzte Prüfung derselben Methode war nicht erfolgreich. |
+
+## Was die Überprüfung nicht tut
+
+<Warning>
+  Durch die Überprüfung einer Domain wird diese keinem Pentest hinzugefügt. Bei jedem Pentest werden nur die von Ihnen ausgewählten Ziele getestet und bei der Übermittlung erneut der Besitz ihrer Domänen überprüft.
+</Warning>
+
+## Grenzen
+
+- Bis zu 10 Verifizierungsprüfungen pro Domain in 10 Minuten.
+- DNS-Einträge werden über Cloudflare DNS über HTTPS gelesen.
+- Datei- und Metaprüfungen folgen bis zu vier Weiterleitungen, nur an Adressen unter derselben Stammdomäne und nur an den Standardports HTTP und HTTPS.

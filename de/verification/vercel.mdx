@@ -1,0 +1,42 @@
+---
+title: "Vercel"
+description: "Überprüfen Sie eine von Vercel bereitgestellte Domäne mit einem DNS-TXT-Eintrag in Vercel DNS oder einer Verifizierungsdatei in Ihrem Projekt."
+---
+
+Sie können eine von Vercel bereitgestellte Domäne auf zwei Arten überprüfen.
+
+<Tabs>
+  <Tab title="DNS-TXT-Eintrag">
+    Verwenden Sie dies, wenn die Domäne die Nameserver von Vercel verwendet. Andernfalls fügen Sie den Eintrag bei Ihrem DNS-Anbieter hinzu; siehe [DNS-TXT-Eintrag](/de/verification/dns-txt) .
+
+    <Steps>
+      <Step title="Öffnen Sie die Domäne">
+        Öffnen Sie im Vercel-Dashboard das **Domänen** Ihres Teams und wählen Sie die Domäne aus.
+      </Step>
+      <Step title="Fügen Sie den Datensatz hinzu">
+        Fügen Sie einen DNS-Eintrag mit dem Typ `TXT`, dem Namen `@` oder der Subdomänenbezeichnung und dem Wert `redround-verification=<value>` hinzu.
+      </Step>
+      <Step title="Verifizieren">
+        Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Verifizierungsdatei">
+    <Steps>
+      <Step title="Fügen Sie die Datei Ihrem Projekt hinzu">
+        Speichern Sie die heruntergeladene Datei unter dem Namen `public/.well-known/redround-verification.txt`. Die meisten Frameworks auf Vercel, einschließlich Next.js, stellen den `public`-Ordner im Stammverzeichnis der Site bereit.
+      </Step>
+      <Step title="Einsetzen">
+        Stellen Sie es in der Produktionsdomäne bereit, die Sie überprüfen.
+      </Step>
+      <Step title="Verifizieren">
+        Öffnen Sie `https://<domain>/.well-known/redround-verification.txt` zur Bestätigung und wählen Sie dann **Beweis prüfen** in RedRound aus.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notizen
+
+- Wenn Ihr Projekt Rewrites oder Middleware verwendet, die jeden Pfad abfängt, stellen Sie sicher, dass `/.well-known/redround-verification.txt` die Datei weiterhin zurückgibt.
+- Jede Domain wird separat geprüft. Eine Datei in einer Vorschaubereitstellung überprüft die Produktionsdomäne nicht.

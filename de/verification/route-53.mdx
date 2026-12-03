@@ -1,0 +1,35 @@
+---
+title: "Amazon Route 53"
+description: "Fügen Sie den RedRound-Verifizierungs-TXT-Eintrag zu einer Domäne hinzu, die in einer öffentlich gehosteten Amazon Route 53-Zone gehostet wird."
+---
+
+Verwenden Sie diese Anleitung, wenn das DNS Ihrer Domäne eine öffentlich gehostete Zone in Amazon Route 53 ist.
+
+<Steps>
+  <Step title="Kopieren Sie den Datensatz von RedRound">
+    Öffnen Sie in **Assets** die Domäne, wählen Sie **Domain verifizieren** und anschließend **DNS TXT** aus. Kopieren Sie den Datensatzwert.
+  </Step>
+  <Step title="Öffnen Sie die gehostete Zone">
+    Gehen Sie in der AWS-Konsole zu **Route 53** › **Gehostete Zonen** und wählen Sie die öffentlich gehostete Zone für Ihre Domäne aus.
+  </Step>
+  <Step title="Erstellen Sie den Datensatz">
+    Wählen Sie **Datensatz erstellen** und geben Sie Folgendes ein:
+
+    | Feld | Wert |
+    | --- | --- |
+    | Namen aufzeichnen | Lassen Sie das Feld für die Stammdomäne leer oder geben Sie die Subdomänenbezeichnung ein |
+    | Datensatztyp | `TXT` |
+    | Wert | `"redround-verification=<value>"` |
+    | TTL | `300` |
+
+    Wählen Sie **Erstellen Sie Datensätze** aus.
+  </Step>
+  <Step title="Verifizieren">
+    Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus.
+  </Step>
+</Steps>
+
+## Notizen
+
+- Route 53 erfordert TXT-Werte in doppelten Anführungszeichen.
+- Wenn für denselben Namen bereits ein TXT-Datensatz vorhanden ist, bearbeiten Sie ihn und fügen Sie den RedRound-Wert in einer neuen Zeile hinzu, anstatt einen zweiten Datensatz zu erstellen. Route 53 erlaubt nur einen Datensatz pro Name und Typ.

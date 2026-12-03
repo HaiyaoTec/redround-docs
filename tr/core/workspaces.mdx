@@ -1,0 +1,58 @@
+---
+title: "Çalışma alanları"
+description: "Çalışma alanlarının Hedeflerinizi, sızma testlerinizi, raporlarınızı, üyelerinizi ve faturalarınızı nasıl tuttuğu ve Sahiplerin, Yöneticilerin ve Üyelerin neler yapabileceği."
+---
+
+Bir çalışma alanı Varlıkları ve Hedefleri, sahiplik doğrulama kayıtlarını, Uygulamaları, Sızma Testlerini, raporları, faturalandırmayı ve çalışma alanı üyeliğini içerir. Giriş bilgileriniz bir çalışma alanına değil, size aittir.
+
+## Çalışma alanlarına sahip olma ve çalışma alanlarına katılma
+
+- Her kullanıcı bir çalışma alanına sahip olabilir. Kaydolmak onu yaratır ve siz onun sahibi olursunuz.
+- Davet yoluyla diğer çalışma alanlarına katılabilirsiniz. Birden fazla üyeye aitseniz konsolun sol üst kısmındaki menüden bunlar arasında geçiş yapın.
+- Önce davetle katıldıysanız daha sonra **Profil**'den kendi çalışma alanınızı oluşturabilirsiniz.
+
+## Roller
+
+Her çalışma alanının tam olarak bir **Sahip** vardır. Birden fazla **Yönetici** ve **Üyeler** olabilir. Üyeler, çalışma alanının iş verilerine yalnızca okuma erişimine sahiptir. Rapor erişimi ve saklama sınırları tüm roller için geçerlidir.
+
+| Aksiyon | Sahip | Yönetici | Üye |
+| --- | --- | --- | --- |
+| Varlıkları, Uygulamaları, sızma testleri, Yeniden Testleri, raporları ve bulguları görüntüleyin | Erişime göre | Erişime göre | Erişime göre |
+| Hedefleri ekleyin, düzenleyin, arşivleyin veya geri yükleyin; Uygulamaları yönetmek; alanları doğrula | Evet | Evet | HAYIR |
+| sızma testi taslaklarını oluşturun, düzenleyin, gönderin veya atın | Evet | Evet | HAYIR |
+| Bir Sızma Testi veya Yeniden Testi duraklatın, devam ettirin, iptal edin veya durdurun | Görev durumuna göre | Görev durumuna göre | HAYIR |
+| Yeniden Test isteyin, bulgu tedavisini güncelleyin, rapor geri bildirimi gönderin | Erişime göre | Erişime göre | HAYIR |
+| Aboneliği ve kullanımı görüntüleyin | Evet | Evet | Evet |
+| Faturalandırmayı, ödeme yöntemlerini ve faturaları yönetin; ödeme yapmak | Evet | Evet | HAYIR |
+| Abonelik veya tazminat kredileri veya ödemeyle raporların kilidini açın | Evet | Evet | HAYIR |
+| Raporları sil | Evet | Evet | HAYIR |
+| Üyeleri davet edin veya kaldırın | Evet | Evet | HAYIR |
+| Yöneticileri davet edin veya kaldırın, rolleri değiştirin, sahipliği aktarın | Evet | HAYIR | HAYIR |
+| Çalışma alanını yeniden adlandırın | Evet | Evet | HAYIR |
+| Çalışma alanını sil | Evet | HAYIR | HAYIR |
+| Çalışma alanını terk edin | Önce sahipliği aktarın | Evet | Evet |
+
+Profil, oturum açma, dil ve saat dilimi ayarları kişisel hesaba aittir.
+
+## Üyeler ve davetler
+
+Sahipler ve Yöneticiler kişileri **Ayarlar › Üyeler** adresinden e-postayla davet eder. Davet iletişim kutusu, göndermeden önce her rolü açıklar. Üye varsayılan olarak seçilir; yalnızca Sahip Yönetici'yi seçebilir.
+
+- Davet linki 7 gün süreyle geçerlidir ve bir kez kullanılabilir.
+- Davet edilen kişinin kabul etmesi için davet edilen e-posta adresiyle oturum açması veya kaydolması gerekir.
+- Bir çalışma alanında aynı anda en fazla 20 bekleyen davetiye bulunabilir.
+- Sahipler, bekleyen davetleri geri çekebilir ve Yönetici ve Üye rollerini yönetebilir. Yöneticiler Üye davetlerini geri çekebilir ve Üyeleri kaldırabilir ancak diğer Yöneticileri yönetemez.
+- Verilen rol davetle birlikte kaydedilir ve kabul edildiğinde uygulanır.
+- Sahipler, sahipliği henüz bir çalışma alanına sahip olmayan mevcut bir Yöneticiye veya Üyeye aktarabilir. Eski Sahip salt okunur Üye olur.
+- Rol değişiklikleri sonraki sunucu isteklerinde etkili olur; eski bir sayfa, sürüm düşürme sonrasında yazma izinlerini koruyamaz.
+
+Ayrılan veya çıkarılan üye, erişimini anında kaybeder. Ekledikleri hedefler ve gönderdikleri sızma testleri çalışma alanında kalır. Yetkilendirme kayıtları, her bir sızma testi için yetki veren kişinin e-posta adresini tutar.
+
+## Bir çalışma alanını silme
+
+Bir çalışma alanını yalnızca sahibi **Ayarlar › Çalışma alanı**'den silebilir. Silmeden önce:
+
+1. Yenilemeyi iptal edin ve etkin aboneliğin sona ermesini bekleyin.
+2. Aktif Sızma Testlerinin ve Yeniden Testlerin bitmesini bekleyin.
+
+Silme işlemi anında etkili olur ve geri alınamaz. Tüm üyeler erişimi kaybeder ve RedRound rapor içeriğinin, kanıtların ve PDF'lerin silinmesini planlar. RedRound'nin tutması gereken kayıtlar için bkz. [Veri saklama](/tr/account-billing/security/data-retention).

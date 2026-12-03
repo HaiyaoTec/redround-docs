@@ -1,0 +1,69 @@
+---
+title: "Ativos e alvos"
+description: "Registe os domínios e URLs que pretende testar, compreenda como os Targets são agrupados em Ativos e gerencie-os ao longo do tempo."
+---
+
+Um **Alvo** é um domínio ou URL específico que regista. Grupos RedRound Alvos que partilham um host num **Ativo** . Você adiciona alvos; Os ativos são criados para si.
+
+## Endereços suportados
+
+| Morada | Aceito | Exemplo |
+| --- | --- | --- |
+| Domínio ou subdomínio | Sim, como alvo de nome de host | `example.com`, `app.example.com` |
+| URL HTTP ou HTTPS num domínio | Sim, como URL de alvo | `https://example.com/admin`, `https://api.example.com/v1/` |
+| Endereço IPv4 ou IPv6, intervalo de IP ou URL com um endereço IP | Não | `203.0.113.10`, `https://203.0.113.10/` |
+| URL contendo um nome de utilizador ou palavra-passe | Não | `https://user:pass@example.com/` |
+| Site numa plataforma hospedada | Não | Ver [Alvos não suportados](/pt/verification/unsupported-targets) |
+
+Um URL Target mantém o seu protocolo, porta, caminho, consulta e fragmento tal como são introduzidos. O registo de um URL não regista outros caminhos ou serviços no mesmo host.
+
+## Como os alvos são agrupados em ativos
+
+- `example.com` e `www.example.com` pertencem ao mesmo Activo. Ambos os endereços são mantidos e cada um deve ser acompanhado de um comprovativo de propriedade válido. Uma prova de domínio raiz pode cobrir ambos.
+- Todos os outros subdomínios são um ativo separado. `api.example.com` e `app.example.com` são dois ativos.
+- Protocolos, portas e caminhos diferentes no mesmo host são alvos diferentes no mesmo ativo.
+- Os hosts não são agrupados por endereço IP. Dois domínios que resolvem para o mesmo IP permanecem em ativos separados.
+
+Os seguintes registos produzem 2 Ativos e 6 Alvos:
+
+| Alvo | Tipo | Ativo |
+| --- | --- | --- |
+| `example.com` | Nome do host | `example.com` |
+| `https://example.com/` | URL | `example.com` |
+| `https://www.example.com/admin` | URL | `example.com` |
+| `https://example.com:8443/` | URL | `example.com` |
+| `https://api.example.com/v1/` | URL | `api.example.com` |
+| `https://api.example.com/v2/` | URL | `api.example.com` |
+
+## Adicionar alvos
+
+<Steps>
+  <Step title="Ativos abertos">
+    Na consola, vá para **Ativos** e selecione **Adicionar alvo** .
+  </Step>
+  <Step title="Introduza o endereço">
+    Introduza um domínio ou URL. Para adicionar vários de uma só vez, importe um ficheiro de texto com um endereço por linha.
+  </Step>
+  <Step title="Verifique a propriedade">
+    Se o domínio ainda não tiver sido verificado, avance para [verificação de propriedade](/pt/verification) . Um domínio que já esteja coberto por uma prova existente é reutilizado.
+  </Step>
+</Steps>
+
+Se introduzir um endereço que já esteja registado no espaço de trabalho, o RedRound mostra o Alvo existente em vez de criar um duplicado.
+
+## Visualizações
+
+**Ativos** tem duas visualizações:
+
+- **Grupos de ativos** mostra cada ativo com os seus alvos por baixo. Utilize-o para ver o que possui em cada host.
+- **Todos os alvos** lista todos os alvos. Utilize-o para encontrar uma entrada específica.
+
+Cada linha mostra o endereço, o tipo, o ativo, o estado da propriedade, as aplicações ligadas e um menu com detalhes, verificação, edição, ligação a uma aplicação e arquivo.
+
+## Editar e arquivar
+
+- **Editar uma descrição** não altera nenhum âmbito.
+- **Alterando um endereço** preserva o endereço anterior nos escopos e relatórios aceites. Verifique a propriedade do endereço atualizado e reveja todos os links de aplicações afetados.
+- **Arquivamento** um alvo ou ativo impede que seja utilizado em novos pentests. Não cancela pentests aceites, restaura créditos usados ​​ou exclui relatórios. Pode restaurar itens arquivados.
+
+Os pentests aceites e os relatórios publicados mantêm sempre os endereços e o âmbito com que foram aceites.

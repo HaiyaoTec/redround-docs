@@ -1,0 +1,51 @@
+---
+title: "Enregistrement DNS TXT"
+description: "Vérifiez la propriété du domaine en ajoutant un enregistrement RedRound TXT auprès de votre fournisseur DNS."
+---
+
+Ajoutez un enregistrement TXT contenant la valeur de vérification de votre espace de travail. Cette méthode fonctionne pour n'importe quel domaine et un enregistrement sur le domaine racine couvre tous ses sous-domaines.
+
+## Enregistrer les détails
+
+| Champ | Valeur |
+| --- | --- |
+| **Type** | `TXT` |
+| **Nom** | `@` pour le domaine racine ou l'étiquette du sous-domaine, telle que `app` pour `app.example.com` |
+| **Valeur** | `redround-verification=<value>` |
+| **Durée de vie** | La valeur par défaut de votre fournisseur, ou 300 secondes |
+
+La console affiche le nom et la valeur exacts avec des boutons de copie.
+
+## Mesures
+
+<Steps>
+  <Step title="Ouvrir la boîte de dialogue de propriété">
+    Dans **Actifs** , ouvrez le domaine et sélectionnez **Vérifier le domaine** . Choisissez où publier la preuve, puis choisissez **DNS TXT** .
+  </Step>
+  <Step title="Ajouter l'enregistrement">
+    Connectez-vous à votre fournisseur DNS et ajoutez un enregistrement TXT avec le nom et la valeur affichés. Conservez tous les enregistrements TXT existants, tels que SPF.
+  </Step>
+  <Step title="Vérifier">
+    Revenez à RedRound et sélectionnez **Vérifier la preuve** . La plupart des fournisseurs publient des enregistrements en quelques minutes. Certains prennent plus de temps.
+  </Step>
+</Steps>
+
+## Vérifiez vous-même le dossier
+
+```bash
+dig +short TXT example.com
+```
+
+Le résultat doit inclure une ligne avec votre valeur exacte :
+
+```text
+"redround-verification=<value>"
+```
+
+## Remarques
+
+- Plusieurs enregistrements TXT peuvent exister sous le même nom. RedRound accepte la preuve si l'une d'entre elles correspond exactement.
+- Si votre fournisseur ajoute automatiquement le domaine au nom, saisissez uniquement `@` ou l'étiquette du sous-domaine, et non le domaine complet.
+- Gardez le dossier en place. RedRound le vérifie à nouveau avant chaque pentest.
+
+Guides : [Cloudflare](/fr/verification/cloudflare) · [Amazon Route 53](/fr/verification/route-53) · [GoDaddy](/fr/verification/godaddy) · [Namecheap](/fr/verification/namecheap)

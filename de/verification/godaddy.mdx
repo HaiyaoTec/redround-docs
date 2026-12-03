@@ -1,0 +1,34 @@
+---
+title: "GoDaddy"
+description: "Fügen Sie den RedRound-Verifizierungs-TXT-Eintrag zu einer Domain hinzu, die GoDaddy DNS verwendet."
+---
+
+Verwenden Sie diese Anleitung, wenn Ihre Domain die Nameserver von GoDaddy verwendet.
+
+<Steps>
+  <Step title="Kopieren Sie den Datensatz von RedRound">
+    Öffnen Sie in **Assets** die Domäne, wählen Sie **Domain verifizieren** und dann **DNS TXT** aus. Kopieren Sie den Datensatznamen und -wert.
+  </Step>
+  <Step title="Öffnen Sie die DNS-Verwaltung">
+    Melden Sie sich bei GoDaddy an, öffnen Sie Ihr **Domain-Portfolio**, wählen Sie die Domäne aus und öffnen Sie **DNS**.
+  </Step>
+  <Step title="Fügen Sie den Datensatz hinzu">
+    Wählen Sie **Neuen Datensatz hinzufügen** und geben Sie Folgendes ein:
+
+    | Feld | Wert |
+    | --- | --- |
+    | Typ | `TXT` |
+    | Name | `@` für die Stammdomäne oder die Unterdomänenbezeichnung |
+    | Wert | `redround-verification=<value>` |
+    | TTL | Standard |
+
+    Wählen Sie **Speichern** aus.
+  </Step>
+  <Step title="Verifizieren">
+    Kehren Sie zu RedRound zurück und wählen Sie **Beweis prüfen** aus. Es kann bis zu einer Stunde dauern, bis GoDaddy-Änderungen angezeigt werden.
+  </Step>
+</Steps>
+
+## Notizen
+
+Wenn Ihre Domain bei GoDaddy registriert ist, aber einen anderen DNS-Anbieter wie Cloudflare verwendet, fügen Sie den Eintrag stattdessen bei diesem Anbieter hinzu.

@@ -1,0 +1,33 @@
+---
+title: "Namecheap"
+description: "Agregue el registro TXT de verificación de RedRound a un dominio que utilice Namecheap BasicDNS o PremiumDNS."
+---
+
+Utilice esta guía si su dominio utiliza Namecheap BasicDNS o PremiumDNS.
+
+<Steps>
+  <Step title="Copiar el registro de RedRound">
+    En **Activos**, abra el dominio, seleccione **Verificar dominio** y elija **DNS TXT**. Copie el nombre y el valor del registro.
+  </Step>
+  <Step title="Abrir DNS avanzado">
+    Inicie sesión en Namecheap, abra **Lista de dominios**, seleccione **Administrar** junto al dominio y abra la pestaña **DNS avanzado**.
+  </Step>
+  <Step title="Agregar el registro">
+    En **Registros de anfitrión**, seleccione **Agregar nuevo registro** › **Registro TXT** e ingrese:
+
+    | Campo | Valor |
+    | --- | --- |
+    | Anfitrión | `@` para el dominio raíz o la etiqueta del subdominio |
+    | Valor | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    Seleccione la marca de verificación para guardar.
+  </Step>
+  <Step title="Verificar">
+    Regrese a RedRound y seleccione **Verificar prueba**.
+  </Step>
+</Steps>
+
+## Notas
+
+Si **Servidores de nombres** en la pestaña **Dominio** está configurado en **DNS personalizado**, Namecheap no sirve su DNS. Agregue el registro en el proveedor al que pertenecen esos servidores de nombres.

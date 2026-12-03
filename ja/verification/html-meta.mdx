@@ -1,0 +1,41 @@
+---
+title: "HTMLメタタグ"
+description: "ホームページの先頭に RedRound メタ タグを追加して、ドメインの所有権を確認します。"
+---
+
+ドメインのホームページの`<head>`にメタ タグを追加します。
+
+## タグ
+
+```html
+<meta name="redround-verification" content="<value>">
+```
+
+`<value>`は、`redround-verification=`プレフィックスを除いたワークスペースの検証値です。コンソールには、コピー ボタンが付いた完全なタグが表示されます。
+
+## ステップ
+
+<Steps>
+  <Step title="タグをコピーする">
+    **アセット**でドメインを開き、 **ドメインを検証**を選択し、 **HTML meta**を選択します。
+  </Step>
+  <Step title="ホームページに追加します">
+    `https://<domain>/`で提供されるページの`<head>`内にタグを貼り付けます。
+  </Step>
+  <Step title="確認する">
+    変更を公開し、 RedRound で**証拠を検証する**を選択します。
+  </Step>
+</Steps>
+
+## 要件
+
+- タグは、サーバーから返されたHTMLの`<head>`要素内にある必要があります。 JavaScript によって後から追加されたタグは表示されません。
+- コメント、スクリプト、または`<body>`内のタグは無視されます。
+- ホーム ページは、同じルート ドメイン内で最大 4 回のリダイレクトの後、 HTTPステータス`200`で応答する必要があります。
+- ページは最大 256 KB まで可能です。
+
+## 自分でタグを確認してください
+
+```bash
+curl -s https://example.com/ | grep -i redround-verification
+```

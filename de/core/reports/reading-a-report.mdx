@@ -1,0 +1,79 @@
+---
+title: "Einen Bericht lesen"
+description: "Wie ein RedRound-Bericht organisiert ist, was jeder Befund enthält und wie Abdeckung, Schweregrad und Versionen gelesen werden."
+---
+
+Jeder Bericht wird vor seiner Veröffentlichung von einem Sicherheitsforscher überprüft. Der Webbericht und PDF verwenden die Berichtssprache, die bei der Übermittlung des Pentests ausgewählt wurde. Überarbeitungen und erneute Testergebnisse verwenden dieselbe Sprache, auch wenn ein anderer Eigentümer oder Administrator den erneuten Test anfordert. Durch das Ändern der Konsolensprache wird ein Bericht nicht übersetzt. Beweise und vom Kunden bereitgestellte Texte behalten ihre Originalsprache.
+
+## Berichtsregisterkarten
+
+| Tab | Inhalt |
+| --- | --- |
+| **Übersicht** | Lieferzusammenfassung, Ergebnisse nach Schweregrad, Prioritätskorrekturen und Abdeckungsgrenzen. |
+| **Feststellungen** | Alle Befunde, sortiert nach Schweregrad. Öffnen Sie eines, um alle Einzelheiten zu erfahren. |
+| **Umfang & Abdeckung** | Der akzeptierte Bereichs-Snapshot und die Abdeckung für jedes Ziel. |
+| **Nachtests** | Berechtigung zur erneuten Prüfung, Antragsfrist und veröffentlichte Ergebnisse. |
+| **Versionen** | Korrekturen und Überarbeitungen des Berichts. |
+
+## Berichtsabschnitte
+
+Der PDF folgt dieser Reihenfolge:
+
+1. **Angaben zum Bezug und zur Lieferung**: Berichtsnummer, Pentestnummer, Version, Veröffentlichungsdatum und tatsächliche Testdaten.
+2. **Zusammenfassung**: bestätigte Ergebnisse, geschäftliche Auswirkungen, Schweregradverteilung, vorrangige Maßnahmen und Abdeckungsgrenzen.
+3. **Umfang, Methode und Grenzen**: ausgewählte Ziele und URLs, Pfade und Ausschlüsse, das geplante Fenster und die tatsächliche Testzeit sowie Abdeckung pro Ziel.
+4. **Feststellungen**: ein Eintrag pro Befund.
+5. **Behebungsprioritäten**: Korrekturaktionen, die jeweils mit einem oder mehreren Ergebnissen verknüpft sind, in der Reihenfolge ihrer Priorität.
+6. **Beziehungen finden** (falls zutreffend): wie bestätigte Ergebnisse kombiniert werden.
+7. **Technische Beobachtungen** (falls zutreffend): Beobachtete Komponenten und Versionen, die keine Ergebnisse sind.
+8. **Revisionshistorie und Aussagen** .
+
+## Schwere
+
+RedRound verwendet vier Schweregrade für Befunde: Kritisch, Hoch, Mittel und Niedrig. Technische Beobachtungen und Kontextnotizen haben keinen gesonderten Befundschweregrad und erhöhen die Befundanzahl nicht.
+
+| Schwere | Bedeutung |
+| --- | --- |
+| **Kritisch** | Direkte, schwerwiegende Auswirkung, die sofortiges Handeln erfordert. |
+| **Hoch** | Erhebliche Auswirkungen, die umgehend behoben werden sollten. |
+| **Mittel** | Bedeutende Wirkung unter bestimmten Bedingungen. |
+| **Niedrig** | Begrenzte Wirkung. |
+
+Der Schweregrad wird immer als Text angezeigt, nicht nur als Farbe. Ein CVSS-Score ist, wenn er angegeben wird, eine Referenz. Der endgültige Schweregrad und etwaige Anpassungsgründe werden vom Prüfer von RedRound bestätigt.
+
+## Was jeder Befund enthält
+
+- **Identifikation**: eine Ergebnis-ID, die im Bericht, Titel und Typ stabil bleibt.
+- **Bewertung**: Schweregrad, Grund dafür, optionale CVSS-Version, Bewertung und Vektor, CWE und OWASP-Kategorie.
+- **Betroffene Orte**: ein oder mehrere Ziele mit der Domäne oder URL, dem Pfad, der Methode und dem Parameter.
+- **Problem und Auswirkungen**: Was ist das Problem, seine bestätigten Auswirkungen und seine möglichen Auswirkungen.
+- **Beweis**: nummerierte Screenshots, Text sowie Anfragen und Antworten. Cookies, Autorisierungsheader und Token werden maskiert.
+- **Reproduktion**: die Schritte sowie erwartete und tatsächliche Ergebnisse.
+- **Sanierung**: Was zu ändern ist und wie die Fehlerbehebung bestätigt wird.
+- **Referenzen** .
+
+Ein Befund kann mehrere Standorte betreffen. Es zählt immer noch als ein Befund in der Berichtssumme.
+
+## Abdeckung
+
+Die Registerkarte **Umfang & Abdeckung** listet jedes Ziel im Bereich mit seinem Ergebnis auf: abgedeckt, teilweise abgedeckt oder nicht abgedeckt, und den Grund für jede Lücke. Anstelle eines Prozentsatzes wird eine Zahl wie „4 Ziele: 3 abgedeckt, 1 teilweise abgedeckt“ angezeigt.
+
+## Als keine Befunde bestätigt wurden
+
+In einem Bericht ohne bestätigte Ergebnisse heißt es:
+
+> Im vereinbarten Umfang und unter den Testbedingungen dieses Pentests wurden keine Schwachstellen bestätigt.
+
+Eventuelle Deckungsgrenzen sind neben dieser Erklärung aufgeführt. Die Aussage gilt nur für den Umfang und die Testbedingungen dieses Pentests und stellt keine Zertifizierung der Anwendung dar.
+
+## Verwalten Sie Ergebnisse und melden Sie Feedback
+
+Verwenden Sie die Registerkarte **Feststellungen**, um nach ID, Titel oder betroffenem Standort zu suchen und nach Schweregrad zu filtern. Ein Eigentümer oder Administrator kann den Behandlungsstatus aktualisieren. Der Behandlungsstatus erfasst Ihre Sanierung getrennt vom durch einen Nachtest verifizierten Ergebnis.
+
+Verwenden Sie **Berichtsfeedback** im Berichtsmenü, um einen sachlichen Fehler zu kennzeichnen, eine Überprüfung des Schweregrads anzufordern oder anderes Feedback zu senden. Wenn RedRound eine Korrektur bestätigt, veröffentlicht es eine neue Berichtsversion.
+
+## Versionen
+
+Eine veröffentlichte Version wird niemals überschrieben. Wenn RedRound einen Bericht korrigiert, veröffentlicht es eine neue Version mit dem Grund und den betroffenen Ergebnissen. Von Ihnen vorgenommene Korrekturen werden über [Nachtests](/de/core/reports/retests) aufgezeichnet, nicht durch Bearbeiten des Berichts.
+
+Wenn der Bericht **PDF wird erstellt** anzeigt, bleibt der Webbericht verfügbar. Wenn **PDF nicht verfügbar** angezeigt wird, wenden Sie sich mit der Berichts-ID und -Version an den Support.

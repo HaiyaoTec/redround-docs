@@ -1,0 +1,58 @@
+---
+title: "Espacios de trabajo"
+description: "Cómo los espacios de trabajo contienen sus objetivos, pentests, informes, miembros y facturación, y qué pueden hacer los propietarios, administradores y miembros."
+---
+
+Un espacio de trabajo contiene activos y objetivos, registros de verificación de propiedad, aplicaciones, pentests, informes, facturación y membresía del espacio de trabajo. Su inicio de sesión le pertenece a usted, no a un espacio de trabajo.
+
+## Ser propietario de espacios de trabajo y unirse a ellos
+
+- Cada usuario puede poseer un espacio de trabajo. Al registrarse se crea y usted se convierte en su propietario.
+- Puedes unirte a otros espacios de trabajo mediante invitación. Si perteneces a más de uno, cambia entre ellos desde el menú en la parte superior izquierda de la consola.
+- Si se unió primero por invitación, aún puede crear su propio espacio de trabajo más adelante desde **Perfil**.
+
+## Roles
+
+Cada espacio de trabajo tiene exactamente un **Propietario** y puede tener varios **Administradores** y **Miembros**. Los miembros tienen acceso de solo lectura a los datos comerciales del espacio de trabajo. Los límites de acceso y retención de informes se aplican a todos los roles.
+
+| Acción | Propietario | Administrador | Miembro |
+| --- | --- | --- | --- |
+| Ver activos, aplicaciones, pentests, retests, informes y hallazgos | Por acceso | Por acceso | Por acceso |
+| Agregar, editar, archivar o restaurar objetivos; gestionar aplicaciones; verificar dominios | Sí | Sí | No |
+| Crear, editar, enviar o descartar borradores de Pentest | Sí | Sí | No |
+| Pausar, reanudar, cancelar o detener un Pentest o Retest | Por estado de tarea | Por estado de tarea | No |
+| Solicite una reprueba, actualice el tratamiento encontrado, envíe comentarios sobre el informe | Por acceso | Por acceso | No |
+| Ver la suscripción y el uso | Sí | Sí | Sí |
+| Gestionar facturación, métodos de pago y facturas; hacer pagos | Sí | Sí | No |
+| Desbloquee informes con créditos de suscripción o compensación, o un pago | Sí | Sí | No |
+| Eliminar informes | Sí | Sí | No |
+| Invitar o eliminar miembros | Sí | Sí | No |
+| Invitar o eliminar administradores, cambiar roles, transferir propiedad | Sí | No | No |
+| Cambiar el nombre del espacio de trabajo | Sí | Sí | No |
+| Eliminar el espacio de trabajo | Sí | No | No |
+| abandonar el espacio de trabajo | Transferir la propiedad primero | Sí | Sí |
+
+La configuración de perfil, inicio de sesión, idioma y zona horaria pertenecen a la cuenta personal.
+
+## Miembros e invitaciones
+
+Los propietarios y administradores invitan a personas por correo electrónico desde **Configuración › Miembros**. El cuadro de diálogo de invitación describe cada rol antes de enviarlo. El miembro se selecciona de forma predeterminada; sólo el Propietario puede elegir Administrador.
+
+- Un enlace de invitación es válido por 7 días y se puede utilizar una vez.
+- La persona invitada debe iniciar sesión o registrarse con la dirección de correo electrónico invitada para aceptar.
+- Un espacio de trabajo puede tener hasta 20 invitaciones pendientes a la vez.
+- Los propietarios pueden retirar cualquier invitación pendiente y administrar las funciones de administrador y miembro. Los administradores pueden retirar las invitaciones de miembros y eliminar miembros, pero no pueden administrar a otros administradores.
+- El rol otorgado se guarda con la invitación y se aplica cuando se acepta.
+- Los propietarios pueden transferir la propiedad a un administrador o miembro existente que aún no sea propietario de un espacio de trabajo. El propietario anterior se convierte en miembro de solo lectura.
+- Los cambios de roles entran en vigor en solicitudes posteriores del servidor; una página más antigua no puede conservar los permisos de escritura después de una degradación.
+
+Un miembro que se retira o es eliminado pierde el acceso inmediatamente. Los objetivos que agregaron y los pentests que enviaron permanecen en el espacio de trabajo. Los registros de autorización mantienen la dirección de correo electrónico de la persona que autorizó cada pentest.
+
+## Eliminar un espacio de trabajo
+
+Sólo el propietario puede eliminar un espacio de trabajo, desde **Configuración › Espacio de trabajo**. Antes de que puedas eliminarlo:
+
+1. Cancele la renovación y espere a que finalice cualquier suscripción activa.
+2. Espere a que finalicen los Pentests y Retests activos.
+
+La eliminación entra en vigor inmediatamente y no se puede deshacer. Todos los miembros pierden el acceso y RedRound programa la eliminación del contenido del informe, las pruebas y los archivos PDF. Consulte [Retención de datos](/es/account-billing/security/data-retention) para conocer los registros que debe conservar RedRound.

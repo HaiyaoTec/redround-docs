@@ -1,0 +1,35 @@
+---
+title: "Amazon Route 53"
+description: "Agregue el registro TXT de verificación de RedRound a un dominio alojado en una zona alojada pública de Amazon Route 53."
+---
+
+Utilice esta guía si el DNS de su dominio es una zona hospedada pública en Amazon Route 53.
+
+<Steps>
+  <Step title="Copiar el registro de RedRound">
+    En **Activos**, abra el dominio, seleccione **Verificar dominio** y elija **DNS TXT**. Copie el valor del registro.
+  </Step>
+  <Step title="Abrir la zona alojada">
+    En la consola de AWS, vaya a **Ruta 53** › **Zonas alojadas** y seleccione la zona alojada pública para su dominio.
+  </Step>
+  <Step title="Crear el registro">
+    Seleccione **Crear registro** e ingrese:
+
+    | Campo | Valor |
+    | --- | --- |
+    | Nombre del registro | Déjelo vacío para el dominio raíz o ingrese la etiqueta del subdominio |
+    | Tipo de registro | `TXT` |
+    | Valor | `"redround-verification=<value>"` |
+    | TTL | `300` |
+
+    Seleccione **Crear registros**.
+  </Step>
+  <Step title="Verificar">
+    Regrese a RedRound y seleccione **Verificar prueba**.
+  </Step>
+</Steps>
+
+## Notas
+
+- Route 53 requiere valores TXT entre comillas dobles.
+- Si ya existe un registro TXT para el mismo nombre, edítelo y agregue el valor RedRound en una nueva línea en lugar de crear un segundo registro. Route 53 permite solo un conjunto de registros por nombre y tipo.

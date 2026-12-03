@@ -1,0 +1,50 @@
+---
+title: "Anwendungen"
+description: "Organisieren Sie optional die Ziele eines Produkts oder Systems in einer Anwendung."
+---
+
+Ein **Anwendung** ist ein Produkt oder System, das einem Geschäftszweck dient, beispielsweise ein Online-Shop, ein Kundenportal oder ein SaaS-Produkt mit seinem API . Die Verwendung von Anwendungen beim Gruppieren hilft Ihnen, verwandte Ziele zu finden und zu verwalten. Sie können einen Pentest direkt von ausgewählten Zielen über Assets oder Anwendungen hinweg erstellen.
+
+## Was in eine Anwendung gehört
+
+Verknüpfen Sie die Ziele, aus denen dasselbe Produkt besteht, zum Beispiel:
+
+- Das Frontend, z. B. `https://shop.example.com/`
+- Sein Admin-Bereich, z. B. `https://example.com/admin`
+- Der API, der es bedient, z. B. `https://api.example.com/v1/`
+
+Diese Ziele können aus verschiedenen Assets stammen. Beschreiben Sie für jedes Ziel seinen Zweck in dieser Anwendung.
+
+Behalten Sie separate Produkte in separaten Anwendungen, auch wenn sie ein gemeinsames Unternehmen, eine Stammdomäne, ein Anmeldesystem oder ein Backend teilen. Wählen Sie die genauen Ziele aus, die Sie bei der Erstellung eines Pentests einbeziehen möchten.
+
+<Tip>
+  Wenn `/shop/` und `/support/` in derselben Domäne zwei verschiedene Produkte bereitstellen, registrieren Sie sie als zwei URL-Ziele und verknüpfen Sie jedes mit seiner eigenen Anwendung.
+</Tip>
+
+## Erstellen Sie eine Anwendung
+
+<Steps>
+  <Step title="Offene Anwendungen">
+    Gehen Sie zu **Anwendungen** und wählen Sie **Anwendung hinzufügen** aus.
+  </Step>
+  <Step title="Beschreiben Sie es">
+    Geben Sie einen Namen und eine kurze Beschreibung der Funktion des Produkts ein.
+  </Step>
+  <Step title="Linkziele">
+    Wählen Sie registrierte Ziele aus und geben Sie jeweils den Zweck ein. Legen Sie optional ein primäres Ziel und eine primäre URL fest.
+  </Step>
+</Steps>
+
+Neue Ziele werden einer Anwendung nie automatisch hinzugefügt. Verlinke sie selbst, wenn sie dazugehören.
+
+## Wiederverwendung eines früheren Pentests
+
+Öffnen Sie den früheren Pentest und wählen Sie **Pentest duplizieren** aus, sofern verfügbar. Überprüfen Sie die vorab ausgefüllten Ziele, Beschreibungen und Parameter, bevor Sie die neue Anfrage senden. Fügen Sie bei Bedarf neue Testkontodetails hinzu.
+
+## Wenn sich ein Ziel ändert
+
+Wenn Sie die Adresse eines verknüpften Ziels ändern, wird der Link zur Überprüfung markiert. Öffnen Sie die Anwendung und bestätigen Sie den Link für die neue Adresse. Überprüfen Sie die aktualisierte Adresse und ihre Eigentumsüberprüfung, bevor Sie sie in einen neuen Pentest einbeziehen.
+
+## Größere Bereiche
+
+Ein Pentest, der Ziele aus mehr als 30 einzigartigen Assets auswählt, zeigt eine Aufforderung, Kontakt mit uns aufzunehmen. Mehrere Ziele auf demselben Asset zählen einmal. Einzelheiten zur Zählung des Bereichs finden Sie unter [Kontingent und Nutzung](/de/account-billing/plans/usage#größere-bereiche) .

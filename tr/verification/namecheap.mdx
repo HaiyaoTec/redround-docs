@@ -1,0 +1,33 @@
+---
+title: "Namecheap"
+description: "RedRound doğrulama TXT kaydını Namecheap BasicDNS veya PremiumDNS kullanan bir alana ekleyin."
+---
+
+Alanınız Namecheap BasicDNS veya PremiumDNS kullanıyorsa bu kılavuzu kullanın.
+
+<Steps>
+  <Step title="Kaydı RedRound'dan kopyalayın">
+    **Varlıklar**'de etki alanını açın, **Alan adını doğrula**'yi seçin ve **DNS TXT**'yi seçin. Kayıt adını ve değerini kopyalayın.
+  </Step>
+  <Step title="Gelişmiş DNS'yi aç">
+    Namecheap'de oturum açın, **Alan Adı Listesi**'yi açın, alanın yanındaki **Üstesinden gelmek**'yi seçin ve **Gelişmiş DNS** sekmesini açın.
+  </Step>
+  <Step title="Kaydı ekle">
+    **Ana Bilgisayar Kayıtları** altında, **Yeni Kayıt Ekle** › **TXT Kaydı** seçeneğini seçin ve şunu girin:
+
+    | Alan | Değer |
+    | --- | --- |
+    | Ev sahibi | Kök etki alanı veya alt etki alanı etiketi için `@` |
+    | Değer | `redround-verification=<value>` |
+    | TTL | `Automatic` |
+
+    Kaydedilecek onay işaretini seçin.
+  </Step>
+  <Step title="Doğrulamak">
+    RedRound'ye dönün ve **Kanıtı doğrula**'yi seçin.
+  </Step>
+</Steps>
+
+## Notlar
+
+**Alan adı** sekmesindeki **Ad sunucuları**, **Özel DNS** olarak ayarlanmışsa Namecheap, DNS'nize hizmet etmez. Kaydı, bu ad sunucularının ait olduğu sağlayıcıya ekleyin.

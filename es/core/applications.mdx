@@ -1,0 +1,50 @@
+---
+title: "Aplicaciones"
+description: "Opcionalmente, organice los objetivos de un producto o sistema en una aplicación."
+---
+
+Un **Aplicación** es un producto o sistema que tiene un propósito comercial, como una tienda en línea, un portal de clientes o un producto SaaS con su API. Utilice Aplicaciones cuando la agrupación le ayude a encontrar y gestionar Objetivos relacionados. Puede crear un Pentest directamente desde objetivos seleccionados en activos o aplicaciones.
+
+## Lo que pertenece en una aplicación
+
+Vincula los Targets que componen un mismo producto, por ejemplo:
+
+- La parte delantera, como `https://shop.example.com/`
+- Su área de administración, como `https://example.com/admin`
+- El API que le sirve, como por ejemplo `https://api.example.com/v1/`
+
+Estos Objetivos pueden provenir de diferentes Activos. Para cada Objetivo, describa su propósito en esta Solicitud.
+
+Mantenga productos separados en Aplicaciones separadas, incluso si comparten una empresa, un dominio raíz, un sistema de inicio de sesión o un back-end. Seleccione los objetivos exactos que desea incluir cada vez que cree un Pentest.
+
+<Tip>
+  Si `/shop/` y `/support/` en el mismo dominio ofrecen dos productos diferentes, regístrelos como dos destinos URL y vincule cada uno a su propia aplicación.
+</Tip>
+
+## Crear una aplicación
+
+<Steps>
+  <Step title="Aplicaciones abiertas">
+    Vaya a **Aplicaciones** y seleccione **Añadir aplicación**.
+  </Step>
+  <Step title="describirlo">
+    Introduzca un nombre y una breve descripción de lo que hace el producto.
+  </Step>
+  <Step title="Objetivos de enlace">
+    Seleccione Objetivos registrados e ingrese el propósito de cada uno. Opcionalmente, establezca un destino principal y una URL principal.
+  </Step>
+</Steps>
+
+Los nuevos objetivos nunca se agregan automáticamente a una aplicación. Vincúlalos tú mismo cuando pertenezcan a él.
+
+## Reutilizar un Pentest anterior
+
+Abra el Pentest anterior y seleccione **Duplicar pentest** cuando esté disponible. Revise los objetivos, las descripciones y los parámetros precargados antes de enviar la nueva solicitud. Agregue detalles nuevos de la cuenta de prueba si es necesario.
+
+## Cuando un objetivo cambia
+
+Si cambia la dirección de un destino vinculado, el vínculo se marca para revisión. Abra la Aplicación y confirme el enlace de la nueva dirección. Revisa la dirección actualizada y su verificación de propiedad antes de incluirla en un nuevo Pentest.
+
+## Alcances más grandes
+
+Una pentest que selecciona objetivos entre más de 30 activos únicos muestra un mensaje para contactarnos. Múltiples objetivos en el mismo activo cuentan una vez. Para obtener detalles sobre cómo se cuenta el alcance, consulte [Créditos y uso](/es/account-billing/plans/usage#alcances-más-grandes).

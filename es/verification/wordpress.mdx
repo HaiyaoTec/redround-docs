@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "Verifique un sitio de WordPress autohospedado con la metaetiqueta RedRound o el archivo de verificación."
+---
+
+Esta guía es para WordPress autohospedado. No se aceptan sitios alojados en WordPress.com; ver [Objetivos no admitidos](/es/verification/unsupported-targets).
+
+<Tabs>
+  <Tab title="metaetiqueta HTML">
+    <Steps>
+      <Step title="Copia la etiqueta">
+        En **Activos**, abra el dominio, seleccione **Verificar dominio**, elija **HTML meta** y copie la etiqueta.
+      </Step>
+      <Step title="Agréguelo al encabezado del sitio">
+        Utilice un complemento que inserte código en el encabezado del sitio, como WPCode, y pegue la etiqueta en la sección del encabezado. Alternativamente, agréguelo dentro de `<head>` en el tema `header.php` de su hijo.
+      </Step>
+      <Step title="Borrar cachés">
+        Borre su complemento de almacenamiento en caché y cualquier caché CDN para que la página de inicio muestre el nuevo HTML.
+      </Step>
+      <Step title="Verificar">
+        Seleccione **Verificar prueba** en RedRound.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Archivo de verificación">
+    <Steps>
+      <Step title="Sube el archivo">
+        Usando SFTP o el administrador de archivos de su host, cree una carpeta `.well-known` en el directorio raíz WordPress (la carpeta que contiene `wp-config.php`) y cargue `redround-verification.txt` en ella.
+      </Step>
+      <Step title="Verificar">
+        Abra `https://<domain>/.well-known/redround-verification.txt` para confirmar, luego seleccione **Verificar prueba** en RedRound.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Notas
+
+- Los campos de verificación en los complementos de SEO generalmente aceptan solo motores de búsqueda específicos y no muestran la etiqueta RedRound. Utilice un complemento de código de encabezado o el tema en su lugar.
+- La edición del `header.php` de un tema principal se sobrescribe con las actualizaciones del tema. Utilice un tema hijo.
+- Si un complemento de seguridad bloquea carpetas ocultas, permita `/.well-known/redround-verification.txt`.

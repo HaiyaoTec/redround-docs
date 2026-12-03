@@ -1,11 +1,25 @@
 ---
 title: "Conceptos básicos"
-sidebarTitle: "Conceptos básicos"
-description: "Conoce los objetos principales y el alcance de un Pentest."
+description: "Comprenda cómo se relacionan los espacios de trabajo, los activos, los objetivos, las aplicaciones, los pentests, los informes y las repruebas."
 ---
 
-Workspace, Asset, Target, Application, Pentest, Report y Retest son los objetos principales. Un Target es un dominio o URL registrado. Un Asset agrupa Targets por nombre de host y una Application es un grupo opcional.
+Los **objetivos que selecciona** definen el alcance de un pentest. Los activos agrupan direcciones relacionadas. Las aplicaciones son grupos opcionales de objetivos del mismo producto o sistema. Un pentest puede incluir objetivos de varios activos y aplicaciones.
 
-El alcance de un Pentest se define mediante los Targets seleccionados y las condiciones confirmadas. Los cambios posteriores no modifican un alcance aceptado.
+| Objeto | que es |
+| --- | --- |
+| **Espacio de trabajo** | Mantiene a sus miembros, objetivos, pentests, informes y facturación. |
+| **Activo** | Agrupa objetivos por nombre de host. El dominio raíz y su correspondiente nombre de host `www` comparten un activo. Otros subdominios forman Activos separados. |
+| **Objetivo** | Un dominio o URL registrado, como `example.com` o `https://api.example.com/v1/`. Cada Objetivo pertenece a un Activo. |
+| **Aplicación** | Un grupo opcional de objetivos que sirven a un producto o sistema. Un Objetivo puede pertenecer a varias Aplicaciones. |
+| **Alcance de la prueba** | Los Targets seleccionados, sus direcciones reales, una descripción para cada Target, exclusiones y autorización. |
+| **Pentest** | Una solicitud de evaluación con alcance y parámetros propios. Tras la aceptación, RedRound mantiene una instantánea del alcance aprobado. |
+| **Informe** | Los resultados publicados de un Pentest, con informe web y PDF donde tu acceso lo permita. Las revisiones crean nuevas versiones. |
+| **Reprueba** | Verificación de correcciones implementadas para hallazgos seleccionados y ubicaciones afectadas a partir de un informe existente. |
 
-[Consultar la referencia completa en inglés](/core-concepts)
+## Alcance y autorización
+
+- Verifique la propiedad de los dominios reales antes de enviar un Pentest. Una prueba de dominio raíz puede cubrir sus subdominios. Ver [Verificación de propiedad](/es/verification).
+- RedRound evalúa solo los objetivos que usted selecciona y autoriza, dentro de su ventana de prueba y exclusiones.
+- Las ediciones posteriores de un activo, destino o aplicación dejan sin cambios el alcance aceptado y el informe publicado.
+
+Consulte [Crear un pentest](/es/core/pentests/test-scope) para conocer los pasos de envío.

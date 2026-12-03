@@ -1,0 +1,51 @@
+---
+title: "DNS TXT 記錄"
+description: "透過在 DNS 提供者處新增 RedRound TXT 記錄來驗證網域所有權。"
+---
+
+新增包含工作空間驗證值的 TXT 記錄。此方法適用於任何域，根域上的記錄涵蓋其所有子域。
+
+## 記錄詳情
+
+| 欄位 | 價值 |
+| --- | --- |
+| **型別** | `TXT` |
+| **名稱** | `@`為根域，或子域標籤，如`app`為`app.example.com` |
+| **值** | `redround-verification=<value>` |
+| **TTL** | 您的提供者的預設值，即 300 秒 |
+
+控制台透過複製按鈕顯示確切的名稱和值。
+
+## 步驟
+
+<Steps>
+  <Step title="開啟所有權對話框">
+    在**資產**中，開啟網域並選擇**驗證網域名稱**。選擇發布證明的位置，然後選擇**DNS TXT** 。
+  </Step>
+  <Step title="新增記錄">
+    登入您的 DNS 提供者並新增包含顯示的名稱和值的 TXT 記錄。保留任何現有的 TXT 記錄，例如 SPF。
+  </Step>
+  <Step title="驗證">
+    返回 RedRound 並選擇**驗證證明** 。大多數提供者會在幾分鐘內發布記錄。有些需要更長的時間。
+  </Step>
+</Steps>
+
+## 自己查一下記錄
+
+```bash
+dig +short TXT example.com
+```
+
+輸出必須包含一行包含您的確切值：
+
+```text
+"redround-verification=<value>"
+```
+
+## 備註
+
+- 同一名稱可以存在多個 TXT 記錄。如果其中任何一個完全匹配，則 RedRound 接受該證明。
+- 如果您的提供者自動將網域新增至名稱中，則僅輸入`@`或子網域標籤，而不是完整網域。
+- 將記錄保留在適當的位置。 RedRound 在每次滲透測試之前再次檢查。
+
+指引：[Cloudflare](/zh-hant/verification/cloudflare)·[Amazon Route 53](/zh-hant/verification/route-53)·[GoDaddy](/zh-hant/verification/godaddy)·[Namecheap](/zh-hant/verification/namecheap)

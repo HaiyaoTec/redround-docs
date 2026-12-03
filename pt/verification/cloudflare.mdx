@@ -1,0 +1,35 @@
+---
+title: "Cloudflare"
+description: "Adicione o registo TXT de verificação RedRound a um domínio que utilize o DNS da Cloudflare."
+---
+
+Utilize este guia se os servidores de nomes do seu domínio apontarem para Cloudflare .
+
+<Steps>
+  <Step title="Copie o registo do RedRound">
+    Em **Ativos** , abra o domínio, seleccione **Verificar domínio** e escolha **DNS TXT** . Copie o nome e o valor do registo.
+  </Step>
+  <Step title="Abrir registos DNS">
+    No painel Cloudflare, selecione a sua conta e domínio e aceda a **DNS** › **Registros** .
+  </Step>
+  <Step title="Adicione o registo">
+    Selecione **Adicionar registo** e introduza:
+
+    | Campo | Valor |
+    | --- | --- |
+    | Tipo | `TXT` |
+    | Nome | `@` para o domínio raiz ou o rótulo do subdomínio |
+    | TTL | `Auto` |
+    | Conteúdo | `redround-verification=<value>` |
+
+    Selecione **Guardar**.
+  </Step>
+  <Step title="Verificar">
+    Volte a RedRound e seleccione **Verifique a prova** . Cloudflare geralmente publica o registo num minuto.
+  </Step>
+</Steps>
+
+## Notas
+
+- Os registos TXT não são proxy, pelo que a configuração de nuvem laranja não se aplica.
+- Se também utilizar o Cloudflare para alojar o site com Workers ou Pages, o método [Arquivo de verificação](/pt/verification/verification-file) também funciona.

@@ -12,13 +12,21 @@
   display: none !important;
 }
 
-/* Preserve Maple's menu positioning and native interaction states. */
+/* Keep Maple's native menu positioning within a viewport-fixed portal. */
+[data-base-ui-portal]:has(> div > [data-component-part="localization-select-content"]) {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
 [data-component-part="localization-select-trigger"] {
   min-block-size: 2.5rem;
   border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 }
 
 [data-component-part="localization-select-content"] {
+  pointer-events: auto;
   max-inline-size: calc(100vw - 1.5rem);
   max-block-size: min(29rem, var(--available-height, calc(100dvh - 4rem)));
   overflow-y: auto;

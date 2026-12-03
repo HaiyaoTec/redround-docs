@@ -1,0 +1,44 @@
+---
+title: "Archivo de verificación"
+description: "Verifique la propiedad del dominio publicando un archivo de texto RedRound en una ruta fija de su sitio web."
+---
+
+Sube un archivo de texto a tu sitio web. RedRound lee la primera línea del archivo.
+
+## Detalles del archivo
+
+| Artículo | Valor |
+| --- | --- |
+| **Dirección** | `https://<domain>/.well-known/redround-verification.txt` |
+| **Codificación** | UTF-8 texto sin formato |
+| **primera linea** | `redround-verification=<value>` |
+| **Respuesta** | Estado de HTTP `200` |
+
+## Pasos
+
+<Steps>
+  <Step title="Descarga el archivo">
+    En **Activos**, abra el dominio, seleccione **Verificar dominio**, elija **Archivo** y seleccione **Descargar archivo de verificación**.
+  </Step>
+  <Step title="Subirlo">
+    Coloque `redround-verification.txt` en la carpeta `.well-known` en la raíz de su sitio web, para que se entregue en la dirección anterior.
+  </Step>
+  <Step title="Verificar">
+    Abra la dirección en un navegador para confirmar que se muestra el valor, luego seleccione **Verificar prueba** en RedRound.
+  </Step>
+</Steps>
+
+## Comprueba el archivo tú mismo
+
+```bash
+curl -i https://example.com/.well-known/redround-verification.txt
+```
+
+## Requisitos
+
+- Se debe poder acceder al archivo a través de HTTP o HTTPS en el puerto predeterminado.
+- Los redireccionamientos se siguen hasta cuatro veces, sólo dentro del mismo dominio raíz.
+- Una respuesta `404` significa que el archivo aún no está en su lugar.
+- El archivo puede tener como máximo 4 KB.
+
+Guías: [Vercel](/es/verification/vercel) · [Netlify](/es/verification/netlify) · [Nginx](/es/verification/nginx) · [WordPress](/es/verification/wordpress)

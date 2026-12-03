@@ -1,0 +1,35 @@
+---
+title: "Amazon Route 53"
+description: "將 RedRound 驗證 TXT 記錄新增至 Amazon Route 53 公共託管區域中託管的網域。"
+---
+
+如果您的網域的 DNS 是 Amazon Route 53中的公共託管區域，請使用本指南。
+
+<Steps>
+  <Step title="從 RedRound 複製記錄">
+    在**資產**中，開啟網域，選擇**驗證網域名稱** ，然後選擇**DNS TXT** 。複製記錄值。
+  </Step>
+  <Step title="開啟託管區域">
+    在 AWS 控制台中，前往**53號公路** › **託管區**並選擇您的網域的公共託管區域。
+  </Step>
+  <Step title="建立記錄">
+    選擇**建立記錄**並輸入：
+
+    | 欄位 | 價值 |
+    | --- | --- |
+    | 記錄名稱 | 對於根域留空，或輸入子網域標籤 |
+    | 記錄類型 | `TXT` |
+    | 價值 | `"redround-verification=<value>"` |
+    | TTL | `300` |
+
+    選擇**建立記錄**。
+  </Step>
+  <Step title="驗證">
+    返回 RedRound 並選擇**驗證證明** 。
+  </Step>
+</Steps>
+
+## 備註
+
+- Route 53需要雙引號中的 TXT 值。
+- 如果同名的 TXT 記錄已存在，請將其編輯並在新行中新增 RedRound 值，而不是建立第二筆記錄。 Route 53每個名稱和類型僅允許一個記錄集。

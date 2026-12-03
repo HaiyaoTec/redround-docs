@@ -1,0 +1,41 @@
+---
+title: "WordPress"
+description: "Verifica un sito WordPress ospitato autonomamente con il meta tag RedRound o il file di verifica."
+---
+
+Questa guida riguarda WordPress self-hosted. I siti ospitati su WordPress.com non sono accettati; vedere [Obiettivi non supportati](/it/verification/unsupported-targets) .
+
+<Tabs>
+  <Tab title="Meta tag HTML">
+    <Steps>
+      <Step title="Copia l'etichetta">
+        In **Asset** , apri il dominio, seleziona **Verifica dominio** , scegli **Meta HTML** e copia il tag.
+      </Step>
+      <Step title="Aggiungilo all'intestazione del sito">
+        Utilizza un plug-in che inserisce il codice nell'intestazione del sito, come WPCode, e incolla il tag nella sezione dell'intestazione. In alternativa, aggiungilo all'interno di `<head>` nel `header.php` del tuo tema figlio.
+      </Step>
+      <Step title="Svuota cache">
+        Svuota il plug-in di memorizzazione nella cache e qualsiasi cache CDN in modo che la home page restituisca il nuovo HTML .
+      </Step>
+      <Step title="Verificare">
+        Selezionare **Verifica la prova** in RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="File di verifica">
+    <Steps>
+      <Step title="Carica il file">
+        Utilizzando SFTP o il file manager del tuo host, crea una cartella `.well-known` nella directory principale WordPress (la cartella che contiene `wp-config.php` ) e carica `redround-verification.txt` al suo interno.
+      </Step>
+      <Step title="Verificare">
+        Apri `https://<domain>/.well-known/redround-verification.txt` per confermare, quindi seleziona **Verifica la prova** in RedRound .
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Note
+
+- I campi di verifica nei plugin SEO di solito accettano solo motori di ricerca specifici e non restituiscono il tag RedRound. Utilizza invece un plug-in del codice di intestazione o il tema.
+- La modifica di `header.php` di un tema principale viene sovrascritta dagli aggiornamenti del tema. Utilizza un tema figlio.
+- Se un plug-in di sicurezza blocca le cartelle nascoste, consenti `/.well-known/redround-verification.txt` .
