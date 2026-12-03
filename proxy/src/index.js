@@ -1,3 +1,5 @@
+import { alternateHtml, documentationPages } from "./languages.js";
+
 // Serves the Mintlify documentation at redround.com/docs.
 // Runs on Worker routes, which take precedence over the redround Worker's Custom Domain on the same
 // hostname; any path that is not documentation is passed on to that Worker unchanged.
@@ -30,14 +32,20 @@ export default {
       .filter((part) => part && !SITE_COOKIE.test(part));
     if (cookies.length) upstream.headers.set("Cookie", cookies.join("; "));
     else upstream.headers.delete("Cookie");
-    if (GENERATED.test(incoming.pathname)) upstream.headers.delete("Accept-Encoding");
+    const metadata = documentationPages.get(incoming.pathname);
+    if (GENERATED.test(incoming.pathname) || metadata) upstream.headers.set("Accept-Encoding", "identity");
+    // An upstream 304 could reuse HTML cached before these language annotations existed.
+    if (metadata && request.method === "GET") {
+      upstream.headers.delete("If-None-Match");
+      upstream.headers.delete("If-Modified-Since");
+    }
 
     const response = await fetch(upstream);
     const headers = new Headers(response.headers);
     // Same rule as the main site: nothing is indexed until ALLOW_INDEXING is "true".
     if (env.ALLOW_INDEXING !== "true") headers.set("X-Robots-Tag", "noindex");
 
-    if (response.ok && GENERATED.test(incoming.pathname)) {
+    if (request.method === "GET" && response.status === 200 && GENERATED.test(incoming.pathname)) {
       const project = env.MINTLIFY_HOST.split(".")[0];
       const mintlify = new RegExp(`https://${project}\\.mintlify\\.(dev|app|site)`, "g");
       const body = (await response.text()).replace(mintlify, "https://redround.com");
@@ -46,7 +54,18 @@ export default {
       headers.delete("ETag");
       return new Response(body, { status: response.status, statusText: response.statusText, headers });
     }
-    if (env.ALLOW_INDEXING === "true") return response;
+    // Annotate only successful canonical HTML pages; assets, RSC, API and error bodies pass through.
+    if (request.method === "GET" && response.status === 200 && metadata &&
+        response.headers.get("Content-Type")?.toLowerCase().includes("text/html")) {
+      headers.delete("Content-Length");
+      headers.delete("Content-Encoding");
+      headers.delete("ETag");
+      return new HTMLRewriter()
+        .on("html", { element(element) { element.setAttribute("lang", metadata.language); } })
+        .on('head link[rel="alternate"][hreflang]', { element(element) { element.remove(); } })
+        .on("head", { element(element) { element.append(alternateHtml(metadata), { html: true }); } })
+        .transform(new Response(response.body, { status: response.status, statusText: response.statusText, headers }));
+    }
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   },
 };
