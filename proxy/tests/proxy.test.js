@@ -194,11 +194,11 @@ test("non-documentation routes pass through unchanged", async () => {
   });
 });
 
-test("indexing configuration is unchanged and upstream noindex is retained", async () => {
+test("approved indexing configuration retains upstream noindex exclusions", async () => {
   const config = fs.readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  assert(config.includes('"ALLOW_INDEXING": "false"'));
+  assert(config.includes('"ALLOW_INDEXING": "true"'));
   const docs = JSON.parse(fs.readFileSync(new URL("../../docs.json", import.meta.url), "utf8"));
-  assert.equal(docs.seo.metatags.robots, "noindex");
+  assert.equal(docs.seo.metatags.robots, undefined);
   await withRuntime({ bindings: { ALLOW_INDEXING: "true" }, outboundService: () => new TestResponse(htmlFor("/docs/zh-hant"), {
     headers: { "Content-Type": "text/html", "X-Robots-Tag": "noindex, nofollow" },
   }) }, async (runtime) => {
@@ -206,4 +206,21 @@ test("indexing configuration is unchanged and upstream noindex is retained", asy
     assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow");
     assert((await response.text()).includes('<html lang="zh-Hant">'));
   });
+});
+
+
+test("public HTML can be indexed while the proxy switch can still disable indexing", async () => {
+  const html = htmlFor("/docs/zh-hant").replace('<meta name="robots" content="noindex">', "");
+  for (const enabled of ["true", "false"]) {
+    await withRuntime({ bindings: { ALLOW_INDEXING: enabled }, outboundService: () => new TestResponse(html, {
+      headers: { "Content-Type": "text/html" },
+    }) }, async (runtime) => {
+      const response = await runtime.dispatchFetch(ORIGIN + "/docs/zh-hant");
+      const body = await response.text();
+      assert.equal(response.headers.get("X-Robots-Tag"), enabled === "true" ? null : "noindex");
+      assert(!body.includes('name="robots" content="noindex"'));
+      assert(body.includes('<html lang="zh-Hant">'));
+      assert.equal(links(body).filter((n) => n.hreflang).length, 11);
+    });
+  }
 });

@@ -14,7 +14,7 @@
   "vars": {
     // The project's Mintlify host, shown in the Mintlify dashboard after the project is created.
     "MINTLIFY_HOST": "red-round.mintlify.site",
-    "ALLOW_INDEXING": "false"
+    "ALLOW_INDEXING": "true"
   },
   "observability": { "enabled": true }
 }
